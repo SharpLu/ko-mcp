@@ -9,7 +9,7 @@ Do not open a public issue for security reports.
 
 - This repository: the hosted MCP server's source (`server/`), the SDKs, the
   MCP stdio proxy, and the cookbook.
-- The hosted service (api.meigu.io, mcp.meigu.io, mcp.ko.io): also reportable via the same
+- The hosted service (api.meigu.io, mcp.meigu.io): also reportable via the same
   address.
 
 ## Notes for users
