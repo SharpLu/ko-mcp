@@ -65,6 +65,10 @@ jobs:
           node-version: 22
       - name: Install
         run: npm ci
+      # critical only: zod 3 has a high advisory fixed in zod 4 alone; the 256 KB body limit in
+      # src/index.ts covers it. Raise this to high once zod is on 4.
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=critical
       - name: Type-check
         run: npm run type-check
       - name: Test

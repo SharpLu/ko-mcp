@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -218,21 +218,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool list_insider_traders: [",
-              "ZOD   {",
-              "ZOD     \"received\": \"chairman\",",
-              "ZOD     \"code\": \"invalid_enum_value\",",
-              "ZOD     \"options\": [",
-              "ZOD       \"ceo\",",
-              "ZOD       \"executive\",",
-              "ZOD       \"all\"",
-              "ZOD     ],",
-              "ZOD     \"path\": [",
-              "ZOD       \"role\"",
-              "ZOD     ],",
-              "ZOD     \"message\": \"Invalid enum value. Expected 'ceo' | 'executive' | 'all', received 'chairman'\"",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool list_insider_traders: Invalid enum value. Expected 'ceo' | 'executive' | 'all', received 'chairman' at role"
             ],
             "tables": [],
             "verbatim": true

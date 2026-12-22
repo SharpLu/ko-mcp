@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -198,16 +198,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_eu_annual_reports: [",
-              "ZOD   {",
-              "ZOD     \"validation\": \"regex\",",
-              "ZOD     \"code\": \"invalid_string\",",
-              "ZOD     \"message\": \"a two-letter market code\",",
-              "ZOD     \"path\": [",
-              "ZOD       \"country\"",
-              "ZOD     ]",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_eu_annual_reports: a two-letter market code at country"
             ],
             "tables": [],
             "verbatim": true
