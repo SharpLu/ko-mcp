@@ -4,7 +4,7 @@
   "description": "Real SEC, 13F, insider, congress & macro data your AI agent can cite. Hosted MCP, 32 tools.",
   "version": "1.5.0",
   "repository": {
-    "url": "https://github.com/SharpLu/ko-mcp",
+    "url": "https://github.com/SharpLu/meigu-mcp",
     "source": "github"
   },
   "websiteUrl": "https://meigu.io",

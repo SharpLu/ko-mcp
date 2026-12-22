@@ -113,7 +113,7 @@ PyPI release, 0.1.0, was uploaded manually.
 
 - Docs: <https://ko.io/docs>
 - MCP server (same data inside Claude/Cursor/any agent): <https://ko.io/mcp>
-- Repository: <https://github.com/SharpLu/ko-mcp>
+- Repository: <https://github.com/SharpLu/meigu-mcp>
 
 MIT licensed.
 

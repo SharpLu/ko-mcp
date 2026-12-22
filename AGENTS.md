@@ -1,4 +1,4 @@
-# AGENTS.md — ko-mcp 作业规范（所有 AI agent 的唯一入口）
+# AGENTS.md — meigu-mcp 作业规范（所有 AI agent 的唯一入口）
 
 > 无论你是 Claude、Codex 还是其他 agent，无论在哪台机器、哪个 session：
 > **开始任何任务前先读完本文件**。这是一个 monorepo，一份 AGENTS.md 管全仓。
@@ -8,7 +8,7 @@
 
 ## 1. 这个仓库是什么
 
-`ko-mcp` = KO 的 MCP + SDK monorepo，四个独立可发布的包：
+`meigu-mcp`（2026-12-22 前叫 ko-mcp）= meigu 的 MCP + SDK monorepo，四个独立可发布的包：
 
 | 目录 | 是什么 | 发布到 | 版本 |
 |------|--------|--------|------|
@@ -28,7 +28,7 @@ worker 本身不碰 ClickHouse / D1，只是 ko-api 的薄客户端（`koFetch`�
 - **部署**：
   - **server** = push `server/**` 到 main → `.github/workflows/deploy-server.yml`（部署**前**在本地构建上跑黄金契约阻断门 `npm run golden:gate` → `wrangler versions deploy 100%` → 部署后 `/health` + `tools/list >= 32` 健康门；部署**后**的 golden 检查尚未接线，报 SKIPPED）。没有手动部署这回事。同一道黄金契约门也在**改 `server/**` 的 PR 上**跑（`.github/workflows/golden-pr.yml`，无任何 secret，fork PR 同样能跑；按路径过滤，所以不是 required check——部署前那道仍是硬门）。
     健康门失败 = **自动 rollback**：部署前先抓当前 serving 版本 id 并把 rollback 命令打进日志，失败后 `wrangler rollback <id>`（**不是** `wrangler versions rollback`，该子命令不存在）→ 重新跑健康门 → Discord `#deploys`。坏版本永不删除。运维细节见 `docs/deploy-rollback.md`。
-  - **SDK（python + 2 个 npm 包）** = 发 GitHub Release 触发 publish（`publish-python.yml` / `publish-npm.yml`，各自带 test 门：`pytest` / `npm test`）。**PyPI 自动发布未打通**：`publish-python.yml` 仅有的两次运行（2026-07-11）都以 `invalid-publisher` 失败——pypi.org 上 Trusted Publisher 未配置（需 owner SharpLu / repo ko-mcp / workflow `publish-python.yml` / environment `pypi`）；PyPI 上的 `ko-edgar` 0.1.0 是手动上传的。查：`gh run list -R SharpLu/ko-mcp --workflow publish-python.yml`。`publish-mcp-registry.yml` 由 tag `v*` 触发。
+  - **SDK（python + 2 个 npm 包）** = 发 GitHub Release 触发 publish（`publish-python.yml` / `publish-npm.yml`，各自带 test 门：`pytest` / `npm test`）。**PyPI 自动发布未打通**：`publish-python.yml` 仅有的两次运行（2026-07-11）都以 `invalid-publisher` 失败——pypi.org 上 Trusted Publisher 未配置（需 owner SharpLu / repo meigu-mcp / workflow `publish-python.yml` / environment `pypi`）；PyPI 上的 `ko-edgar` 0.1.0 是手动上传的。查：`gh run list -R SharpLu/meigu-mcp --workflow publish-python.yml`。`publish-mcp-registry.yml` 由 tag `v*` 触发。
   - **CI 跑在 GitHub-hosted `ubuntu-latest`**（`ci.yml` 四个 job + `golden-pr.yml` + `deploy-server.yml` 全部如此；只有 python job 钉在 `ubuntu-24.04`，因为新镜像没有 Python 3.9）。**ko-mcp 是 public repo，Actions 分钟数免费**，私仓那次 Actions 账单中断从未波及它——这正是 PR #12 revert 掉 PR #8（迁 A3 自建 runner）的理由。别再把本仓的 gate 往自建 runner 上搬。
 - **`KO_API_URL = https://api.meigu.io` 是正确的**——`api.meigu.io` 本身就是地理路由 Worker（`api-geo-router`），不是某个 origin。**不要改成 origin IP / origin-api-eu 之类**，也不要改回 `api.ko.io`（那边的数据不再更新）。它和 `mcp.meigu.io` 在同一个 zone，而同 zone 的 `fetch()` 默认绕过 Worker 路由，所以 `wrangler.toml` 必须带 `global_fetch_strictly_public`（本地 `wrangler dev` 不体现，黄金门测不出；由 `public-host.test.mjs` 守）。
 - **ko-api envelope**：ko-api 把响应包成 `{ data, meta }`；`koFetch` 自动剥掉顶层 `data`。**Int64/UInt64 列以字符串到达**（net_value / shares_held / holding_value…）。

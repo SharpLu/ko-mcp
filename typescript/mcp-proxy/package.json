@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SharpLu/ko-mcp.git",
+    "url": "git+https://github.com/SharpLu/meigu-mcp.git",
     "directory": "typescript/mcp-proxy"
   },
   "homepage": "https://meigu.io",

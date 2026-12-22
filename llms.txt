@@ -93,7 +93,7 @@ an isError result that names the plan, never an empty "no data" answer.
 
 ## Docs
 
-- MCP setup for every client: https://github.com/SharpLu/ko-mcp/tree/main/docs/clients
+- MCP setup for every client: https://github.com/SharpLu/meigu-mcp/tree/main/docs/clients
 - Data notes (Chinese): https://meigu.io/methodology/
 
 ## Government contracts (USAspending)

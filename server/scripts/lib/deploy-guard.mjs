@@ -391,7 +391,7 @@ export function buildDiscordMessage(input) {
       : "MCP ROLLBACK FAILED -- mcp.meigu.io IS NOT VERIFIED HEALTHY";
   const head = [
     header,
-    `repo: ${input.repo ?? "SharpLu/ko-mcp"}  commit: ${(input.sha ?? "").slice(0, 7)}`,
+    `repo: ${input.repo ?? "SharpLu/meigu-mcp"}  commit: ${(input.sha ?? "").slice(0, 7)}`,
     `failed check: ${input.failedCheck ?? "unknown"}${input.checkDetail ? ` -- ${input.checkDetail}` : ""}`,
     `rolled back to version: ${input.rolledBackTo ?? "(none -- no rollback target captured)"}`,
     `failed version kept for forensics: ${input.failedVersionId ?? "(unknown)"} (never deleted)`,
