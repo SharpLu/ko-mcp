@@ -17,7 +17,7 @@
 | `typescript/sdk/` | `@ko-io/sdk`（TS REST 客户端） | npm | 源码 0.2.0（已发布 0.1.0） |
 | `typescript/mcp-proxy/` | `@ko-io/mcp-sec-data`（stdio→mcp.meigu.io 代理，**动态转发 tool 列表**） | npm | 源码 0.2.0（已发布 0.1.0） |
 
-公开名是 `mcp.meigu.io`；旧名 `mcp.ko.io` 路由到同一个 Worker，给已配置的客户端继续用，两条路由都在 `server/wrangler.toml`，别删旧的。
+公开名只有 `mcp.meigu.io`（路由在 `server/wrangler.toml`）；旧名 `mcp.ko.io` 已于 2026-12-22 删除。
 
 数据链：`ko-api (api.meigu.io serving) → server/ tools 代理 → MCP client（Claude / ChatGPT / …）`。
 worker 本身不碰 ClickHouse / D1，只是 ko-api 的薄客户端（`koFetch`）。

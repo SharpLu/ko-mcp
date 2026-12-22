@@ -106,7 +106,7 @@ try {
 | `maxRetries` | — | `2` |
 | `fetch` | — | global `fetch` |
 
-Prefer MCP? ko.io also ships a hosted MCP server at `https://mcp.ko.io/mcp` and a stdio bridge: [`@ko-io/mcp-sec-data`](https://www.npmjs.com/package/@ko-io/mcp-sec-data).
+Prefer MCP? there is also a hosted MCP server at `https://mcp.meigu.io/mcp` and a stdio bridge: [`@ko-io/mcp-sec-data`](https://www.npmjs.com/package/@ko-io/mcp-sec-data).
 
 MIT License.
 

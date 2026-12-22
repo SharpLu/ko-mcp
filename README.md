@@ -94,8 +94,6 @@ each source's publication schedule).
 > `@ko-io/sdk` and `@ko-io/mcp-sec-data` on npm. The hosted MCP endpoint and
 > REST API work today.
 
-`https://mcp.ko.io/mcp`, the previous address, still reaches the same server and tools.
-
 ## Connect your client
 
 | Client | Guide | One-liner |

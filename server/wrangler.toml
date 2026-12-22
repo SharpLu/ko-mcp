@@ -12,12 +12,11 @@ compatibility_date = "2025-03-03"
 # https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
-# mcp.meigu.io is the public name; mcp.ko.io stays for clients configured with it.
+# mcp.meigu.io is the only name. mcp.ko.io was removed on 2026-12-22.
 # `wrangler versions deploy` (the CI deploy) does not change routes: a route
 # added here takes effect only once it exists on the zone.
 routes = [
-  { pattern = "mcp.meigu.io/*", zone_name = "meigu.io" },
-  { pattern = "mcp.ko.io/*", zone_name = "ko.io" }
+  { pattern = "mcp.meigu.io/*", zone_name = "meigu.io" }
 ]
 
 [vars]

@@ -5,8 +5,7 @@ import { describe, expect, it } from "vitest";
 import worker from "../index.ts";
 
 /**
- * The public name is mcp.meigu.io; mcp.ko.io stays routed to the same Worker
- * for clients that were configured with it. None of this shows up in the golden
+ * The public name is mcp.meigu.io, and the only one. None of this shows up in the golden
  * gate: `wrangler dev` ignores routes and global_fetch_strictly_public.
  */
 const server = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -30,9 +29,9 @@ async function rpc(host, method, params = {}) {
 describe("public host", () => {
   const toml = read("wrangler.toml").replace(/^\s*#.*$/gm, "");
 
-  it("routes the new name and the old one", () => {
+  it("routes mcp.meigu.io and no other host", () => {
     expect(toml).toMatch(/pattern = "mcp\.meigu\.io\/\*", zone_name = "meigu\.io"/);
-    expect(toml).toMatch(/pattern = "mcp\.ko\.io\/\*", zone_name = "ko\.io"/);
+    expect(toml.match(/pattern = /g)).toHaveLength(1);
   });
 
   it("calls the live API, through its Worker route", () => {
@@ -41,10 +40,9 @@ describe("public host", () => {
     expect(toml).toMatch(/compatibility_flags = \[[^\]]*"global_fetch_strictly_public"/);
   });
 
-  it("answers both names with the same tools, and names only meigu.io in them", async () => {
-    const [now, old] = await Promise.all([rpc("mcp.meigu.io", "tools/list"), rpc("mcp.ko.io", "tools/list")]);
+  it("lists its tools, and names only meigu.io in them", async () => {
+    const now = await rpc("mcp.meigu.io", "tools/list");
     expect(now.result.tools.length).toBeGreaterThan(0);
-    expect(old.result).toEqual(now.result);
     expect(JSON.stringify(now.result)).not.toMatch(KO_IO);
   });
 
