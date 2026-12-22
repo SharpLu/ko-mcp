@@ -1,10 +1,10 @@
-export const DEFAULT_MCP_URL = "https://mcp.ko.io/mcp";
+export const DEFAULT_MCP_URL = "https://mcp.meigu.io/mcp";
 export const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 
 export interface ProxyConfig {
   /** Remote Streamable HTTP MCP endpoint. */
   url: string;
-  /** ko.io API key; omitted -> remote serves demo mode. */
+  /** meigu.io API key; omitted -> remote serves demo mode. */
   apiKey?: string;
   /** Max time to wait for the initial remote connection (ms). Default 10000. */
   connectTimeoutMs?: number;

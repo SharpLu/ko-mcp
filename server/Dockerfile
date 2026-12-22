@@ -1,7 +1,7 @@
 # Glama.ai listing check: start the MCP server and answer introspection.
-# Production runs on Cloudflare Workers (mcp.ko.io); this container runs the
+# Production runs on Cloudflare Workers (mcp.meigu.io); this container runs the
 # same worker locally via wrangler's miniflare runtime — no CF account, no
-# secrets (KO_API_URL defaults to the public https://api.ko.io).
+# secrets (KO_API_URL defaults to the public https://api.meigu.io).
 FROM node:22-slim
 
 WORKDIR /app

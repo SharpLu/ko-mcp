@@ -40,7 +40,7 @@ export function registerInsiderTools(server: McpServer, config: KoConfig) {
       "(2) without it -> one row per insider per trade date that AGGREGATES all that day's lines, split into " +
       "code P/S purchases/sales (open market or private) versus all acquisitions/dispositions " +
       "(which also count vests, exercises and tax withholding), with both dollar totals and the line count; " +
-      "when ko.io reports them, the Lines cell and structuredContent also carry that day's SEC codes " +
+      "when meigu.io reports them, the Lines cell and structuredContent also carry that day's SEC codes " +
       "(e.g. '4 (F 1, M 2, S 1)'). " +
       "Do not read an aggregate day's total disposed value as a sale decision; use the P/S columns, whose dollar " +
       "totals cover priced lines only (unpriced lines are counted and flagged as partial). " +
@@ -203,7 +203,7 @@ export function registerInsiderTools(server: McpServer, config: KoConfig) {
             shares_owned_after: dec(r.shares_owned_after),
             first_filed_date: r.first_filed_date ?? null,
             last_filed_date: r.last_filed_date ?? null,
-            // Always present on this grain (null = ko.io did not report codes),
+            // Always present on this grain (null = meigu.io did not report codes),
             // so the structured shape does not depend on the upstream version.
             transaction_codes: codesOf(r),
             transaction_code_breakdown: breakdownOf(r),
@@ -370,7 +370,7 @@ function completeness(lines: unknown, unpriced: unknown): boolean | null {
   return num(unpriced) === 0;
 }
 
-/** The day's distinct codes, when ko.io reported them (include=codes); else null. */
+/** The day's distinct codes, when meigu.io reported them (include=codes); else null. */
 function codesOf(r: InsiderDayRow): string[] | null {
   return Array.isArray(r.transaction_codes) ? r.transaction_codes.map(String) : null;
 }
@@ -390,7 +390,7 @@ function breakdownOf(r: InsiderDayRow) {
 
 /**
  * The Lines cell: "4" as before, or "4 (F 1, M 2, S 1)" -- lines per SEC code --
- * when ko.io reported the codes. The header stays "Lines" either way, so the
+ * when meigu.io reported the codes. The header stays "Lines" either way, so the
  * table's contract does not depend on the upstream version.
  */
 function linesCell(r: InsiderDayRow): string {

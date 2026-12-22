@@ -41,7 +41,7 @@ const envOf = (f: J) => ({ data: structuredClone(f.data), meta: structuredClone(
 /** Through a REAL McpServer + Client: the SDK validates structuredContent against outputSchema. */
 async function call(env: unknown, ticker: string) {
   mock.mockResolvedValue(env as never);
-  const config: KoConfig = { baseUrl: "https://api.ko.io", apiKey: "" };
+  const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
   const server = new McpServer({ name: "ko-sec-data", version: "test" });
   registerStockTools(server, config);
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -209,7 +209,7 @@ describe("get_stock_holders passes the equity_filer_baseline row view through", 
       data: { data: rows, totalCount: 2, page: 1, per_page: 20, totalPages: 1, quarterDate: "2026-06-30" },
       meta: { entity_grain: "filer" },
     } as never);
-    const config: KoConfig = { baseUrl: "https://api.ko.io", apiKey: "" };
+    const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
     const server = new McpServer({ name: "ko-sec-data", version: "test" });
     registerStockTools(server, config);
     const [a, b] = InMemoryTransport.createLinkedPair();

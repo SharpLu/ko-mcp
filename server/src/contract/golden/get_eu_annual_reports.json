@@ -2,9 +2,9 @@
   "tool": "get_eu_annual_reports",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-17",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:43353",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -93,14 +93,14 @@
           {
             "lines": [
               "H2 Sweden — Annual financial reports",
-              "TEXT *Grain: one row per annual financial report filing, newest publication first; ko.io serves register fields and links only.*",
-              "TEXT *Latest source date in ko.io: <DATE>.*",
-              "TEXT *ko.io Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
+              "TEXT *Grain: one row per annual financial report filing, newest publication first; meigu.io serves register fields and links only.*",
+              "TEXT *Latest source date in meigu.io: <DATE>.*",
+              "TEXT *Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "THEAD Published | Issuer | LEI | Period end | Report | Source",
               "TBODY",
               "BLANK",
-              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send a free ko.io API key (Authorization: Bearer ko_...) to page further.*",
+              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send an API key (Authorization: Bearer ko_...) to page further.*",
               "BLANK",
               "TEXT *Each row credits its source register verbatim (Source column; `source.attribution`). Quote the credit with the data.*",
               "TEXT *Copyright: Issuer-authored annual reports remain the issuer's copyright; FI's licence covers FI's data.*"
@@ -127,7 +127,7 @@
       "arguments": {
         "country": "fr"
       },
-      "why": "A two-letter market ko.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
+      "why": "A two-letter market meigu.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
       "contract": {
         "envelope": {
           "id": "number",
@@ -164,7 +164,7 @@
             "lines": [
               "H2 FR — Annual financial reports",
               "BLANK",
-              "TEXT **Status: not covered** -- ko.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
+              "TEXT **Status: not covered** -- meigu.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
             ],
             "tables": []
           }

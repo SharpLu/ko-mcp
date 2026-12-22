@@ -70,10 +70,10 @@ export function registerFinancialTools(server: McpServer, config: KoConfig) {
           content: [{
             type: "text",
             text:
-              `ko.io plan limit (PLAN_REQUIRED): annual financial statements for ${t} require Pro. ` +
+              `API plan limit (PLAN_REQUIRED): annual financial statements for ${t} require Pro. ` +
               "The Free plan and keyless access return only the latest quarterly statement, so the annual series " +
               "was withheld -- this is a limit of the caller's plan, not an absence of data. " +
-              "Use period_type='quarterly' for the latest quarter, or a Pro API key (https://ko.io/pricing).",
+              "Use period_type='quarterly' for the latest quarter, or an API key with Pro access.",
           }],
         };
       }

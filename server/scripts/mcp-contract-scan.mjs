@@ -1,15 +1,15 @@
 /**
- * Live contract scan of every MCP tool on mcp.ko.io.
+ * Live contract scan of every MCP tool on mcp.meigu.io.
  *
  *   node scripts/mcp-contract-scan.mjs                  # demo mode (NO key)
  *   MCP_KEY=ko_live_xxx node scripts/mcp-contract-scan.mjs   # with a real key
- *   MCP_BASE=https://mcp.ko.io node scripts/mcp-contract-scan.mjs
+ *   MCP_BASE=https://mcp.meigu.io node scripts/mcp-contract-scan.mjs
  *
  * Stateless Streamable HTTP: POST /mcp (JSON-RPC). With no key, the worker must
  * fall back to demo mode (free tier, rate-limited) -- NOT a deployment key, so
  * gated datasets (macro / filings) correctly return 403 here. Always exit 0.
  */
-const BASE = process.env.MCP_BASE || "https://mcp.ko.io";
+const BASE = process.env.MCP_BASE || "https://mcp.meigu.io";
 const KEY = process.env.MCP_KEY || "";
 const url = `${BASE}/mcp${KEY ? `?api_key=${KEY}` : ""}`;
 
@@ -26,11 +26,11 @@ async function rpc(method, params) {
   try { return JSON.parse(jsonStr); } catch { return { _raw: text, _status: res.status }; }
 }
 
-// Precise gate/error markers — koFetch throws "ko.io API error (403): Access
+// Precise gate/error markers — koFetch throws "meigu.io API error (403): Access
 // forbidden (check your plan)". Match that, NOT a bare "403" (data can contain
 // 403 as a substring of a CIK/value -> false positives).
-const GATE_RE = /ko\.io api error \(40[13]\)|access forbidden|authentication required|check your plan/i;
-const ERR_RE = /ko\.io api error \(5\d\d\)|not iterable|undefined is not|cannot read/i;
+const GATE_RE = /meigu\.io api error \(40[13]\)|access forbidden|authentication required|check your plan/i;
+const ERR_RE = /meigu\.io api error \(5\d\d\)|not iterable|undefined is not|cannot read/i;
 
 async function callTool(name, args) {
   const r = await rpc("tools/call", { name, arguments: args });

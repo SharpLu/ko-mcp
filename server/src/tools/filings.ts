@@ -9,7 +9,7 @@ import { FILINGS_LIST_OUTPUT, FILING_INDEX_OUTPUT, FILING_DOCUMENT_OUTPUT } from
  * SEC source-document gateway tools (internal#104).
  *
  * These surface the ORIGINAL filing documents (10-K / 13F / 8-K / ...) served
- * under ko.io. Design rule: get_filing_document returns a ko.io LINK + metadata
+ * under meigu.io. Design rule: get_filing_document returns a meigu.io LINK + metadata
  * (+ an optional extracted excerpt), and NEVER dumps a whole filing into model
  * context — iXBRL 10-Ks are 5-30 MB and would blow up context + cost.
  *
@@ -103,8 +103,8 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
   // ---------------------------------------------------------------------------
   defineTool(server, 
     "sec_get_filing_document",
-    "Get a source document from a SEC filing, served by ko.io. Returns a ko.io LINK to the rendered document (open in a browser) plus, optionally, an extracted text excerpt. Never returns the whole file — for full content, open the link or request a specific section. " +
-      "Requires a paid ko.io plan (Pro): on Free or keyless access the call returns an explicit plan-limit error. " +
+    "Get a source document from a SEC filing, served by meigu.io. Returns a meigu.io LINK to the rendered document (open in a browser) plus, optionally, an extracted text excerpt. Never returns the whole file — for full content, open the link or request a specific section. " +
+      "Requires a paid API plan (Pro): on Free or keyless access the call returns an explicit plan-limit error. " +
       "Use sec_list_filings / sec_get_filing_index (open on every plan) to find filings and their files.",
     {
       cik: z.string().max(200).describe("Company CIK number"),
@@ -117,7 +117,7 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
       const q = file ? `?file=${encodeURIComponent(file)}` : "";
 
       // Browsers can't send Authorization headers, so the View link must be a
-      // signed share link (ko.io-minted, expiring, scoped to this filing).
+      // signed share link (meigu.io-minted, expiring, scoped to this filing).
       // Fall back to the bare URL (works for API clients) if share fails.
       let htmlLink = new URL(`${base}${q}`, config.baseUrl).toString();
       let linkNote = "";
@@ -159,7 +159,7 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
       const lines = [
         `## SEC Filing Document`,
         `**CIK** ${cik} · **Accession** \`${accession_no}\`${file ? ` · **File** \`${file}\`` : " · primary document"}`,
-        `**Source:** SEC EDGAR · served by ko.io`,
+        `**Source:** SEC EDGAR · served by meigu.io`,
         `\n**View:** ${htmlLink}${linkNote}`,
       ];
 
@@ -190,9 +190,9 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
           } else {
             excerptStatus = "unavailable";
             if (res.status === 401 || res.status === 403) {
-              planDenied ??= `ko.io API error (${res.status}): excerpt refused (paid plan required)`;
+              planDenied ??= `meigu.io API error (${res.status}): excerpt refused (paid plan required)`;
             }
-            excerptFailure = `ko.io API error (${res.status})`;
+            excerptFailure = `meigu.io API error (${res.status})`;
             lines.push(`\n*(excerpt unavailable: ${res.status})*`);
           }
         } catch (e) {
@@ -210,7 +210,7 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
           content: [{
             type: "text" as const,
             text:
-              "ko.io could not serve this filing document right now (no signed link and no excerpt). " +
+              "meigu.io could not serve this filing document right now (no signed link and no excerpt). " +
               `Share link: ${shareFailure ?? "not attempted"}. Excerpt: ${excerptFailure ?? "not requested"}. ` +
               "This is a service failure, not evidence the document does not exist; retry, or use sec_get_filing_index.",
           }],
@@ -243,7 +243,7 @@ function planLimitResult(upstream: string) {
     content: [{
       type: "text" as const,
       text:
-        "ko.io plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid ko.io plan (Pro). " +
+        "API plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid API plan (Pro). " +
         "This caller is on the Free plan or keyless, so neither the signed link nor the excerpt can be served -- " +
         "this is a plan limit, not a missing document. sec_list_filings and sec_get_filing_index work on every plan; " +
         `SEC's own copy is on https://www.sec.gov/. Upstream said: ${upstream}`,

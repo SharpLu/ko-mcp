@@ -1,6 +1,6 @@
 <div align="center">
 
-# ko.io — Wall Street data feed for AI agents
+# meigu.io — Wall Street data feed for AI agents
 
 **One command connects Claude, Cursor, Windsurf, Zed, Codex, and any MCP client
 to 100M+ source-traced SEC records. Every answer traces to a real filing.**
@@ -10,9 +10,9 @@ to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 [![npm](https://img.shields.io/npm/v/%40ko-io%2Fsdk)](https://www.npmjs.com/package/@ko-io/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Website](https://ko.io) · [Docs](https://ko.io/docs) · [MCP Setup](https://ko.io/mcp) · [Get a free key](https://ko.io/console) · [Pricing](https://ko.io/pricing)
+[Website](https://meigu.io) · [MCP setup](#connect-your-client) · [Tool and REST reference](llms.txt) · [Data notes (Chinese)](https://meigu.io/methodology/)
 
-<img src="assets/demo.svg" alt="Claude querying NVDA institutional holders through the ko.io MCP server" width="760"/>
+<img src="assets/demo.svg" alt="Claude querying NVDA institutional holders through the meigu.io MCP server" width="760"/>
 
 </div>
 
@@ -21,7 +21,7 @@ to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 **In an AI agent (MCP)** — works instantly, no key needed:
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.ko.io/mcp
+claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
 Then ask: *"who is buying NVDA?"*, *"what did Congress trade last month?"*,
@@ -31,7 +31,7 @@ cites real filings.
 **Over REST** — keyless demo mode:
 
 ```bash
-curl "https://api.ko.io/api/v1/institutions?search=berkshire&demo=true"
+curl "https://api.meigu.io/api/v1/institutions?search=berkshire&demo=true"
 ```
 
 **In Python**:
@@ -43,7 +43,8 @@ pip install ko-edgar
 ```python
 from ko_edgar import KoClient
 
-ko = KoClient()  # demo mode; KoClient(api_key="ko_live_...") for your quota
+# demo mode; add api_key="ko_live_..." if you have a key
+ko = KoClient(base_url="https://api.meigu.io")
 for h in ko.stocks.holders("NVDA"):
     print(h["name"], h["holding_value"], h["action"])
 ```
@@ -57,11 +58,14 @@ npm install @ko-io/sdk
 ```ts
 import { KoClient } from "@ko-io/sdk";
 
-const ko = new KoClient(); // or { apiKey: "ko_live_..." }
+// demo mode; add apiKey: "ko_live_..." if you have a key
+const ko = new KoClient({ baseUrl: "https://api.meigu.io" });
 const { rows } = await ko.congress.trades({ sort: "recent" });
 ```
 
-Free keys are 200 calls/day, forever, no credit card → [ko.io/console](https://ko.io/console).
+Demo mode needs no account. Existing `ko_live_...` API keys keep working. The SDKs'
+built-in default host is the older `api.ko.io`, so pass `https://api.meigu.io` as above
+for current data.
 
 ## What's in this repo
 
@@ -69,7 +73,7 @@ Browse the [documentation index](docs/README.md) for setup guides, package docs,
 
 | Directory | What it is |
 |-----------|------------|
-| [`server/`](server) | **The hosted MCP server** (mcp.ko.io) — Cloudflare Worker, 32 tools, deployed from this repo |
+| [`server/`](server) | **The hosted MCP server** (mcp.meigu.io) — Cloudflare Worker, 32 tools, deployed from this repo |
 | [`docs/clients/`](docs/clients) | Verified setup guides for every MCP client |
 | [`python/`](python) | `ko-edgar` — official Python SDK (sync + async, typed) |
 | [`typescript/sdk/`](typescript/sdk) | `@ko-io/sdk` — official TypeScript SDK (Node 18+, browsers, edge) |
@@ -78,10 +82,10 @@ Browse the [documentation index](docs/README.md) for setup guides, package docs,
 | [`llms.txt`](llms.txt) | Machine-readable map of every tool and endpoint |
 
 The MCP server in [`server/`](server) is the exact code running at
-`https://mcp.ko.io/mcp` — every push to `main` that touches `server/` deploys
+`https://mcp.meigu.io/mcp` — every push to `main` that touches `server/` deploys
 it. You can also self-host it on your own Cloudflare account (`cd server`,
-drop the `routes` block in `wrangler.toml` — it is pinned to the `ko.io` zone —
-then `npx wrangler deploy`); it proxies to `api.ko.io` with your API key, so
+drop the `routes` block in `wrangler.toml` — it is pinned to our own zones —
+then `npx wrangler deploy`); it proxies to `api.meigu.io` with your API key, so
 your quota and plan follow you. The data pipelines behind the API run as a
 managed service (dual-region, 3-replica ClickHouse, 27 pipelines refreshing on
 each source's publication schedule).
@@ -90,16 +94,18 @@ each source's publication schedule).
 > `@ko-io/sdk` and `@ko-io/mcp-sec-data` on npm. The hosted MCP endpoint and
 > REST API work today.
 
+`https://mcp.ko.io/mcp`, the previous address, still reaches the same server and tools.
+
 ## Connect your client
 
 | Client | Guide | One-liner |
 |--------|-------|-----------|
-| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add ko-sec-data --transport http https://mcp.ko.io/mcp` |
+| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp` |
 | Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config or `npx -y @ko-io/mcp-sec-data` |
 | Cursor | [guide](docs/clients/cursor.md) | `~/.cursor/mcp.json` |
 | Windsurf | [guide](docs/clients/windsurf.md) | Cascade → MCP |
 | Zed | [guide](docs/clients/zed.md) | `context_servers` in settings |
-| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add ko-sec-data --url https://mcp.ko.io/mcp` |
+| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp` |
 | ChatGPT / Gemini / Grok | [guide](docs/clients/chatgpt-gemini-grok.md) | REST API / Custom GPT Actions |
 
 To use your own quota in any client, append `?api_key=YOUR_KEY` to the server
@@ -141,7 +147,7 @@ of inventing numbers.
 **Europe**: `get_eu_markets` · `get_eu_insider_dealings` · `get_eu_major_holdings` ·
 `get_eu_short_positions` · `get_eu_annual_reports` · `get_eu_issuer`
 
-Full parameter reference: [llms.txt](llms.txt) · [ko.io/docs](https://ko.io/docs)
+Full parameter reference: [llms.txt](llms.txt)
 
 ### Company financials
 
@@ -164,16 +170,15 @@ Free access covers the trailing 92 days. History requires Pro.
 Choose one window: `period`, `fiscal_year`, or `from`/`to`.
 Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence.
 No linked actions does not prove no contracts. Recent months are provisional; Defense reports about 90 days late.
-See the [methodology](https://ko.io/datasets/gov-contracts/).
 
 ## Why not scrape EDGAR directly?
 
 Excellent open-source tools exist for pulling raw filings from SEC EDGAR
 (e.g. [sec-edgar-mcp](https://github.com/stefanoamorelli/sec-edgar-mcp) — if
 you need one company's raw documents in a local process, it's a fine choice).
-ko.io solves a different problem — the questions raw EDGAR can't answer:
+meigu.io solves a different problem — the questions raw EDGAR can't answer:
 
-| | Raw EDGAR access | ko.io |
+| | Raw EDGAR access | meigu.io |
 |---|---|---|
 | "Get AAPL's latest 10-K" | ✅ | ✅ (filings gateway) |
 | "Who is buying NVDA across *all* institutions?" | ❌ needs every 13F parsed | ✅ 122ms |
@@ -183,22 +188,24 @@ ko.io solves a different problem — the questions raw EDGAR can't answer:
 | Works in web-based AI (claude.ai, ChatGPT) | ❌ local process | ✅ hosted MCP |
 | Setup | Python env + install | one command, zero install |
 
-## Plans
+## API limits
+
+Limits follow the plan of the API key you send; without a key you are in demo mode.
 
 | | Demo (no key) | Free | Pro | Builder |
 |---|---|---|---|---|
 | Calls/day | limited | 200 | 20,000 | 200,000 |
-| Rows/request | 500 | 500 | 5,000 | 50,000 |
+| Rows/request | 25 | 500 | 5,000 | 50,000 |
 | Core SEC data | ✅ | ✅ | ✅ | ✅ |
 | History depth | latest | latest | full | full |
 | Macro (Treasury/Fed/CPI/stress) | — | — | ✅ | ✅ |
 | Bulk export | — | — | — | ✅ |
 
-Quota resets 00:00 UTC. MCP and REST share one quota. Prices: <https://ko.io/pricing/>
+Quota resets 00:00 UTC. MCP and REST share one quota.
 
 ## Contributing
 
 Issues and PRs welcome — see [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 Security reports: [SECURITY.md](SECURITY.md).
 
-MIT © ko.io
+MIT — see [LICENSE](LICENSE).

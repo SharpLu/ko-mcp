@@ -15,13 +15,13 @@ const mock = vi.mocked(koFetch);
 
 function tools() {
   const { server, tools } = makeFakeServer();
-  registerEuTools(server, { baseUrl: "https://api.ko.io", apiKey: "" });
+  registerEuTools(server, { baseUrl: "https://api.meigu.io", apiKey: "" });
   return tools;
 }
 const call = (name: string, args: Record<string, unknown>) => tools().get(name)!.handler(args);
 
 const err = (status: number, code: string, details: Record<string, unknown> | null = null) =>
-  new KoApiError(`ko.io API error (${status}): x`, status, code, details);
+  new KoApiError(`meigu.io API error (${status}): x`, status, code, details);
 
 const SRC = { attribution: "Källa: Finansinspektionen (FI), 2026-10-11", source_date: "2026-10-10", retrieved_at: "2026-10-11T21:31:22Z", url: "https://marknadssok.fi.se/r/1", link_policy: "record", copyright_note: null };
 const PDMR = (over: Record<string, unknown> = {}) => ({
@@ -134,7 +134,7 @@ describe("EU lists: proxy contract", () => {
     const t = textOf(r);
     expect(t).toContain("## Sweden — Insider dealings (PDMR)");
     expect(t).toMatch(/\*Grain: one row per transaction line/);
-    expect(t).toContain("Latest source date in ko.io: 2026-10-11");
+    expect(t).toContain("Latest source date in meigu.io: 2026-10-11");
     expect(t).toContain("| Published | Issuer | Person | Role | Nature | Instrument | Quantity | Price | Trade date | Source |");
     expect(t).toContain("Källa: Finansinspektionen (FI), 2026-10-11 [record](https://marknadssok.fi.se/r/1)");
     expect(t).toContain("11,600 Antal");
@@ -276,7 +276,7 @@ describe("get_eu_issuer", () => {
     expect(t).toContain("## Skanska AB — Sweden issuer");
     expect(t).toContain("**LEI:** 549300UINV5RINHGMG07");
     expect(t).toMatch(/### Major holdings\nNo rows for this issuer\./);
-    expect(t).toMatch(/### Net short positions\nNot live on ko\.io for this market yet \(pending\)/);
+    expect(t).toMatch(/### Net short positions\nNot live on meigu\.io for this market yet \(pending\)/);
     expect(r.structuredContent).toMatchObject({
       status: "live", live_datasets: ["pdmr_dealings", "major_holdings"], major_holdings: [], short_positions: null, annual_reports: null,
     });
@@ -289,7 +289,7 @@ describe("get_eu_issuer", () => {
     mock.mockResolvedValue({ ...b, meta: { ...b.meta, rows_per_dataset: 100, softwall: { truncated: true, row_cap: 25 } } } as never);
     const t = textOf(await call("get_eu_issuer", { country: "se", issuer: "lei:549300UINV5RINHGMG07" }));
     expect(t).toContain("Newest rows per dataset (up to 100 each)");
-    expect(t).toContain("Keyless access caps each list at 25 rows; more rows may exist. Send a free ko.io API key");
+    expect(t).toContain("Keyless access caps each list at 25 rows; more rows may exist. Send an API key");
 
     mock.mockReset();
     mock.mockResolvedValue({ ...b, meta: { country: "SE", live_datasets: ["pdmr_dealings"] } } as never);

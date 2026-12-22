@@ -1,7 +1,7 @@
 {
   "tool": "get_gov_contracts",
   "planGated": false,
-  "capturedAt": "2026-10-10",
+  "capturedAt": "2026-12-22",
   "provenance": {
     "source": "src/__tests__/contract/gov-golden.test.mjs",
     "mode": "recordings",
@@ -96,7 +96,7 @@
               "H2 Government contracts — BOEING CO (BA)",
               "TEXT Window: <DATE> to <DATE> (action date).",
               "TEXT Amounts are signed obligations, not payments. Recent months are provisional (*); partial months are marked ~. Defense reports about <VAL> days late.",
-              "TEXT Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership. [Methodology](<URL>)",
+              "TEXT Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership.",
               "BLANK",
               "THEAD Gross obligations (USD) | Deobligations (USD) | Net obligations (USD) | Actions | Awards | Agencies",
               "TBODY",
@@ -225,7 +225,7 @@
               "H2 Government contracts — BOEING CO (BA)",
               "TEXT Window: <DATE> to <DATE> (action date).",
               "TEXT Amounts are signed obligations, not payments. Recent months are provisional (*); partial months are marked ~. Defense reports about <VAL> days late.",
-              "TEXT Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership. [Methodology](<URL>)",
+              "TEXT Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership.",
               "TEXT No contract actions linked to BA in this window for the selected agency filters; this is not evidence of zero federal contracts.",
               "BLANK",
               "THEAD Gross obligations (USD) | Deobligations (USD) | Net obligations (USD) | Actions | Awards | Agencies",
@@ -312,7 +312,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data."
+              "TEXT meigu.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data."
             ],
             "tables": []
           }

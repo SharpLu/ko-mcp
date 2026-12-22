@@ -37,7 +37,7 @@ import { registerEuTools } from "../tools/eu.js";
 const mock = vi.mocked(koFetch);
 
 async function connect(apiKey = "") {
-  const config: KoConfig = { baseUrl: "https://api.ko.io", apiKey };
+  const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey };
   const server = new McpServer({ name: "ko-sec-data", version: "test" });
   for (const reg of [
     registerInstitutionTools, registerStockTools, registerInsiderTools, registerCongressTools, registerSearchTool,
@@ -63,7 +63,7 @@ async function call(name: string, args: Record<string, unknown>, apiKey = ""): P
 const text = (r: Result) => r.content.map((c) => c.text).join("\n");
 const env = (data: unknown, meta: Record<string, unknown> = {}) => ({ data, meta });
 
-// Minimal but realistic rows (shapes from live api.ko.io, 2026-09-26).
+// Minimal but realistic rows (shapes from live api.meigu.io, 2026-09-26).
 const HOLDING = {
   cik: "1067983", quarter_date: "2026-06-30", ticker: "AAPL", name_of_issuer: "APPLE INC", shares_held: "227917808",
   holding_value: "65950296923", total_portfolio_value: "1", portfolio_weight_pct: 22.04, action: "UNCHANGED",
@@ -207,9 +207,9 @@ const FIXTURES: Record<string, Fixture> = {
   },
   sec_get_filing_document: {
     args: { cik: "320193", accession_no: "0000320193-25-000079" },
-    populated: same({ url: "https://api.ko.io/signed", expires_at: "2026-09-27T00:00:00Z" }),
+    populated: same({ url: "https://api.meigu.io/signed", expires_at: "2026-09-27T00:00:00Z" }),
     // "Empty": a signed link but the excerpt is unavailable -- still a usable, successful answer.
-    empty: same({ url: "https://api.ko.io/signed", expires_at: "2026-09-27T00:00:00Z" }),
+    empty: same({ url: "https://api.meigu.io/signed", expires_at: "2026-09-27T00:00:00Z" }),
     fetchStatus: { populated: 200, empty: 404 },
   },
   get_treasury_yields: { args: {}, populated: same([{ date: "2026-09-25", m1: 4.1, m3: 4, m6: 3.9, y1: 3.8, y2: 3.6, y5: 3.7, y10: 4.1, y30: 4.7 }]), empty: same([]) },
@@ -345,7 +345,7 @@ describe("get_insider_trades: partial dollar totals are labelled (R1 #5)", () =>
 });
 
 describe("sec_get_filing_document: a confirmed plan denial is not laundered into success (R1 #6)", () => {
-  const denied = () => new KoApiError("ko.io API error (403): Access forbidden (check your plan): Source filing documents require Pro.", 403, "PLAN_REQUIRED", null);
+  const denied = () => new KoApiError("meigu.io API error (403): Access forbidden (check your plan): Source filing documents require Pro.", 403, "PLAN_REQUIRED", null);
   const args = FIXTURES.sec_get_filing_document.args;
 
   const cases: Array<{ name: string; share: "denied" | "ok" | "5xx" | "timeout"; excerpt: number | "timeout" | "network"; expect: "plan" | "success" | "failure" }> = [
@@ -364,9 +364,9 @@ describe("sec_get_filing_document: a confirmed plan denial is not laundered into
     it(c.name, async () => {
       mock.mockImplementation(async () => {
         if (c.share === "denied") throw denied();
-        if (c.share === "5xx") throw new KoApiError("ko.io API error (502): Upstream error", 502, null, null);
+        if (c.share === "5xx") throw new KoApiError("meigu.io API error (502): Upstream error", 502, null, null);
         if (c.share === "timeout") throw new KoTimeoutError(20000, "/share");
-        return { url: "https://api.ko.io/signed", expires_at: "2026-09-27T00:00:00Z" } as never;
+        return { url: "https://api.meigu.io/signed", expires_at: "2026-09-27T00:00:00Z" } as never;
       });
       if (c.excerpt === "timeout") {
         globalThis.fetch = (async () => { const e = new Error("t"); e.name = "TimeoutError"; throw e; }) as unknown as typeof fetch;
@@ -426,7 +426,7 @@ describe("get_stock_holders: entity grain and family attribution survive the pro
   it("an older build without the metadata says the grain is not stated (null, not guessed)", async () => {
     mock.mockResolvedValue(env({ data: [HOLDER], totalCount: 1, totalPages: 1, quarterDate: "2026-06-30" }) as never);
     const r = await call("get_stock_holders", { ticker: "AAPL" });
-    expect(text(r)).toMatch(/Entity grain:\*\* not stated by ko\.io/);
+    expect(text(r)).toMatch(/Entity grain:\*\* not stated by meigu\.io/);
     expect(r.structuredContent).toMatchObject({ entity_grain: null, family: null });
     expect(r.structuredContent!.rows[0]).toMatchObject({ family: null, equity_shares: null, has_option_legs: null });
   });

@@ -2,9 +2,9 @@
   "tool": "get_eu_major_holdings",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-17",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:43353",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -71,7 +71,7 @@
                     "shares": "string",
                     "votes": "string"
                   },
-                  "comment": "null",
+                  "comment": "string",
                   "event_date": "string",
                   "event_date_kind": "string",
                   "holders": {
@@ -83,8 +83,8 @@
                     "cash_votes_pct": "string",
                     "physical_votes": "null",
                     "physical_votes_pct": "null",
-                    "votes": "string",
-                    "votes_pct": "string"
+                    "votes": "null",
+                    "votes_pct": "null"
                   },
                   "issuer": {
                     "id": "string",
@@ -124,13 +124,13 @@
             "lines": [
               "H2 Sweden — Major holdings",
               "TEXT *Grain: one row per voting-rights notification, newest first; Votes % includes financial instruments, Shares % is shares only.*",
-              "TEXT *Latest source date in ko.io: <DATE>.*",
-              "TEXT *ko.io Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
+              "TEXT *Latest source date in meigu.io: <DATE>.*",
+              "TEXT *Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "THEAD Event date | Issuer | Holder(s) | Votes % after | Shares % after | Instruments % | Reason | Source",
               "TBODY",
               "BLANK",
-              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send a free ko.io API key (Authorization: Bearer ko_...) to page further.*",
+              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send an API key (Authorization: Bearer ko_...) to page further.*",
               "BLANK",
               "TEXT *Each row credits its source register verbatim (Source column; `source.attribution`). Quote the credit with the data.*"
             ],
@@ -158,7 +158,7 @@
       "arguments": {
         "country": "fr"
       },
-      "why": "A two-letter market ko.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
+      "why": "A two-letter market meigu.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
       "contract": {
         "envelope": {
           "id": "number",
@@ -195,7 +195,7 @@
             "lines": [
               "H2 FR — Major holdings",
               "BLANK",
-              "TEXT **Status: not covered** -- ko.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
+              "TEXT **Status: not covered** -- meigu.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
             ],
             "tables": []
           }

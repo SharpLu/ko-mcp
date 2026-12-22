@@ -30,7 +30,7 @@ function optionFlag(h: LegFields): boolean | null {
   return null;
 }
 
-/** A `family {slug,name,canonical_cik}` object from ko.io (SPEC C2), or null. */
+/** A `family {slug,name,canonical_cik}` object from meigu.io (SPEC C2), or null. */
 function familyRef(v: unknown): { slug: string | null; name: string | null; canonical_cik: string | null } | null {
   if (!v || typeof v !== "object" || Array.isArray(v)) return null;
   const f = v as Record<string, unknown>;
@@ -167,7 +167,7 @@ export function registerStockTools(server: McpServer, config: KoConfig) {
       // (meta.entity_grain; this route is filer grain: one row per 13F filer
       // CIK, never folded into its manager family). It used to be dropped at
       // this boundary. Carried through verbatim, with any family attribution
-      // ko.io sends (meta.family / requested_cik, row.family,
+      // meigu.io sends (meta.family / requested_cik, row.family,
       // row.reported_by_members); absent on older builds -> null, not guessed.
       const entityGrain = env.meta.entity_grain === "filer" || env.meta.entity_grain === "family"
         ? (env.meta.entity_grain as "filer" | "family") : null;
@@ -207,7 +207,7 @@ export function registerStockTools(server: McpServer, config: KoConfig) {
           ? "**Entity grain:** filer -- each row is ONE 13F filer CIK, not a manager family (one family's filers can appear as separate rows)."
           : entityGrain === "family"
             ? `**Entity grain:** family -- rows are consolidated manager families${holdersGrain.family?.name ? ` (${holdersGrain.family.name})` : ""}.`
-            : "**Entity grain:** not stated by ko.io for this response; rows are keyed by filer CIK.",
+            : "**Entity grain:** not stated by meigu.io for this response; rows are keyed by filer CIK.",
       ];
       const w = windowLine(env.meta);
       if (w) lines.push(w);
@@ -301,7 +301,7 @@ export function registerStockTools(server: McpServer, config: KoConfig) {
     "Get institutional buying/selling activity trend for a stock over multiple quarters. Shows how many institutions are buying vs selling, net share changes, and value flows — useful for detecting accumulation or distribution patterns. " +
       "Plan limits: Free/keyless access covers the latest 13F quarter only; the multi-quarter trend requires Pro. " +
       "Omit `quarters` to get the most your plan allows. structuredContent carries the exact net shares/values. " +
-      "Each quarter carries ko.io's comparability state (comparable / split_adjusted with its split factor / " +
+      "Each quarter carries meigu.io's comparability state (comparable / split_adjusted with its split factor / " +
       "not_comparable / first_reported): a null share or value flow means UNKNOWN (withheld), never zero.",
     {
       ticker: z.string().max(200).describe("Stock ticker symbol"),
@@ -333,7 +333,7 @@ export function registerStockTools(server: McpServer, config: KoConfig) {
           env = asEnvelope<ActivityResponse>(
             await koFetch<unknown>(config, path, { type: "activity" }, { envelope: true }),
           );
-          planNote = `Your ko.io plan allows fewer than the default ${DEFAULT_ACTIVITY_QUARTERS} quarters; returned the plan maximum.`;
+          planNote = `Your API plan allows fewer than the default ${DEFAULT_ACTIVITY_QUARTERS} quarters; returned the plan maximum.`;
         } else {
           throw e;
         }
@@ -546,7 +546,7 @@ export function registerStockTools(server: McpServer, config: KoConfig) {
       const w = windowLine(env.meta);
       if (w) lines.push("", w);
       if (env.meta.softwall?.truncated) {
-        lines.push(`*This series was capped at ${env.meta.softwall.row_cap} rows by the caller's ko.io plan; the summary covers only the rows returned.*`);
+        lines.push(`*This series was capped at ${env.meta.softwall.row_cap} rows by the caller's API plan; the summary covers only the rows returned.*`);
       }
 
       return {
@@ -637,7 +637,7 @@ const CHANGES_BASIS = "equity_filer_baseline";
 
 const CHANGES_DEFINITION =
   "common stock only (option legs excluded); one holder per filer CIK; only filers with a usable " +
-  "prior-quarter 13F baseline in ko.io are classified as new/added/trimmed/exited/unchanged -- filers " +
+  "prior-quarter 13F baseline in meigu.io are classified as new/added/trimmed/exited/unchanged -- filers " +
   "without one are counted as no_baseline, never as new buyers.";
 
 const CHANGE_COUNTS = ["new", "added", "trimmed", "exited", "unchanged", "no_baseline", "holders"] as const;
@@ -747,7 +747,7 @@ function comparabilityCell(c: Comparability | null): string {
   return c.comparability;
 }
 
-/** The summary bullet(s): state, what it means for the numbers, ko.io's reason. */
+/** The summary bullet(s): state, what it means for the numbers, meigu.io's reason. */
 function comparabilityLines(c: Comparability | null): string[] {
   if (!c) return [];
   const reason = c.reason ? ` Reason: ${c.reason}` : "";

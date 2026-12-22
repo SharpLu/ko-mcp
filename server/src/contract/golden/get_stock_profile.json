@@ -1,9 +1,10 @@
 {
   "tool": "get_stock_profile",
   "planGated": false,
-  "capturedAt": "2026-09-26",
+  "activationGated": false,
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:53816",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -107,7 +108,7 @@
       "arguments": {
         "ticker": "ZZZQQ"
       },
-      "why": "Unknown ticker -- upstream 404 surfaced as isError with the ko.io error class.",
+      "why": "Unknown ticker -- upstream 404 surfaced as isError with the meigu.io error class.",
       "contract": {
         "envelope": {
           "id": "number",
@@ -129,7 +130,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (404): Not found: Stock with ticker ZZZQQ not found"
+              "TEXT meigu.io API error (404): Not found: Stock with ticker ZZZQQ not found"
             ],
             "tables": []
           }

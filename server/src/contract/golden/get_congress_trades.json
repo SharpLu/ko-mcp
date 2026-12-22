@@ -1,9 +1,10 @@
 {
   "tool": "get_congress_trades",
   "planGated": false,
-  "capturedAt": "2026-09-26",
+  "activationGated": false,
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:62061",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -81,7 +82,7 @@
               "THEAD # | Member | Chamber | Ticker | Asset | Type | Date | Disclosed | Amount | Owner",
               "TBODY",
               "BLANK",
-              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send a free ko.io API key (Authorization: Bearer ko_...) to page further.*"
+              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send an API key (Authorization: Bearer ko_...) to page further.*"
             ],
             "tables": [
               {

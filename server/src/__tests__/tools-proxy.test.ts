@@ -29,7 +29,7 @@ const mock = vi.mocked(koFetch);
 
 function registerAll() {
   const { server, tools } = makeFakeServer();
-  const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+  const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
   registerInstitutionTools(server, config);
   registerStockTools(server, config);
   registerInsiderTools(server, config);

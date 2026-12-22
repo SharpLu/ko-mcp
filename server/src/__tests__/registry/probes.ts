@@ -103,14 +103,14 @@ export function cannedResponse(path: string): unknown {
     return [{ cik: '1067983', name: 'Berkshire Hathaway', slug: 'berkshire-hathaway' }];
   }
   if (path.endsWith('/share')) {
-    return { url: 'https://api.ko.io/signed', expires_at: '2026-09-13T00:00:00Z' };
+    return { url: 'https://api.meigu.io/signed', expires_at: '2026-09-13T00:00:00Z' };
   }
   return [];
 }
 
 export function registerAllTools(): Map<string, CapturedTool> {
   const { server, tools } = makeFakeServer();
-  const config = { baseUrl: 'https://api.ko.io', apiKey: '' };
+  const config = { baseUrl: 'https://api.meigu.io', apiKey: '' };
   registerInstitutionTools(server, config);
   registerStockTools(server, config);
   registerInsiderTools(server, config);

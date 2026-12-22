@@ -19,7 +19,7 @@ const Dec = z
   .string()
   .regex(/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/)
   .nullable()
-  .describe("Exact decimal string as served by ko.io (not rounded); null = unknown");
+  .describe("Exact decimal string as served by meigu.io (not rounded); null = unknown");
 
 const Str = z.string().nullable();
 const Int = z.number().int().nullable();
@@ -29,14 +29,14 @@ export const PAGING = z
     page: z.number().int(),
     per_page: z.number().int(),
     returned: z.number().int(),
-    total_count: Int.describe("Total rows matching the request, when ko.io reported it"),
+    total_count: Int.describe("Total rows matching the request, when meigu.io reported it"),
     has_more: z.boolean().nullable().describe("null = a full page came back and more MAY exist"),
     next_page: Int.describe("Next page THIS caller can open; null when there is none (or sign-in is required)"),
-    continuation: Str.describe("SIGNIN_REQUIRED = page>1 needs a (free) ko.io API key"),
+    continuation: Str.describe("SIGNIN_REQUIRED = page>1 needs an API key"),
     plan_row_cap: Int.describe("Row cap the caller's plan applied to this page, if any"),
     truncated_by_plan: z.boolean().describe("True when the plan's row cap withheld rows from this page"),
   })
-  .describe("Paging state reconciled from ko.io meta.total_count and meta.softwall");
+  .describe("Paging state reconciled from meigu.io meta.total_count and meta.softwall");
 
 export const PLAN_LIMIT = z
   .object({
@@ -50,7 +50,7 @@ export const PLAN_LIMIT = z
     continuation: Str,
   })
   .nullable()
-  .describe("The Free/keyless plan limits ko.io applied to this answer (null for paid callers)");
+  .describe("The Free/keyless plan limits meigu.io applied to this answer (null for paid callers)");
 
 // ── get_insider_trades ──────────────────────────────────────────────────────
 export const INSIDER_TRADES_OUTPUT = {
@@ -98,7 +98,7 @@ export const INSIDER_TRADES_OUTPUT = {
         .array(z.string())
         .nullable()
         .optional()
-        .describe("Distinct SEC Form 4 codes aggregated into this day (e.g. [\"F\",\"M\",\"S\"]); null = not reported by ko.io"),
+        .describe("Distinct SEC Form 4 codes aggregated into this day (e.g. [\"F\",\"M\",\"S\"]); null = not reported by meigu.io"),
       transaction_code_breakdown: z
         .array(
           z.object({
@@ -125,19 +125,19 @@ export const INSIDER_TRADES_OUTPUT = {
 export const INSTITUTION_HOLDINGS_OUTPUT = {
   requested: z.string().describe("The institution identifier the caller passed"),
   requested_cik: Str.describe("The CIK/slug the request was made for"),
-  resolved_cik: Str.describe("The CIK ko.io answered for (the family's canonical CIK at family grain)"),
+  resolved_cik: Str.describe("The CIK meigu.io answered for (the family's canonical CIK at family grain)"),
   entity_grain: z
     .enum(["filer", "family", "unknown"])
     .describe("filer = one 13F filer's own filing; family = consolidated across a manager family's filers"),
   family: z
     .object({ slug: Str, name: Str, canonical_cik: Str })
     .nullable()
-    .describe("The manager family, when the answer is at family grain and ko.io named it"),
+    .describe("The manager family, when the answer is at family grain and meigu.io named it"),
   security_grain: z
     .enum(["security", "issuer", "mixed"])
     .describe("security = one row per security/share class; issuer = share classes of one issuer merged; mixed = portfolio with some merged rows"),
   ticker_filter: Str,
-  position_basis: Str.describe("What shares_held/holding_value count, when ko.io stated it (e.g. 13f_reported_all_legs)"),
+  position_basis: Str.describe("What shares_held/holding_value count, when meigu.io stated it (e.g. 13f_reported_all_legs)"),
   view: z
     .enum(["snapshot", "history"])
     .describe("snapshot = one quarter's holdings; history = one position across quarters (family + ticker), one row per quarter, newest first"),
@@ -179,7 +179,7 @@ export const STOCK_HOLDERS_OUTPUT = {
   entity_grain: z
     .enum(["filer", "family"])
     .nullable()
-    .describe("filer = each row is one 13F filer CIK (not consolidated into manager families); null = ko.io did not state it"),
+    .describe("filer = each row is one 13F filer CIK (not consolidated into manager families); null = meigu.io did not state it"),
   requested_cik: Str,
   family: z.object({ slug: Str, name: Str, canonical_cik: Str }).nullable(),
   total_institutions: Int,
@@ -197,13 +197,13 @@ export const STOCK_HOLDERS_OUTPUT = {
       call_shares: Dec,
       put_shares: Dec,
       has_option_legs: z.boolean().nullable(),
-      family: z.object({ slug: Str, name: Str, canonical_cik: Str }).nullable().describe("The manager family this holder belongs to, when ko.io attributes it"),
+      family: z.object({ slug: Str, name: Str, canonical_cik: Str }).nullable().describe("The manager family this holder belongs to, when meigu.io attributes it"),
       reported_by_members: Int,
       equity_share_change: Dec.optional().describe(
-        "Common-share change on the equity_filer_baseline basis (split-restated); null = no usable prior-quarter baseline (unknown, never zero). Absent when ko.io did not send it",
+        "Common-share change on the equity_filer_baseline basis (split-restated); null = no usable prior-quarter baseline (unknown, never zero). Absent when meigu.io did not send it",
       ),
       equity_action: Str.optional().describe("NEW | ADDED | TRIMMED | EXITED | UNCHANGED on the equity_filer_baseline basis; null = not classified"),
-      flags: z.array(z.string()).optional().describe("e.g. NO_BASELINE (no prior-quarter 13F in ko.io), DEALER (market maker / dealer desk)"),
+      flags: z.array(z.string()).optional().describe("e.g. NO_BASELINE (no prior-quarter 13F in meigu.io), DEALER (market maker / dealer desk)"),
     }),
   ),
   paging: PAGING,
@@ -218,7 +218,7 @@ export const STOCK_HOLDERS_OUTPUT = {
 const Num = z.number().nullable();
 // ko-api's quarter-level comparability guard. Passed through verbatim (a
 // string, not an enum, so a new upstream state cannot fail validation).
-// Present only when ko.io sent it.
+// Present only when meigu.io sent it.
 const COMPARABILITY = Str.optional().describe(
   "comparable | split_adjusted (last quarter's shares x split_factor before classifying) | not_comparable " +
     "(share and value flows withheld -> null) | first_reported (no 13F filer held it last quarter: no prior-quarter " +
@@ -239,7 +239,7 @@ const ACTIVITY_CHANGES = z
     no_baseline: Int.describe("Filers with no usable prior-quarter baseline: not classified as new/added/..."),
     holders: Int,
     comparability: COMPARABILITY,
-    comparability_reason: Str.optional().describe("ko.io's prose for the comparability state; null when comparable"),
+    comparability_reason: Str.optional().describe("meigu.io's prose for the comparability state; null when comparable"),
     split_factor: Num.optional().describe(
       "split_adjusted only: last quarter's shares were multiplied by this factor before classifying (e.g. 10 = 10-for-1); null otherwise",
     ),
@@ -261,8 +261,8 @@ const ACTIVITY_CHANGES = z
   .optional()
   .describe(
     "equity_filer_baseline: common stock only (option legs excluded); one holder per filer CIK; only filers with a " +
-      "usable prior-quarter baseline are classified. Same names/values as ko.io REST `changes`. A null share/value flow " +
-      "means UNKNOWN (withheld), never zero. null = ko.io could not compute `changes` for this quarter; absent when ko.io did not send it.",
+      "usable prior-quarter baseline are classified. Same names/values as meigu.io REST `changes`. A null share/value flow " +
+      "means UNKNOWN (withheld), never zero. null = meigu.io could not compute `changes` for this quarter; absent when meigu.io did not send it.",
   );
 
 const ACTIVITY_ROW = z.object({
@@ -468,7 +468,7 @@ export const FILING_DOCUMENT_OUTPUT = {
   file: Str,
   link: z.object({
     url: z.string(),
-    signed: z.boolean().describe("true = ko.io-signed, expiring link a browser can open; false = needs a paid API key"),
+    signed: z.boolean().describe("true = meigu.io-signed, expiring link a browser can open; false = needs a paid API key"),
     expires_at: Str,
   }),
   excerpt: z.object({
@@ -559,7 +559,7 @@ const EU_SOURCE = z
   .describe("Per-row source credit");
 
 const EU_ISSUER_REF = z.object({
-  id: Str.describe("ko.io issuer id (lei:, isin:, co: or name:) -- pass to get_eu_issuer or as `issuer`"),
+  id: Str.describe("meigu.io issuer id (lei:, isin:, co: or name:) -- pass to get_eu_issuer or as `issuer`"),
   name: Str,
   lei: Str,
   isin: Str,
@@ -647,7 +647,7 @@ const euList = (row: z.ZodTypeAny) => ({
   country: z.string().describe("Market code as requested, upper-case"),
   dataset: EU_DATASET,
   status: EU_STATUS,
-  covered_countries: z.array(z.string()).nullable().describe("Markets ko.io covers; set when status is not_covered"),
+  covered_countries: z.array(z.string()).nullable().describe("Markets meigu.io covers; set when status is not_covered"),
   issuer_filter: Str,
   latest_source_date: Str,
   latest_retrieved_at: Str,

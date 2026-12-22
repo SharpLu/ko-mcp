@@ -7,7 +7,7 @@ name: Golden contract gate (PR)
 #
 # No secret of any kind is needed or read. `npm run golden:gate` boots
 # `wrangler dev` on a loopback port (no Cloudflare credentials) and the Worker
-# under test calls api.ko.io keyless (`demo=true`), exactly as in the deploy
+# under test calls api.meigu.io keyless (`demo=true`), exactly as in the deploy
 # job. So the job runs identically for same-repo and fork PRs: `pull_request`
 # (never `pull_request_target`) gives fork runs a read-only token and no secrets,
 # and there is nothing here that would want one.

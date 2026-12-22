@@ -24,13 +24,13 @@ commit under test** and compares the **contract**:
 | heading words, bold label text, section order | which rows came back |
 | every table's column list, character for character | the order of rows |
 | table-vs-prose (a table degenerating into a sentence is a failure) | |
-| the *class* of an error: `ko.io API error (403): Access forbidden ...` | the variable part of a leaked upstream URL (normalised to `<URL>`) |
+| the *class* of an error: `meigu.io API error (403): Access forbidden ...` | the variable part of a leaked upstream URL (normalised to `<URL>`) |
 | a zod `-32602` validation body, verbatim | |
 
 Values are erased by `normalizeLine`: money, percents, ISO dates, accession
 numbers, URLs, and then a backstop that turns **any remaining whitespace-delimited
 token containing a digit** into `<VAL>`. Exactly two digit-bearing forms survive,
-because both are classes rather than values: `ko.io API error (NNN)` and
+because both are classes rather than values: `meigu.io API error (NNN)` and
 `(excerpt unavailable: NNN)`. A 403 becoming a 404 must fail the gate. A price
 becoming a different price must not.
 
@@ -61,13 +61,13 @@ Here staleness is not mitigated, it is **unreachable**:
 2. **A remote base is refused, not merely discouraged.** `assertLoopback()` in
    `src/contract/skeleton.mjs` throws on any host that is not
    `127.0.0.1` / `localhost` / `[::1]`, and `runGoldenGate` calls it before its
-   first fetch. Pointing this gate at `mcp.ko.io` is not a configuration option.
+   first fetch. Pointing this gate at `mcp.meigu.io` is not a configuration option.
    Two offline tests assert the refusal.
 3. **It runs before the upload.** Red means nothing shipped, so there is never a
    deployed build for the gate to confuse with this one -- which also makes it a
    real gate rather than a post-mortem.
 
-The Worker under test does still call `api.ko.io`, and Cloudflare's edge may
+The Worker under test does still call `api.meigu.io`, and Cloudflare's edge may
 well serve that from cache. That cannot make this gate stale: a cached ko-api
 response is a response **from the same contract**, and the gate compares
 contract and never values. A stale ko-api body has the same field names as a
@@ -157,7 +157,7 @@ signature in a response body, only in latency: the same input produced a 60.2 s
 `koFetch` is now bounded at `KO_FETCH_TIMEOUT_MS` = 20 s -- under the 30 s the
 upstream ko-api route declares, ~19x the slowest healthy call ever measured
 (1,050 ms) -- and a stall raises `KoTimeoutError`, which reads as OUR limit and
-never as a `ko.io API error (5xx)`. `sec_get_filing_index.empty` is pinned again
+never as a `meigu.io API error (5xx)`. `sec_get_filing_index.empty` is pinned again
 as a result. Retry and circuit breaking remain out of scope and belong to the SLO
 wave.
 
@@ -202,7 +202,7 @@ untested here. The fixtures carry `planGated: true`, their `why` strings say
 `npm test` asserts all five are flagged and all five actually pin a 403. Nobody
 should be able to read these fixtures later and count them as tool coverage.
 
-Closing the gap needs a paid-tier ko.io key. At capture time `.secrets/` was
+Closing the gap needs a paid-tier API key. At capture time `.secrets/` was
 empty, `CLOUDFLARE_API_TOKEN` was unset and `wrangler whoami` reported not
 logged in, so the QA Pro key (`qa_mcp_test_f7a2b3e7`, in prod D1) could not be
 read.
@@ -244,26 +244,26 @@ mechanism stays in `cases.mjs` for a future market-gated tool with no live marke
 ### Activation runbook (ko-mcp half)
 
 **Trigger:** ko-api's `KO_EU_LIVE` changes `EU_LIVE`: SE is removed. NL, UK or DK
-alone leaves every case green; call the newly live tools on mcp.ko.io by hand
+alone leaves every case green; call the newly live tools on mcp.meigu.io by hand
 instead (step 5). The flip is not a ko-mcp change, so nothing here notices it:
 after it, **every** ko-mcp `server/**` deploy fails its golden gate -- and so does
 the same gate on every `server/**` pull request (`.github/workflows/golden-pr.yml`)
 -- until the steps below land. Do them in the same authorized sitting as the flip:
 
-1. **Purge everything** on the ko.io zone (ko-api's activation step already
+1. **Purge everything** on the meigu.io zone (ko-api's activation step already
    does). Pending 404s carry `s-maxage=3600`; without the purge a re-capture
    can re-pin the old state.
 2. Branch ko-mcp from `origin/main`. In `src/contract/cases.mjs` move the
    market that changed: `EU_LIVE` (with `EU_LIVE_ISSUER`) to a live market. Check first that the
    issuer has rows in all four sections:
-   `curl -s 'https://api.ko.io/api/v1/eu/<cc>/issuers/<id>?demo=true'`.
+   `curl -s 'https://api.meigu.io/api/v1/eu/<cc>/issuers/<id>?demo=true'`.
 3. For the five tools run
    `npm run golden:capture -- --tool get_eu_insider_dealings --tool get_eu_major_holdings --tool get_eu_short_positions --tool get_eu_annual_reports --tool get_eu_issuer`
-   (keyless, live api.ko.io). Read the diff: only the moved market's cases may change.
+   (keyless, live api.meigu.io). Read the diff: only the moved market's cases may change.
 4. Update `why` strings and the test's expectations if the case set changed, and
    the counts in section 3.
 5. Merge -> the deploy runs the golden gate -> call each changed tool on live
-   `mcp.ko.io` (iron rule 7).
+   `mcp.meigu.io` (iron rule 7).
 6. **Undo** (the flip is reverted): the same steps, back to the previous markets.
 
 ## 7. Refreshing the fixtures

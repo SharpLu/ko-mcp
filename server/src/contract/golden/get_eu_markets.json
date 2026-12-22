@@ -2,11 +2,11 @@
   "tool": "get_eu_markets",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-12",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "in-process Worker fetch handler (src/index.ts), keyless, upstream https://api.ko.io",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
-    "note": "Captured from the Worker built from this working tree by calling its fetch handler in process (the same JSON-RPC bodies wrangler dev serves). Each case was probed twice and written only because the two probes agreed. Every EU market was pending at capture (2026-10-12)."
+    "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
   "cases": [
     {
@@ -32,8 +32,8 @@
                   "datasets": {
                     "_array": {
                       "dataset": "string",
-                      "latest_retrieved_at": "null",
-                      "latest_source_date": "null",
+                      "latest_retrieved_at": "string",
+                      "latest_source_date": "string",
                       "status": "string"
                     }
                   }
@@ -49,13 +49,13 @@
         "blocks": [
           {
             "lines": [
-              "H2 European markets on ko.io",
+              "H2 European markets on meigu.io",
               "BLANK",
               "THEAD Market | Insider dealings (PDMR) | Major holdings | Net short positions | Annual reports",
               "TBODY",
               "BLANK",
               "TEXT *live = served; pending = offered but not activated yet (not an outage, not empty); not offered = a fixed source/licensing decision.*",
-              "TEXT *UK: rows credit the filer and the National Storage Mechanism. Its terms allow no link to an individual record, so ko.io gives none (`source.url` is null).*"
+              "TEXT *UK: rows credit the filer and the National Storage Mechanism. Its terms allow no link to an individual record, so meigu.io gives none (`source.url` is null).*"
             ],
             "tables": [
               {
@@ -98,8 +98,8 @@
                   "datasets": {
                     "_array": {
                       "dataset": "string",
-                      "latest_retrieved_at": "null",
-                      "latest_source_date": "null",
+                      "latest_retrieved_at": "string",
+                      "latest_source_date": "string",
                       "status": "string"
                     }
                   }
@@ -115,13 +115,13 @@
         "blocks": [
           {
             "lines": [
-              "H2 European markets on ko.io",
+              "H2 European markets on meigu.io",
               "BLANK",
               "THEAD Market | Insider dealings (PDMR) | Major holdings | Net short positions | Annual reports",
               "TBODY",
               "BLANK",
               "TEXT *live = served; pending = offered but not activated yet (not an outage, not empty); not offered = a fixed source/licensing decision.*",
-              "TEXT *UK: rows credit the filer and the National Storage Mechanism. Its terms allow no link to an individual record, so ko.io gives none (`source.url` is null).*"
+              "TEXT *UK: rows credit the filer and the National Storage Mechanism. Its terms allow no link to an individual record, so meigu.io gives none (`source.url` is null).*"
             ],
             "tables": [
               {

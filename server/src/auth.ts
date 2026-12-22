@@ -2,7 +2,7 @@
 // index.ts so it can be unit-tested without importing the Worker/MCP runtime.
 
 /**
- * Pull a caller-supplied ko.io API key from the request, in priority order:
+ * Pull a caller-supplied meigu.io API key from the request, in priority order:
  *   1. Authorization: Bearer ko_...
  *   2. x-ko-api-key: ko_...
  *   3. ?api_key= / ?key= query param (DISCOURAGED -- see keyTransport(); kept for

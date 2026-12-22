@@ -16,11 +16,11 @@ import { contractOf, diffContract, rawValuesIn } from '../../contract/skeleton.m
 
 async function probe(tool, args) {
   vi.mocked(koFetch).mockImplementation(async (_c, path, p) => {
-    if (p?.period === 'ALL') throw new KoApiError('ko.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data.', 403, 'PLAN_REQUIRED', null);
+    if (p?.period === 'ALL') throw new KoApiError('meigu.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data.', 403, 'PLAN_REQUIRED', null);
     return path.endsWith('/BA') ? summary(p?.agency === '9999') : feed(p?.agency === '9999');
   });
-  const server = new McpServer({ name: 'ko-sec-data', version: '1.4.0' });
-  registerGovTools(server, { baseUrl: 'https://api.ko.io', apiKey: '' });
+  const server = new McpServer({ name: 'ko-sec-data', version: '1.5.0' });
+  registerGovTools(server, { baseUrl: 'https://api.meigu.io', apiKey: '' });
   const client = new Client({ name: 'golden', version: '1' });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);

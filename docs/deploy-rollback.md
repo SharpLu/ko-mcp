@@ -1,4 +1,4 @@
-# mcp.ko.io deploy rollback — runbook
+# mcp.meigu.io deploy rollback — runbook
 
 The deploy pipeline (`.github/workflows/deploy-server.yml`) rolls itself back.
 This page is what you do when the automation is the thing that broke.
@@ -12,6 +12,11 @@ This page is what you do when the automation is the thing that broke.
 | upload | `... upload` | `wrangler versions upload`, version id parsed in JS (not `grep -oP`, which is GNU-only and dies on a BSD/macOS self-hosted runner). |
 | deploy | `... deploy --version-id <id>` | `wrangler versions deploy <id>@100% -y`. |
 | verify | `... verify --deployed <id> --previous <id>` | `/health`, `tools/list >= 32`, post-deploy golden contract not wired yet (reported SKIPPED, never silently passed; the blocking golden gate runs pre-deploy). On failure: roll back, **re-verify the rolled-back Worker**, post to Discord `#deploys`, exit non-zero. |
+
+The pipeline ships code, not routes: `wrangler versions deploy` does not apply the
+`routes` block of `wrangler.toml`. `verify` probes `https://mcp.meigu.io` (override with
+`MCP_BASE`), so that hostname must already resolve and be routed to the Worker before a
+merge, or a good version is rolled back.
 
 Exit codes from `verify`: `0` green · `20` rolled back and verified healthy ·
 `21` rolled back but still unhealthy · `22` no rollback target was captured.
@@ -40,8 +45,8 @@ CI=1 WRANGLER_SEND_METRICS=false npx wrangler rollback <VERSION_ID> \
   --name ko-mcp-server --message 'manual rollback: <why>' --yes
 
 # 4. verify -- a rollback that is not verified is not a rollback
-curl -sS https://mcp.ko.io/health
-curl -sS -X POST https://mcp.ko.io/mcp \
+curl -sS https://mcp.meigu.io/health
+curl -sS -X POST https://mcp.meigu.io/mcp \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
   | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["result"]["tools"]))'   # must be >= 32

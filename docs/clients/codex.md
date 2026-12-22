@@ -1,20 +1,20 @@
 # OpenAI Codex CLI
 
 ```bash
-codex mcp add ko-sec-data --url https://mcp.ko.io/mcp
+codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp
 ```
 
-With your API key (free at <https://ko.io/console>), append it to the URL:
+If you already have an API key, append it to the URL:
 
 ```bash
-codex mcp add ko-sec-data --url "https://mcp.ko.io/mcp?api_key=YOUR_KEY"
+codex mcp add ko-sec-data --url "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
 Or configure in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.ko-sec-data]
-url = "https://mcp.ko.io/mcp?api_key=YOUR_KEY"
+url = "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
 ## Local stdio alternative
@@ -44,4 +44,3 @@ For the Army in a fiscal year, add `fiscal_year: 2026, agency: "097", sub_agency
 `search_gov_contracts` supports `view: "actions"` or `view: "companies"`.
 Choose one window form. Free access covers the trailing 92 days.
 Amounts are exact decimal strings. Links cover companies listed today plus reviewed links.
-See [methodology](https://ko.io/datasets/gov-contracts/).

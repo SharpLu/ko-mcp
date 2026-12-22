@@ -11,7 +11,7 @@ import { koFetch, KoApiError } from "../ko-fetch.js";
 import { registerCongressTools } from "../tools/congress.js";
 
 const mock = vi.mocked(koFetch);
-const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
 // Public ko-api mccaul response, 2026-10-09. No live fetch in this suite.
 const note = "139 disclosure filings were filed on paper; those are published as scans, are not machine-readable, and any trades they contain are absent from this response.";
 const coverage = { paper_filings: 139, note };

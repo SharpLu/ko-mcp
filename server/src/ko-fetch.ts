@@ -9,7 +9,7 @@ export interface KoFetchOptions {
 }
 
 /**
- * How long this proxy will wait for api.ko.io before it gives up (internal#127).
+ * How long this proxy will wait for api.meigu.io before it gives up (internal#127).
  *
  * The number is calibrated, not guessed:
  *
@@ -21,7 +21,7 @@ export interface KoFetchOptions {
  *     Ours MUST fire first, or we inherit the route's failure instead of
  *     reporting our own: the measured worst case was 60,222 ms ending in a 502,
  *     twice the budget the route itself declares. 20 s leaves 10 s of margin for
- *     the api.ko.io geo-router hop.
+ *     the api.meigu.io geo-router hop.
  *
  * A bound below the upstream's is the whole point: the proxy must fail before
  * the thing it proxies, so the failure carries OUR name and not a 5xx that
@@ -32,8 +32,8 @@ export const KO_FETCH_TIMEOUT_MS = 20_000;
 /**
  * Our budget was exhausted -- deliberately NOT an upstream error.
  *
- * A `ko.io API error (502)` means api.ko.io answered and said it was broken.
- * This means api.ko.io said nothing at all inside the window we were prepared
+ * A `meigu.io API error (502)` means api.meigu.io answered and said it was broken.
+ * This means api.meigu.io said nothing at all inside the window we were prepared
  * to wait, which is our limit being reached, not evidence that anything
  * upstream is down. The two must read differently to a model: one is "the data
  * source is having a problem", the other is "we stopped waiting". It surfaces
@@ -45,7 +45,7 @@ export class KoTimeoutError extends Error {
   readonly path: string;
   constructor(timeoutMs: number, path: string) {
     super(
-      `ko.io MCP timeout (${timeoutMs}ms): no response from the ko.io API for ${path} within this ` +
+      `meigu.io MCP timeout (${timeoutMs}ms): no response from the meigu.io API for ${path} within this ` +
       `proxy's budget. This is our own wait limit, not an upstream failure -- the request may still ` +
       `be in flight. Retry, or narrow the request.`,
     );
@@ -116,7 +116,7 @@ export function asEnvelope<T>(raw: unknown): KoEnvelope<T> {
  * sent one (PLAN_REQUIRED, SIGNIN_REQUIRED, NOT_FOUND ...).
  *
  * A 403 PLAN_REQUIRED / SIGNIN_REQUIRED is an ACCESS LIMIT of the caller's
- * ko.io plan, not an absence of data, and the message says so in words -- a
+ * API plan, not an absence of data, and the message says so in words -- a
  * model that reads "forbidden" with no reason tends to report the data as
  * missing, which is the exact false statement this class exists to prevent.
  */
@@ -137,6 +137,20 @@ export class KoApiError extends Error {
   }
 }
 
+/**
+ * ko-api's own error text, minus the sentences that send the reader to a ko.io
+ * page ("Upgrade at https://ko.io/pricing/", "Get one at https://ko.io/console/keys/").
+ * Those pages are not part of meigu.io and have no counterpart there; what the
+ * caller needs to know (plan, limit, missing key) is in the sentences kept.
+ */
+export function upstreamMessage(message: string): string {
+  return message
+    .split(/(?<=[.!?])\s+/)
+    .filter((s) => !/(?<![\w.-])(?:[\w-]+\.)*ko\.io\b/i.test(s))
+    .join(" ")
+    .trim();
+}
+
 /** The sentence appended to a plan-limit 403 so it cannot be read as "no data". */
 function planLimitExplanation(code: string, details: Record<string, unknown> | null): string {
   const d = details ?? {};
@@ -152,17 +166,17 @@ function planLimitExplanation(code: string, details: Record<string, unknown> | n
   if (code === "SIGNIN_REQUIRED") {
     return (
       `${head} This is a limit of keyless (anonymous) access, not missing data: without an API key ` +
-      `ko.io serves only the first page, capped at 25 rows. Send a free ko.io API key ` +
+      `meigu.io serves only the first page, capped at 25 rows. Send an API key ` +
       `(Authorization: Bearer ko_...) to page further.`
     );
   }
   if (typeof d.param === "string" && d.param) {
     return (
-      `${head} This is a limit of the caller's ko.io plan, not missing data. Retry inside the Free ` +
-      `window (omit \`${d.param}\` to get the plan default), or use a Pro API key: https://ko.io/pricing`
+      `${head} This is a limit of the caller's API plan, not missing data. Retry inside the Free ` +
+      `window (omit \`${d.param}\` to get the plan default), or send an API key with Pro access.`
     );
   }
-  return `${head} This endpoint is not included in the caller's ko.io plan; it is a plan limit, not missing data.`;
+  return `${head} This endpoint is not included in the caller's API plan; it is a plan limit, not missing data.`;
 }
 
 /**
@@ -223,8 +237,13 @@ export async function koFetch<T = unknown>(
     let details: Record<string, unknown> | null = null;
     try {
       const j = await res.json() as { error?: { message?: string; code?: string; details?: Record<string, unknown> } };
-      if (typeof j?.error?.message === "string") detail = `: ${j.error.message}`;
       if (typeof j?.error?.code === "string") code = j.error.code;
+      // SIGNIN_REQUIRED: upstream's "Sign in (free) to see more rows." is written
+      // for a website visitor; planLimitExplanation says what an MCP caller can do.
+      if (typeof j?.error?.message === "string" && !(res.status === 403 && code === "SIGNIN_REQUIRED")) {
+        const message = upstreamMessage(j.error.message);
+        if (message) detail = `: ${message}`;
+      }
       if (j?.error?.details && typeof j.error.details === "object") details = j.error.details;
     } catch { /* non-JSON body — ignore */ }
     const generic: Record<number, string> = {
@@ -235,7 +254,7 @@ export async function koFetch<T = unknown>(
       ? planLimitExplanation(code, details)
       : "";
     throw new KoApiError(
-      `ko.io API error (${res.status}): ${generic[res.status] ?? "Request failed"}${detail}${plan}`,
+      `meigu.io API error (${res.status}): ${generic[res.status] ?? "Request failed"}${detail}${plan}`,
       res.status, code, details,
     );
   }

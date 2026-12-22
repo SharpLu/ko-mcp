@@ -8,7 +8,6 @@ import { GovIdentity, GovSummary, GovAction, GovFeedAction, GovCompany, GovAward
 
 export const GOV_TIMEOUT_MS = 18_000;
 const options = { envelope: true, timeoutMs: GOV_TIMEOUT_MS };
-const methodology = 'https://ko.io/datasets/gov-contracts/';
 const windowInputs = {
   period: z.enum(['1Q', '2Q', '1Y', 'ALL']).optional(), fiscal_year: z.number().int().min(2015).optional(),
   from: z.string().date().optional(), to: z.string().date().optional(),
@@ -43,7 +42,7 @@ function notes(m: KoMeta): string[] {
   return [freeWindow, `Window: ${m.window_start} to ${m.window_end} (action date).`,
     m.window_clamped ? 'The requested window was clamped to the Free window.' : null,
     'Amounts are signed obligations, not payments. Recent months are provisional (*); partial months are marked ~. Defense reports about 90 days late.',
-    `Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership. [Methodology](${methodology})`,
+    'Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence. Current parents are not historical ownership.',
   ].filter((x): x is string => Boolean(x));
 }
 function rowsOf(raw: unknown): unknown[] {
@@ -56,7 +55,7 @@ function actionTable(rows: z.infer<typeof GovAction>[]) {
 }
 // Defensive against a legacy/upstream regression. Current gov policy rejects history with 403.
 function planEmptied(m: KoMeta, empty: boolean) {
-  return empty && m.softwall?.truncated === true ? fail('The caller’s ko.io plan withheld these results. Use Pro for history: https://ko.io/pricing') : null;
+  return empty && m.softwall?.truncated === true ? fail('The caller’s API plan withheld these results. History needs an API key with Pro access.') : null;
 }
 export function registerGovTools(server: McpServer, config: KoConfig) {
   defineTool(server, 'get_gov_contracts',

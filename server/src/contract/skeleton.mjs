@@ -17,7 +17,7 @@
  *   - isError, exactly
  *   - the STRUCTURE of the rendered markdown: heading words, bold label text,
  *     table column names, section order, table-vs-prose
- *   - the CLASS of an error: `ko.io API error (403): Access forbidden ...`,
+ *   - the CLASS of an error: `meigu.io API error (403): Access forbidden ...`,
  *     and zod's `-32602` validation body verbatim (it is schema-derived, so it
  *     contains no data at all)
  *
@@ -128,7 +128,7 @@ function describe(shape) {
  * erased, deliberately and without exception -- see rawValuesIn.
  */
 const STATUS_CONTEXTS = [
-  /ko\.io API error \(\d{3}\)/g,
+  /meigu\.io API error \(\d{3}\)/g,
   /\(excerpt unavailable: \d{3}\)/g,
 ];
 
@@ -439,7 +439,7 @@ export async function loadFixtures(dir) {
  * Hard guard behind anti-staleness property #1.
  *
  * The gate may only ever talk to a Worker this job just built and is running on
- * loopback. Pointing it at mcp.ko.io -- which is what made internal#231 possible,
+ * loopback. Pointing it at a public URL -- which is what made internal#231 possible,
  * an edge cache answering with a 15,290-second-old body from the PREVIOUS
  * build -- is not a configuration mistake here. It is refused.
  */
@@ -489,12 +489,12 @@ export function firstText(rpc) {
   return typeof t === 'string' ? t : '';
 }
 
-const RATE_LIMITED_RE = /ko\.io API error \(429\)/;
+const RATE_LIMITED_RE = /meigu\.io API error \(429\)/;
 
 /**
  * True when a tools/call answer is ko-api's 429 (the keyless demo limit is per
  * IP, so a busy CI egress can hit it) rather than a rendered result. The Worker
- * surfaces it as `ko.io API error (429): Rate limit exceeded`.
+ * surfaces it as `meigu.io API error (429): Rate limit exceeded`.
  */
 export function isRateLimited(rpc) {
   const content = rpc && rpc.result && Array.isArray(rpc.result.content) ? rpc.result.content : [];

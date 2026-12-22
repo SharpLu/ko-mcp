@@ -66,16 +66,16 @@ describe("value normalisation", () => {
   });
 
   it("keeps the HTTP status in an error, because that is a class and not a value", () => {
-    expect(normalizeLine("ko.io API error (403): Access forbidden (check your plan)"))
-      .toBe("ko.io API error (403): Access forbidden (check your plan)");
+    expect(normalizeLine("meigu.io API error (403): Access forbidden (check your plan)"))
+      .toBe("meigu.io API error (403): Access forbidden (check your plan)");
     expect(normalizeLine("*(excerpt unavailable: 403)*")).toBe("*(excerpt unavailable: 403)*");
     // ...and a 403 turning into a 404 must NOT normalise to the same thing.
-    expect(normalizeLine("ko.io API error (403): x")).not.toBe(normalizeLine("ko.io API error (404): x"));
+    expect(normalizeLine("meigu.io API error (403): x")).not.toBe(normalizeLine("meigu.io API error (404): x"));
   });
 
   it("strips the variable part of a leaked upstream URL but keeps the error class", () => {
-    expect(normalizeLine("ko.io API error (404): Not found: SEC did not publish: https://data.sec.gov/submissions/CIK99999999999.json"))
-      .toBe("ko.io API error (404): Not found: SEC did not publish: <URL>");
+    expect(normalizeLine("meigu.io API error (404): Not found: SEC did not publish: https://data.sec.gov/submissions/CIK99999999999.json"))
+      .toBe("meigu.io API error (404): Not found: SEC did not publish: <URL>");
   });
 
   it("drops the EU issuer line's row-derived ISIN/Venue/Ticker segments, keeping Id/LEI", () => {
@@ -229,7 +229,7 @@ describe("fixtures", () => {
     for (const { fixture, c } of allCases) {
       for (const b of c.contract.blocks) {
         for (const line of b.lines) {
-          if (/ko\.io API error \(5\d{2}\)/.test(line)) bad.push(`${fixture.tool}.${c.name}: ${line}`);
+          if (/meigu\.io API error \(5\d{2}\)/.test(line)) bad.push(`${fixture.tool}.${c.name}: ${line}`);
         }
       }
     }
@@ -263,7 +263,7 @@ describe("plan-gated tools are labelled, so nobody mistakes a 403 for coverage",
       const normal = f.cases.find((c) => c.name === "normal")!;
       expect(normal.contract.isError, `${tool}.normal should be the 403 gate`).toBe(true);
       const text = normal.contract.blocks[0].lines.join(" ");
-      expect(text, `${tool}.normal pins something other than the plan gate`).toContain("ko.io API error (403)");
+      expect(text, `${tool}.normal pins something other than the plan gate`).toContain("meigu.io API error (403)");
       expect(normal.why).toContain("PLAN GATE");
     }
   });
@@ -307,7 +307,7 @@ describe("EU dataset tools pin a live market's rows", () => {
     // ISIN/Venue/Ticker follow the newest observation, so they must not be pinned (see normalizeLine).
     expect(lines(normal)).not.toMatch(/\*\*(?:ISIN|Venue|Ticker):\*\*/);
     expect(normal.contract.blocks.flatMap((b) => b.tables)).toHaveLength(4);
-    expect(lines(normal)).not.toMatch(/No rows for this issuer|Not live on ko\.io for this market yet/);
+    expect(lines(normal)).not.toMatch(/No rows for this issuer|Not live on meigu\.io for this market yet/);
   });
 
   it("no EU tool pins a pending case: every market is live (KO_EU_LIVE=NL,SE,UK,DK)", () => {
@@ -453,14 +453,14 @@ describe("exclusions", () => {
 
 describe("the gate cannot grade a stale artefact", () => {
   it("refuses any base that is not loopback (internal#231 is unreachable, not mitigated)", () => {
-    expect(() => assertLoopback("https://mcp.ko.io")).toThrow(/loopback/);
+    expect(() => assertLoopback("https://mcp.meigu.io")).toThrow(/loopback/);
     expect(() => assertLoopback("https://example.com:8787")).toThrow(/loopback/);
     expect(() => assertLoopback("http://127.0.0.1:1234")).not.toThrow();
     expect(() => assertLoopback("http://localhost:1234")).not.toThrow();
   });
 
   it("runGoldenGate will not even start against a remote base", async () => {
-    await expect(runGoldenGate([], { base: "https://mcp.ko.io" })).rejects.toThrow(/loopback/);
+    await expect(runGoldenGate([], { base: "https://mcp.meigu.io" })).rejects.toThrow(/loopback/);
   });
 });
 
@@ -529,13 +529,13 @@ describe("gate runner (offline, injected fetch)", () => {
   it("fails when a success envelope becomes an error envelope", async () => {
     const r = await runGoldenGate(fx as never, {
       base: "http://127.0.0.1:1",
-      fetchImpl: reply({ jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: "ko.io API error (500): Upstream error" }], isError: true } }),
+      fetchImpl: reply({ jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: "meigu.io API error (500): Upstream error" }], isError: true } }),
     });
     expect(r.failures[0].problems.join(" ")).toContain("isError");
   });
 
   // Review of #36, nit 7: a ko-api 429 is a rate limit, not a contract move.
-  const limited = { jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: "ko.io API error (429): Rate limit exceeded: demo quota" }], isError: true } };
+  const limited = { jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: "meigu.io API error (429): Rate limit exceeded: demo quota" }], isError: true } };
   const good = { jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text }] } };
   const sequence = (...bodies: unknown[]) => {
     let i = 0;
@@ -579,7 +579,7 @@ describe("gate runner (offline, injected fetch)", () => {
 
   it("isRateLimited matches the 429 class only (a 500 stays a contract failure)", async () => {
     expect(isRateLimited(limited)).toBe(true);
-    expect(isRateLimited({ result: { content: [{ type: "text", text: "ko.io API error (500): Upstream error" }] } })).toBe(false);
+    expect(isRateLimited({ result: { content: [{ type: "text", text: "meigu.io API error (500): Upstream error" }] } })).toBe(false);
   });
 
   it("reports an unanswering worker as unreachable and never as intact", async () => {

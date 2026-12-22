@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { extractUserKey, resolveApiKey, keyTransport } from "../auth.js";
 
 const req = (opts: { auth?: string; xkey?: string; qs?: string }) =>
-  new Request(`https://mcp.ko.io/mcp${opts.qs ? `?${opts.qs}` : ""}`, {
+  new Request(`https://mcp.meigu.io/mcp${opts.qs ? `?${opts.qs}` : ""}`, {
     headers: {
       ...(opts.auth ? { Authorization: opts.auth } : {}),
       ...(opts.xkey ? { "x-ko-api-key": opts.xkey } : {}),

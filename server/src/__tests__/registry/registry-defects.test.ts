@@ -78,7 +78,7 @@ describe('registry gate (g): declared defects still exist', () => {
   it('error-passthrough: the comment and the code still contradict each other', () => {
     const d = defect('error-passthrough-contradicts-comment');
     const claimsNoPassthrough = /do NOT pass through/.test(koFetchSource);
-    const passesThrough = /detail = `: \$\{j\.error\.message\}`/.test(koFetchSource);
+    const passesThrough = /const message = upstreamMessage\(j\.error\.message\);\s+if \(message\) detail = `: \$\{message\}`/.test(koFetchSource);
     expect(
       [claimsNoPassthrough, passesThrough],
       `ko-fetch.ts changed. Either the comment was corrected or the passthrough was removed; ` +
@@ -100,7 +100,7 @@ describe('registry gate (g): declared defects still exist', () => {
 
     const { KoApiError } = await vi.importActual<typeof import('../../ko-fetch.js')>('../../ko-fetch.js');
     mock.mockReset();
-    mock.mockRejectedValue(new KoApiError('ko.io API error (403): Access forbidden (check your plan)', 403, 'PLAN_REQUIRED', null) as never);
+    mock.mockRejectedValue(new KoApiError('meigu.io API error (403): Access forbidden (check your plan)', 403, 'PLAN_REQUIRED', null) as never);
     const realFetch = globalThis.fetch;
     globalThis.fetch = (async () => ({ ok: false, status: 403, text: async () => '', json: async () => ({}) })) as unknown as typeof fetch;
     try {

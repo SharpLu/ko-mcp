@@ -9,7 +9,7 @@
  * validator. A schema/handler mismatch therefore fails here, offline, instead
  * of turning a live answer into "Output validation error".
  *
- * Fixtures are trimmed copies of live api.ko.io responses (demo, 2026-09-26).
+ * Fixtures are trimmed copies of live api.meigu.io responses (demo, 2026-09-26).
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
@@ -38,7 +38,7 @@ import { makeFakeServer } from "./helpers.js";
 const mock = vi.mocked(koFetch);
 
 async function connect(apiKey = "") {
-  const config: KoConfig = { baseUrl: "https://api.ko.io", apiKey };
+  const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey };
   const server = new McpServer({ name: "ko-sec-data", version: "test" });
   for (const reg of [
     registerInstitutionTools, registerStockTools, registerInsiderTools, registerCongressTools, registerSearchTool,
@@ -223,7 +223,7 @@ describe("get_stock_financials: a plan limit is not 'No financial data found'", 
 
 // ── internal#374 cash, capex, free cash flow, buybacks, dividends ──────────────────
 describe("get_stock_financials: balance sheet and cash-flow uses (internal#374)", () => {
-  // Live api.ko.io demo row, MSFT FY2026 Q4 (2026-10-25), every internal#374 field verbatim.
+  // Live api.meigu.io demo row, MSFT FY2026 Q4 (2026-10-25), every internal#374 field verbatim.
   const msft = {
     ticker: "MSFT", fiscal_year: 2026, fiscal_period: "Q4", period_end: "2026-06-30",
     revenue: 90007000000, net_income: 35766000000, eps_basic: null, eps_diluted: null,
@@ -292,7 +292,7 @@ describe("get_stock_financials: balance sheet and cash-flow uses (internal#374)"
   });
 
   it("negative capex (live HIG FY2026 Q2) passes through as served and makes free_cash_flow null", async () => {
-    // api.ko.io demo row, 2026-10-25: OCF 1,189,000,000, capex -115,000,000. OCF - capex
+    // api.meigu.io demo row, 2026-10-25: OCF 1,189,000,000, capex -115,000,000. OCF - capex
     // would be 1,304,000,000 -- more free cash flow than operating cash flow.
     const hig = { ...msft, ticker: "HIG", fiscal_period: "Q2", operating_cashflow: 1189000000, capex: -115000000,
       stock_repurchase: 466000000, dividends_paid: 165000000 };
@@ -349,10 +349,10 @@ describe("plan-limit 403s say they are plan limits", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     try {
-      const e: any = await realKoFetch({ baseUrl: "https://api.ko.io", apiKey: "" }, "/api/v1/stock-holders/NVDA", { quarters: 8 }).catch((x) => x);
+      const e: any = await realKoFetch({ baseUrl: "https://api.meigu.io", apiKey: "" }, "/api/v1/stock-holders/NVDA", { quarters: 8 }).catch((x) => x);
       expect(e).toBeInstanceOf(KoApiError);
       expect(e.isPlanLimit).toBe(true);
-      expect(e.message).toMatch(/^ko\.io API error \(403\): Access forbidden \(check your plan\): Earlier periods require Pro\./);
+      expect(e.message).toMatch(/^meigu\.io API error \(403\): Access forbidden \(check your plan\): Earlier periods require Pro\./);
       expect(e.message).toMatch(/PLAN_REQUIRED \(history\); parameter `quarters`; Free window starts quarter_date 2026-06-30/);
       expect(e.message).toMatch(/not missing data/);
     } finally {
@@ -382,7 +382,7 @@ describe("get_stock_activity defaults to what the caller's plan allows", () => {
 
   it("with a Free key: asks for 8, and on PLAN_REQUIRED(quarters) retries once without it", async () => {
     mock
-      .mockRejectedValueOnce(new KoApiError("ko.io API error (403): ...", 403, "PLAN_REQUIRED", { param: "quarters", reason: "history" }) as never)
+      .mockRejectedValueOnce(new KoApiError("meigu.io API error (403): ...", 403, "PLAN_REQUIRED", { param: "quarters", reason: "history" }) as never)
       .mockResolvedValueOnce({ data: activity, meta: { softwall: { policy_version: "softwall-v1" } } } as never);
     const r = await call("get_stock_activity", { ticker: "NVDA" }, "ko_live_free");
     expect(r.isError).toBeFalsy();
@@ -395,10 +395,10 @@ describe("get_stock_activity defaults to what the caller's plan allows", () => {
     // Straight at the handler: the SDK turns the throw into isError:true (the
     // envelope every other upstream refusal uses); what matters here is that
     // it is thrown, and that no retry quietly shrank the request.
-    const err = new KoApiError("ko.io API error (403): Access forbidden (check your plan): Earlier periods require Pro.", 403, "PLAN_REQUIRED", { param: "quarters" });
+    const err = new KoApiError("meigu.io API error (403): Access forbidden (check your plan): Earlier periods require Pro.", 403, "PLAN_REQUIRED", { param: "quarters" });
     mock.mockImplementation(async () => { throw err; });
     const { server, tools } = makeFakeServer();
-    registerStockTools(server, { baseUrl: "https://api.ko.io", apiKey: "" });
+    registerStockTools(server, { baseUrl: "https://api.meigu.io", apiKey: "" });
     await expect(tools.get("get_stock_activity")!.handler({ ticker: "NVDA", quarters: 8 })).rejects.toBe(err);
     expect(mock).toHaveBeenCalledTimes(1);
   });

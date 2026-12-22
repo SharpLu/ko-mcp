@@ -4,7 +4,7 @@ import { KoApiError, KoTimeoutError } from "../ko-fetch.js";
 
 // Real koFetch, mocked global fetch: the error classes come from the true
 // status mapping, not from a hand-built rejection.
-const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
 const ok = (data: unknown) => ({ ok: true, status: 200, json: async () => ({ data, meta: {} }) });
 const err = (status: number) => ({ ok: false, status, json: async () => ({ error: { message: "x" } }) });
 

@@ -2,7 +2,7 @@
 
 Ten runnable answers to real investing questions. Every example works in
 keyless demo mode — `pip install ko-edgar` and run. Set `KO_API_KEY` for your
-own quota (free at [ko.io/console](https://ko.io/console)).
+own quota if you have an API key.
 
 | # | Question | Data used |
 |---|----------|-----------|

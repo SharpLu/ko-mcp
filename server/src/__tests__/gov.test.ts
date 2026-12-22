@@ -10,7 +10,7 @@ import { action, award, meta, summary, transactions, feed, companies } from './g
 const mock = vi.mocked(koFetch);
 async function call(name: string, args: Record<string, unknown>) {
   const server = new McpServer({ name: 'gov-test', version: 'test' });
-  registerGovTools(server, { baseUrl: 'https://api.ko.io', apiKey: '' });
+  registerGovTools(server, { baseUrl: 'https://api.meigu.io', apiKey: '' });
   const client = new Client({ name: 'test', version: 'test' });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);

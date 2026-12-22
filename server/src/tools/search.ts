@@ -9,7 +9,7 @@ import { SEARCH_OUTPUT } from "../output-schemas.js";
 export function registerSearchTool(server: McpServer, config: KoConfig) {
   defineTool(server, 
     "search",
-    "Search across institutions, stocks, and insider traders in the ko.io SEC database. Institutions match by firm name OR manager name ('Seth Klarman' -> Baupost, 'Ackman' -> Pershing Square; person hits carry matched_person). Use this first when you have a name but need the CIK number, ticker, or slug to use with other tools.",
+    "Search across institutions, stocks, and insider traders in the meigu.io SEC database. Institutions match by firm name OR manager name ('Seth Klarman' -> Baupost, 'Ackman' -> Pershing Square; person hits carry matched_person). Use this first when you have a name but need the CIK number, ticker, or slug to use with other tools.",
     {
       query: z
         .string()

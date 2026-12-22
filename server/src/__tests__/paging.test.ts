@@ -47,7 +47,7 @@ import { registerMacroTools } from "../tools/macro.js";
 import { makeFakeServer } from "./helpers.js";
 
 const mock = vi.mocked(koFetch);
-const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
 
 function tools() {
   const { server, tools } = makeFakeServer();

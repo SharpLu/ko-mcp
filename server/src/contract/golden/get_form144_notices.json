@@ -2,9 +2,9 @@
   "tool": "get_form144_notices",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-17",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:35195",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -83,12 +83,12 @@
               "H2 Form <VAL> Notices — ABNB",
               "TEXT <VAL> filings returned*",
               "BLANK",
-              "TEXT *ko.io Free-plan window: filed_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
+              "TEXT *Free-plan window: filed_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "THEAD Filed | Ticker | Seller | Relationship | Units to Sell | Market Value | 10b5-1",
               "TBODY",
               "BLANK",
-              "TEXT *More notices exist than this answer shows (keyless cap: <VAL> rows); send a free ko.io API key to raise the limit.*"
+              "TEXT *More notices exist than this answer shows (keyless cap: <VAL> rows); send an API key to raise the limit.*"
             ],
             "tables": [
               {
@@ -167,7 +167,7 @@
               "H2 Form <VAL> Notices — ZZZQQ",
               "TEXT <VAL> filings returned*",
               "BLANK",
-              "TEXT *ko.io Free-plan window: filed_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
+              "TEXT *Free-plan window: filed_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "TEXT No Form <VAL> notices found."
             ],

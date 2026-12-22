@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * mcp.ko.io deploy guard -- capture, upload, deploy, verify, auto-rollback.
+ * mcp.meigu.io deploy guard -- capture, upload, deploy, verify, auto-rollback.
  *
  * This is the I/O shell only. Every decision it makes comes from
  * `scripts/lib/deploy-guard.mjs`, which is unit-tested; this file spawns
- * wrangler, calls mcp.ko.io, posts to Discord and writes $GITHUB_OUTPUT.
+ * wrangler, calls mcp.meigu.io, posts to Discord and writes $GITHUB_OUTPUT.
  *
  *   node scripts/deploy-guard.mjs capture          # BEFORE the upload
  *   node scripts/deploy-guard.mjs upload
@@ -50,7 +50,7 @@ import {
 } from "./lib/deploy-guard.mjs";
 
 const SERVER_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MCP_BASE = process.env.MCP_BASE || "https://mcp.ko.io";
+const MCP_BASE = process.env.MCP_BASE || "https://mcp.meigu.io";
 
 // --- tiny I/O helpers ------------------------------------------------------
 
@@ -325,7 +325,7 @@ async function cmdVerify() {
       failedVersionId: deployed || null,
     });
     setOutput("notified", String(await notifyDiscord(msg)));
-    log("::error::no rollback target was captured; mcp.ko.io is serving an unverified version");
+    log("::error::no rollback target was captured; mcp.meigu.io is serving an unverified version");
     return 22;
   }
 
@@ -372,7 +372,7 @@ async function cmdVerify() {
     log(`::error::deploy failed ${summary.firstFailure}; rolled back to ${previous} and verified healthy`);
     return 20;
   }
-  log(`::error::ROLLBACK DID NOT RESTORE A HEALTHY SERVICE (rollback exit ${rb.code}); mcp.ko.io needs a human`);
+  log(`::error::ROLLBACK DID NOT RESTORE A HEALTHY SERVICE (rollback exit ${rb.code}); mcp.meigu.io needs a human`);
   return 21;
 }
 
