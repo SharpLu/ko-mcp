@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -263,19 +263,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_stock_activity: [",
-              "ZOD   {",
-              "ZOD     \"code\": \"too_big\",",
-              "ZOD     \"maximum\": 40,",
-              "ZOD     \"type\": \"number\",",
-              "ZOD     \"inclusive\": true,",
-              "ZOD     \"exact\": false,",
-              "ZOD     \"message\": \"Number must be less than or equal to 40\",",
-              "ZOD     \"path\": [",
-              "ZOD       \"quarters\"",
-              "ZOD     ]",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_stock_activity: Number must be less than or equal to 40 at quarters"
             ],
             "tables": [],
             "verbatim": true

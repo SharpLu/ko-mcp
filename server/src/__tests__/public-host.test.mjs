@@ -46,6 +46,16 @@ describe("public host", () => {
     expect(JSON.stringify(now.result)).not.toMatch(KO_IO);
   });
 
+  it("refuses a body over 256 KB and still answers a normal one", async () => {
+    const send = (pad) => worker.fetch(new Request("https://mcp.meigu.io/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: { pad } } }),
+    }), {}, {});
+    expect((await send("x")).status).toBe(200);
+    expect((await send("x".repeat(300 * 1024))).status).toBe(413);
+  });
+
   it("pins no answer that names ko.io", () => {
     const dir = join(server, "src", "contract", "golden");
     const named = readdirSync(dir).filter((f) =>

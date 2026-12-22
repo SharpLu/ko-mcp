@@ -90,6 +90,9 @@ export default {
     if (url.pathname === "/mcp") {
       const server = createServer(env, extractUserKey(req));
       const transport = new WebStandardStreamableHTTPServerTransport({
+        // Tool arguments are a few hundred bytes. The SDK's own limit is 4 MB, enough to
+        // exhaust an isolate while zod validates it (GHSA-mrhx-c7xc-m3w5).
+        maxRequestBodySize: 256 * 1024,
         sessionIdGenerator: undefined, // stateless
         enableJsonResponse: true,
       });

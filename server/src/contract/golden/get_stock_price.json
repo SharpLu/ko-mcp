@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -193,22 +193,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_stock_price: [",
-              "ZOD   {",
-              "ZOD     \"received\": \"20y\",",
-              "ZOD     \"code\": \"invalid_enum_value\",",
-              "ZOD     \"options\": [",
-              "ZOD       \"1y\",",
-              "ZOD       \"3y\",",
-              "ZOD       \"5y\",",
-              "ZOD       \"10y\"",
-              "ZOD     ],",
-              "ZOD     \"path\": [",
-              "ZOD       \"period\"",
-              "ZOD     ],",
-              "ZOD     \"message\": \"Invalid enum value. Expected '1y' | '3y' | '5y' | '10y', received '20y'\"",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool get_stock_price: Invalid enum value. Expected '1y' | '3y' | '5y' | '10y', received '20y' at period"
             ],
             "tables": [],
             "verbatim": true

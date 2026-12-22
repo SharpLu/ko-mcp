@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -107,17 +107,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool sec_get_filing_document: [",
-              "ZOD   {",
-              "ZOD     \"code\": \"invalid_type\",",
-              "ZOD     \"expected\": \"string\",",
-              "ZOD     \"received\": \"undefined\",",
-              "ZOD     \"path\": [",
-              "ZOD       \"accession_no\"",
-              "ZOD     ],",
-              "ZOD     \"message\": \"Required\"",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool sec_get_filing_document: Required at accession_no"
             ],
             "tables": [],
             "verbatim": true

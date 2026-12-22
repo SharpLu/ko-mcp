@@ -4,7 +4,7 @@
   "activationGated": false,
   "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:49873",
+    "source": "http://127.0.0.1:52578",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -194,19 +194,7 @@
         "blocks": [
           {
             "lines": [
-              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool search: [",
-              "ZOD   {",
-              "ZOD     \"code\": \"too_small\",",
-              "ZOD     \"minimum\": 2,",
-              "ZOD     \"type\": \"string\",",
-              "ZOD     \"inclusive\": true,",
-              "ZOD     \"exact\": false,",
-              "ZOD     \"message\": \"String must contain at least 2 character(s)\",",
-              "ZOD     \"path\": [",
-              "ZOD       \"query\"",
-              "ZOD     ]",
-              "ZOD   }",
-              "ZOD ]"
+              "ZOD MCP error -32602: Input validation error: Invalid arguments for tool search: String must contain at least 2 character(s) at query"
             ],
             "tables": [],
             "verbatim": true
