@@ -13,7 +13,7 @@ import {
 // A (market, dataset) pair is `live`, `pending` (offered, not activated yet) or
 // `not_offered`; ko-api answers the last two -- and an uncovered market -- with a
 // 404 carrying a code. Those are availability STATES, not failures: a model that
-// reads "ko.io API error (404)" reports an outage or "no data", both false. So
+// reads "meigu.io API error (404)" reports an outage or "no data", both false. So
 // they become a normal answer that names the state, with `rows: null` (unknown)
 // rather than `[]` (empty). Everything else (400 bad issuer id, 401, 429, 5xx)
 // still surfaces as an error.
@@ -46,7 +46,7 @@ const DATASET: Record<EuDataset, { path: string; label: string; tool: string; gr
   },
   annual_reports: {
     path: "annual-reports", label: "Annual financial reports", tool: "get_eu_annual_reports",
-    grain: "one row per annual financial report filing, newest publication first; ko.io serves register fields and links only",
+    grain: "one row per annual financial report filing, newest publication first; meigu.io serves register fields and links only",
   },
 };
 
@@ -65,7 +65,7 @@ const ISSUER_ID = z
   .trim()
   .min(3, "issuer id must have at least 3 non-blank characters")
   .max(200)
-  .describe("ko.io issuer id as returned in a row's issuer.id: lei:<LEI>, isin:<ISIN>, co:<register id> or name:<hash>");
+  .describe("meigu.io issuer id as returned in a row's issuer.id: lei:<LEI>, isin:<ISIN>, co:<register id> or name:<hash>");
 
 const PAGE = z.number().int().min(1).optional().default(1).describe("Page number (default 1)");
 const LIMIT = z.number().int().min(1).max(100).optional().default(25).describe("Rows per page, 1-100 (default 25)");
@@ -73,7 +73,7 @@ const LIMIT = z.number().int().min(1).max(100).optional().default(25).describe("
 const CREDIT_LINE = "*Each row credits its source register verbatim (Source column; `source.attribution`). Quote the credit with the data.*";
 const UK_NOTE =
   "*UK: rows credit the filer and the National Storage Mechanism. Its terms allow no link to an individual " +
-  "record, so ko.io gives none (`source.url` is null).*";
+  "record, so meigu.io gives none (`source.url` is null).*";
 
 // ---------------------------------------------------------------------------
 // Availability states (pending / not offered / not covered)
@@ -107,18 +107,18 @@ function notServedLine(cc: string, dataset: EuDataset | null, s: NotServed): str
     case "pending":
       return (
         `**Status: pending** -- ${dataset ? `${what} for ${where}: offered, not live` : `no dataset for ${where} is live`} ` +
-        "on ko.io yet. This is not an outage and not an empty result: no rows are served until ko.io activates it. " +
+        "on meigu.io yet. This is not an outage and not an empty result: no rows are served until meigu.io activates it. " +
         "`get_eu_markets` shows what is live."
       );
     case "not_offered":
       return (
-        `**Status: not offered** -- ko.io does not offer ${what.toLowerCase()} for ${where}. ` +
+        `**Status: not offered** -- meigu.io does not offer ${what.toLowerCase()} for ${where}. ` +
         "This is a fixed source/licensing decision, not a temporary gap."
       );
     case "not_covered": {
       const covered = (s.covered ?? ["se", "nl", "dk", "uk"]).map((c) => c.toLowerCase()).join(", ");
       const hint = cc === "GB" ? " The United Kingdom is `uk`." : "";
-      return `**Status: not covered** -- ko.io covers no European market \`${cc.toLowerCase()}\`. Covered markets: ${covered}.${hint}`;
+      return `**Status: not covered** -- meigu.io covers no European market \`${cc.toLowerCase()}\`. Covered markets: ${covered}.${hint}`;
     }
   }
 }
@@ -325,7 +325,7 @@ const segment = (country: string) => encodeURIComponent(country.toLowerCase());
 /**
  * UK rows never carry a link (the National Storage Mechanism terms allow none).
  * ko-api already nulls every UK URL; this is the second guard, so the UK note's
- * "ko.io gives none" does not rest on upstream alone.
+ * "meigu.io gives none" does not rest on upstream alone.
  */
 function ukSafe(cc: string, rows: Row[]): Row[] {
   if (cc !== "UK") return rows;
@@ -352,12 +352,12 @@ export function registerEuTools(server: McpServer, config: KoConfig) {
   // ---------------------------------------------------------------------------
   defineTool(server,
     "get_eu_markets",
-    "Which European markets and datasets ko.io serves: for Sweden, Netherlands, Denmark and the UK, the status of insider dealings (PDMR), major holdings, net short positions and annual reports -- live (with latest source date), pending (not activated yet) or not offered. Call first when unsure whether an EU dataset is live.",
+    "Which European markets and datasets meigu.io serves: for Sweden, Netherlands, Denmark and the UK, the status of insider dealings (PDMR), major holdings, net short positions and annual reports -- live (with latest source date), pending (not activated yet) or not offered. Call first when unsure whether an EU dataset is live.",
     {},
     async () => {
       const data = await koFetch<unknown>(config, "/api/v1/eu/markets", {}, { timeoutMs: EU_FETCH_TIMEOUT_MS });
       const markets = (Array.isArray(data) ? data : []) as Row[];
-      const lines = ["## European markets on ko.io\n"];
+      const lines = ["## European markets on meigu.io\n"];
       let live = 0;
       if (markets.length) {
         lines.push("| Market | Insider dealings (PDMR) | Major holdings | Net short positions | Annual reports |");
@@ -473,7 +473,7 @@ export function registerEuTools(server: McpServer, config: KoConfig) {
         const m = euMeta(env.meta);
         const lines = [heading, `*Grain: ${meta.grain}.*`];
         const latest = str(m.latest_source_date);
-        if (latest) lines.push(`*Latest source date in ko.io: ${latest}.*`);
+        if (latest) lines.push(`*Latest source date in meigu.io: ${latest}.*`);
         if (issuer) lines.push(`*Issuer filter: \`${issuer}\` (matched through its LEI/ISIN/name closure in this market).*`);
         const w = windowLine(m);
         if (w) lines.push(w);
@@ -567,7 +567,7 @@ export function registerEuTools(server: McpServer, config: KoConfig) {
       if (sw?.truncated) {
         lines.push(
           `*Keyless access caps each list at ${sw.row_cap ?? "a fixed number of"} rows; more rows may exist. ` +
-          "Send a free ko.io API key (Authorization: Bearer ko_...) for the full list.*",
+          "Send an API key (Authorization: Bearer ko_...) for the full list.*",
         );
       }
 
@@ -580,7 +580,7 @@ export function registerEuTools(server: McpServer, config: KoConfig) {
         }
         const rows = rowsOf(ds);
         if (rows === null) {
-          lines.push("Not live on ko.io for this market yet (pending) -- not an empty result.");
+          lines.push("Not live on meigu.io for this market yet (pending) -- not an empty result.");
           continue;
         }
         if (!rows.length) {

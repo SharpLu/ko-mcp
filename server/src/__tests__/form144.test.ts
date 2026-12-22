@@ -13,7 +13,7 @@ import { koFetch } from "../ko-fetch.js";
 import { registerForm144Tools } from "../tools/form144.js";
 import { makeFakeServer, textOf } from "./helpers.js";
 
-const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
 const mock = vi.mocked(koFetch);
 
 const HUMANA = "49071"; // both a Form 144 filer and an issuer

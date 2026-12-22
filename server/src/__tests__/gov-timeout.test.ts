@@ -12,7 +12,7 @@ it('both gov transports abort a genuinely hanging fetch before the API deadline'
     options.signal!.addEventListener('abort', () => reject(options.signal!.reason), { once: true });
   })));
   const { server, tools } = makeFakeServer();
-  registerGovTools(server, { baseUrl: 'https://api.ko.io', apiKey: '' });
+  registerGovTools(server, { baseUrl: 'https://api.meigu.io', apiKey: '' });
   const started = Date.now();
   for (const name of ['get_gov_contracts', 'search_gov_contracts']) {
     await expect(tools.get(name)!.handler({ ticker: 'BA', include: 'actions' })).rejects.toBeInstanceOf(KoTimeoutError);

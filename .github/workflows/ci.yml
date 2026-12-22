@@ -51,7 +51,7 @@ jobs:
         run: npm test
 
   server:
-    name: MCP Server (mcp.ko.io worker)
+    name: MCP Server (mcp.meigu.io worker)
     runs-on: ubuntu-latest
     defaults:
       run:

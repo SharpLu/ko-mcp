@@ -63,7 +63,7 @@ export interface UpstreamLeg {
   conditional?: string;
 }
 
-/** Lowest ko.io plan that gets DATA from this tool (not a 403 gate). */
+/** Lowest API plan that gets DATA from this tool (not a 403 gate). */
 export type ToolPlan = 'free' | 'paid';
 
 export interface ToolSpec {
@@ -786,7 +786,7 @@ export const BEHAVIOURAL_DEFECTS: readonly BehaviouralDefect[] = [
   {
     id: 'error-passthrough-contradicts-comment',
     issue: null,
-    what: 'ko-fetch.ts:36-38 says it does NOT pass ko-api error bodies through; line 42 appends error.message verbatim (observed leaking an upstream data.sec.gov URL). Today the leak is public data -- the risk is that the comment tells the next reader the opposite of what the code does.',
+    what: 'ko-fetch.ts says it does NOT pass ko-api error bodies through, then appends error.message (minus sentences that link to ko.io pages; observed leaking an upstream data.sec.gov URL). Today the leak is public data -- the risk is that the comment tells the next reader the opposite of what the code does.',
     stillTrue: 'src/ko-fetch.ts both claims "do NOT pass through" and assigns detail from j.error.message',
   },
   // RETIRED 2026-09-26 -- 'filing-document-plan-undeclared'. The description

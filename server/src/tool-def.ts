@@ -3,7 +3,7 @@ import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import type { z, ZodRawShape } from "zod";
 
 /**
- * Every ko.io tool only READS public SEC / market data from api.ko.io: it never
+ * Every meigu.io tool only READS public SEC / market data from api.meigu.io: it never
  * writes, deletes or changes anything, and its answer depends on an external
  * data source that changes as filings arrive (open world). Declared once so
  * all 32 tools advertise the same hints in tools/list.

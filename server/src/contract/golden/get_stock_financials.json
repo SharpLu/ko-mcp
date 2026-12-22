@@ -2,9 +2,9 @@
   "tool": "get_stock_financials",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-25",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:36003",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -162,7 +162,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io plan limit (PLAN_REQUIRED): annual financial statements for AAPL require Pro. The Free plan and keyless access return only the latest quarterly statement, so the annual series was withheld -- this is a limit of the caller's plan, not an absence of data. Use period_type='quarterly' for the latest quarter, or a Pro API key (<URL>)."
+              "TEXT API plan limit (PLAN_REQUIRED): annual financial statements for AAPL require Pro. The Free plan and keyless access return only the latest quarterly statement, so the annual series was withheld -- this is a limit of the caller's plan, not an absence of data. Use period_type='quarterly' for the latest quarter, or an API key with Pro access."
             ],
             "tables": []
           }
@@ -196,7 +196,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (404): Not found: No financial data found for ZZZQQ"
+              "TEXT meigu.io API error (404): Not found: No financial data found for ZZZQQ"
             ],
             "tables": []
           }

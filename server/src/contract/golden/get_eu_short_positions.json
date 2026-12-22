@@ -2,9 +2,9 @@
   "tool": "get_eu_short_positions",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-10-17",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:43353",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -94,13 +94,13 @@
             "lines": [
               "H2 Sweden — Net short positions",
               "TEXT *Grain: one row per disclosed net short position (holder, issuer, position date), newest first.*",
-              "TEXT *Latest source date in ko.io: <DATE>.*",
-              "TEXT *ko.io Free-plan window: position_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
+              "TEXT *Latest source date in meigu.io: <DATE>.*",
+              "TEXT *Free-plan window: position_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "THEAD Position date | Holder | Issuer | ISIN | Net short | Source",
               "TBODY",
               "BLANK",
-              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send a free ko.io API key (Authorization: Bearer ko_...) to page further.*",
+              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send an API key (Authorization: Bearer ko_...) to page further.*",
               "BLANK",
               "TEXT *Each row credits its source register verbatim (Source column; `source.attribution`). Quote the credit with the data.*"
             ],
@@ -161,7 +161,7 @@
             "lines": [
               "H2 United Kingdom — Net short positions",
               "BLANK",
-              "TEXT **Status: not offered** -- ko.io does not offer net short positions for United Kingdom (UK). This is a fixed source/licensing decision, not a temporary gap."
+              "TEXT **Status: not offered** -- meigu.io does not offer net short positions for United Kingdom (UK). This is a fixed source/licensing decision, not a temporary gap."
             ],
             "tables": []
           }
@@ -173,7 +173,7 @@
       "arguments": {
         "country": "fr"
       },
-      "why": "A two-letter market ko.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
+      "why": "A two-letter market meigu.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing the covered markets. Configuration-only upstream, so stable across activation.",
       "contract": {
         "envelope": {
           "id": "number",
@@ -210,7 +210,7 @@
             "lines": [
               "H2 FR — Net short positions",
               "BLANK",
-              "TEXT **Status: not covered** -- ko.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
+              "TEXT **Status: not covered** -- meigu.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
             ],
             "tables": []
           }

@@ -8,7 +8,7 @@ const TOOLS: ListToolsResult = {
   tools: [
     {
       name: "search",
-      description: "Search ko.io entities",
+      description: "Search meigu.io entities",
       inputSchema: { type: "object", properties: { q: { type: "string" } } },
     },
     {
@@ -72,7 +72,7 @@ describe("forwarding logic", () => {
 });
 
 describe("createProxy", () => {
-  const config = { url: "https://mcp.ko.io/mcp", apiKey: "ko_live_test" };
+  const config = { url: "https://mcp.meigu.io/mcp", apiKey: "ko_live_test" };
 
   it("uses the injected factory and closes the remote on close()", async () => {
     const remote = fakeRemote();
@@ -87,7 +87,7 @@ describe("createProxy", () => {
     const neverConnects = () => new Promise<RemoteClient>(() => undefined);
     await expect(
       createProxy({ ...config, connectTimeoutMs: 25 }, neverConnects),
-    ).rejects.toThrow(/Timed out connecting to https:\/\/mcp\.ko\.io\/mcp after 25ms/);
+    ).rejects.toThrow(/Timed out connecting to https:\/\/mcp\.meigu\.io\/mcp after 25ms/);
   });
 
   it("does not advertise tools.listChanged (stateless remote cannot push it)", async () => {

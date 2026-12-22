@@ -1,9 +1,10 @@
 {
   "tool": "get_congress_member",
   "planGated": false,
-  "capturedAt": "2026-10-09",
+  "activationGated": false,
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:63331",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -82,7 +83,7 @@
               "THEAD Date | Ticker | Asset | Type | Amount | Disclosed | Owner",
               "TBODY",
               "BLANK",
-              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send a free ko.io API key (Authorization: Bearer ko_...) to page further.*"
+              "TEXT *Showing rows <VAL> of <VAL> (keyless page cap: <VAL> rows). More rows exist, but keyless access ends at page <VAL> <VAL> returns SIGNIN_REQUIRED without an API key. Send an API key (Authorization: Bearer ko_...) to page further.*"
             ],
             "tables": [
               {
@@ -130,7 +131,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (403): Access forbidden (check your plan): Sign in (free) to see more rows. [SIGNIN_REQUIRED (continuation); parameter `page`] This is a limit of keyless (anonymous) access, not missing data: without an API key ko.io serves only the first page, capped at <VAL> rows. Send a free ko.io API key (Authorization: Bearer ko_...) to page further."
+              "TEXT meigu.io API error (403): Access forbidden (check your plan) [SIGNIN_REQUIRED (continuation); parameter `page`] This is a limit of keyless (anonymous) access, not missing data: without an API key meigu.io serves only the first page, capped at <VAL> rows. Send an API key (Authorization: Bearer ko_...) to page further."
             ],
             "tables": []
           }

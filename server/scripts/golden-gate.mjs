@@ -27,13 +27,13 @@
  *      built out of the working tree, on an ephemeral loopback port, and kills
  *      on the way out. There is no published version of it anywhere.
  *   2. `assertLoopback` in src/contract/skeleton.mjs REFUSES any base that is
- *      not 127.0.0.1/localhost/[::1]. Pointing this gate at mcp.ko.io is not a
+ *      not 127.0.0.1/localhost/[::1]. Pointing this gate at mcp.meigu.io is not a
  *      configuration option.
  *   3. It runs before `wrangler versions upload`, so red means nothing shipped,
  *      and there is no deployed build for it to confuse with this one.
  *
- * There is still a network call underneath -- the Worker calls api.ko.io, which
- * is the dependency it exists to proxy -- and api.ko.io's own edge cache may
+ * There is still a network call underneath -- the Worker calls api.meigu.io, which
+ * is the dependency it exists to proxy -- and api.meigu.io's own edge cache may
  * well answer it. That cannot make this gate stale: a cached ko-api response is
  * a response from the same contract, and the gate compares contract, never
  * values. See "the second property" in docs/GOLDEN_CONTRACT.md.

@@ -4,14 +4,24 @@ name = "ko-mcp-server"
 # one Cloudflare account.
 main = "src/index.ts"
 compatibility_date = "2025-03-03"
-compatibility_flags = ["nodejs_compat"]
+# global_fetch_strictly_public: the API (api.meigu.io) is served by another
+# Worker's ROUTE in the same zone as mcp.meigu.io. By default a same-zone
+# fetch() skips routes and goes to the DNS origin, which does not exist here;
+# with this flag it enters through the front door and the route applies.
+# Deployed Workers only -- no effect in `wrangler dev`, so no local gate sees it.
+# https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
+# mcp.meigu.io is the public name; mcp.ko.io stays for clients configured with it.
+# `wrangler versions deploy` (the CI deploy) does not change routes: a route
+# added here takes effect only once it exists on the zone.
 routes = [
+  { pattern = "mcp.meigu.io/*", zone_name = "meigu.io" },
   { pattern = "mcp.ko.io/*", zone_name = "ko.io" }
 ]
 
 [vars]
-KO_API_URL = "https://api.ko.io"
+KO_API_URL = "https://api.meigu.io"
 
 # Capture Worker logs (console + uncaught exceptions) so MCP-side errors are
 # observable in the Cloudflare dashboard. Full sampling — this Worker is low-QPS.

@@ -1,9 +1,9 @@
 /**
- * Pure decision logic for the mcp.ko.io deploy guard (auto-rollback).
+ * Pure decision logic for the mcp.meigu.io deploy guard (auto-rollback).
  *
  * Everything here is side-effect free and unit-tested by
  * `server/src/__tests__/deploy-guard.test.mjs`. The I/O shell (spawning
- * wrangler, fetching mcp.ko.io, posting to Discord, writing $GITHUB_OUTPUT)
+ * wrangler, fetching mcp.meigu.io, posting to Discord, writing $GITHUB_OUTPUT)
  * lives in `server/scripts/deploy-guard.mjs` and is deliberately thin, because
  * workflow YAML can never be executed locally and neither can a runner-only
  * side effect -- so as little behaviour as possible is allowed to live there.
@@ -387,8 +387,8 @@ export function truncate(text, limit) {
 export function buildDiscordMessage(input) {
   const header =
     input.outcome === "rolled_back"
-      ? "MCP DEPLOY ROLLED BACK -- mcp.ko.io"
-      : "MCP ROLLBACK FAILED -- mcp.ko.io IS NOT VERIFIED HEALTHY";
+      ? "MCP DEPLOY ROLLED BACK -- mcp.meigu.io"
+      : "MCP ROLLBACK FAILED -- mcp.meigu.io IS NOT VERIFIED HEALTHY";
   const head = [
     header,
     `repo: ${input.repo ?? "SharpLu/ko-mcp"}  commit: ${(input.sha ?? "").slice(0, 7)}`,

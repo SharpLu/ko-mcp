@@ -161,7 +161,7 @@ export const CASES = [
     cases: [
       { name: 'normal', arguments: { ticker: 'AAPL' }, why: 'The metric/value profile table.' },
       { name: 'empty', arguments: { ticker: NO_SUCH_TICKER },
-        why: 'Unknown ticker -- upstream 404 surfaced as isError with the ko.io error class.' },
+        why: 'Unknown ticker -- upstream 404 surfaced as isError with the meigu.io error class.' },
       { name: 'error', arguments: {}, why: 'Required `ticker` missing -- zod -32602.' },
     ],
   },
@@ -311,7 +311,7 @@ export const CASES = [
              'koFetch waited without a bound, so a stalled EDGAR miss surfaced as somebody else\'s 5xx ' +
              'instead of the 404 the input deserves. koFetch is now bounded at 20s, under the 30s the ' +
              'upstream route declares, and a stall raises KoTimeoutError -- named, ours, and never a ' +
-             '`ko.io API error (5xx)` line that this file could mistake for a contract.' },
+             '`meigu.io API error (5xx)` line that this file could mistake for a contract.' },
       { name: 'error', arguments: { cik: APPLE_CIK }, why: 'Required `accession_no` missing.' },
     ],
   },
@@ -455,7 +455,7 @@ export const CASES = [
                   'as a status answer. Configuration-only upstream, so stable across activation.' }]
         : []),
       { name: 'not_covered', arguments: { country: 'fr' },
-        why: 'A two-letter market ko.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing ' +
+        why: 'A two-letter market meigu.io does not cover: 404 COUNTRY_NOT_COVERED rendered as a status answer listing ' +
              'the covered markets. Configuration-only upstream, so stable across activation.' },
       { name: 'error', arguments: { country: 'sweden' },
         why: 'Not a two-letter code -- zod -32602 carrying the market-code rule, never touches the network.' },
@@ -491,7 +491,7 @@ export const CASES = [
  * reading these fixtures later should mistake it for any. The data path of
  * these five tools is UNTESTED by this gate.
  *
- * Closing that needs a paid-tier ko.io key: at capture time `.secrets/` was
+ * Closing that needs a paid-tier meigu.io key: at capture time `.secrets/` was
  * empty, `CLOUDFLARE_API_TOKEN` was unset and `wrangler whoami` reported not
  * logged in, so the QA Pro key (`qa_mcp_test_f7a2b3e7`, in prod D1) could not
  * be read. See docs/GOLDEN_CONTRACT.md, "What this gate does not prove".

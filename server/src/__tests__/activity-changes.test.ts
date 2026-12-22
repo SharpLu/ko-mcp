@@ -42,7 +42,7 @@ const OLD_EXPECTED: J = oldExpected;
 /** Through a REAL McpServer + Client: the SDK validates structuredContent against outputSchema. */
 async function callReal(env: unknown, args: Record<string, unknown> = { ticker: "NVDA" }) {
   mock.mockResolvedValue(env as never);
-  const config: KoConfig = { baseUrl: "https://api.ko.io", apiKey: "" };
+  const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
   const server = new McpServer({ name: "ko-sec-data", version: "test" });
   registerStockTools(server, config);
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -219,7 +219,7 @@ describe("percentages display at 2 decimals (PLAN_DATA 2E.3), structuredContent 
       totalCount: 2, page: 1, per_page: 20, totalPages: 1, quarterDate: "2026-06-30",
     });
     const { server, tools } = makeFakeServer();
-    registerStockTools(server, { baseUrl: "https://api.ko.io", apiKey: "" });
+    registerStockTools(server, { baseUrl: "https://api.meigu.io", apiKey: "" });
     const r = await tools.get("get_stock_holders")!.handler({ ticker: "NVDA" });
     const out = textOf(r);
     expect(out).toContain("| 12.62% |");

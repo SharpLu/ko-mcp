@@ -13,7 +13,7 @@ import { koFetch } from "../ko-fetch.js";
 import { registerStockTools } from "../tools/stocks.js";
 import { makeFakeServer, textOf } from "./helpers.js";
 
-const config = { baseUrl: "https://api.ko.io", apiKey: "" };
+const config = { baseUrl: "https://api.meigu.io", apiKey: "" };
 const mock = vi.mocked(koFetch);
 
 function tools() {

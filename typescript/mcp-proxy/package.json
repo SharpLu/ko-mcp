@@ -1,7 +1,7 @@
 {
   "name": "@ko-io/mcp-sec-data",
   "version": "0.2.0",
-  "description": "Local stdio MCP server that proxies to the hosted ko.io MCP server (SEC 13F, insider trades, congress trading, crypto ETF exposure, macro data).",
+  "description": "Local stdio MCP server that proxies to the hosted meigu.io MCP server (SEC 13F, insider trades, congress trading, crypto ETF exposure, macro data).",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -22,7 +22,7 @@
     "url": "git+https://github.com/SharpLu/ko-mcp.git",
     "directory": "typescript/mcp-proxy"
   },
-  "homepage": "https://ko.io",
+  "homepage": "https://meigu.io",
   "keywords": [
     "mcp",
     "model-context-protocol",

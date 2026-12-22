@@ -1,9 +1,10 @@
 {
   "tool": "get_economic_indicators",
   "planGated": true,
-  "capturedAt": "2026-09-26",
+  "activationGated": false,
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:62061",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -33,7 +34,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (403): Access forbidden (check your plan): This endpoint requires a paid plan. Upgrade at <URL> [PLAN_REQUIRED] This endpoint is not included in the caller's ko.io plan; it is a plan limit, not missing data."
+              "TEXT meigu.io API error (403): Access forbidden (check your plan): This endpoint requires a paid plan. [PLAN_REQUIRED] This endpoint is not included in the caller's API plan; it is a plan limit, not missing data."
             ],
             "tables": []
           }
@@ -67,7 +68,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (403): Access forbidden (check your plan): This endpoint requires a paid plan. Upgrade at <URL> [PLAN_REQUIRED] This endpoint is not included in the caller's ko.io plan; it is a plan limit, not missing data."
+              "TEXT meigu.io API error (403): Access forbidden (check your plan): This endpoint requires a paid plan. [PLAN_REQUIRED] This endpoint is not included in the caller's API plan; it is a plan limit, not missing data."
             ],
             "tables": []
           }

@@ -6,11 +6,11 @@ import worker from "../index.js";
 // (spec-sanctioned) instead of opening a stream nobody writes to. The old
 // behaviour made the Workers runtime cancel the request as hung, and every MCP
 // client reconnected immediately: 7.29M wasted, errored invocations / 30 days.
-const env = { KO_API_URL: "https://api.ko.io" } as unknown as Env;
+const env = { KO_API_URL: "https://api.meigu.io" } as unknown as Env;
 const ctx = {} as ExecutionContext;
 
 const sseGet = () =>
-  new Request("https://mcp.ko.io/mcp", {
+  new Request("https://mcp.meigu.io/mcp", {
     method: "GET",
     headers: { accept: "text/event-stream", "mcp-protocol-version": "2025-11-25", "user-agent": "claude-code/2.1.280 (cli)" },
   });
@@ -30,14 +30,14 @@ describe("GET /mcp (standalone SSE stream)", () => {
 
   it("405s regardless of Accept (no path back into the SDK's GET handler)", async () => {
     for (const accept of ["*/*", "application/json, text/event-stream"]) {
-      const res = await worker.fetch(new Request("https://mcp.ko.io/mcp", { headers: { accept } }), env, ctx);
+      const res = await worker.fetch(new Request("https://mcp.meigu.io/mcp", { headers: { accept } }), env, ctx);
       expect(res.status).toBe(405);
     }
   });
 
   it("negative control: POST /mcp initialize still works", async () => {
     const res = await worker.fetch(
-      new Request("https://mcp.ko.io/mcp", {
+      new Request("https://mcp.meigu.io/mcp", {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
         body: JSON.stringify({
@@ -53,7 +53,7 @@ describe("GET /mcp (standalone SSE stream)", () => {
   });
 
   it("negative control: /health and OPTIONS are untouched", async () => {
-    expect((await worker.fetch(new Request("https://mcp.ko.io/health"), env, ctx)).status).toBe(200);
-    expect((await worker.fetch(new Request("https://mcp.ko.io/mcp", { method: "OPTIONS" }), env, ctx)).status).toBe(204);
+    expect((await worker.fetch(new Request("https://mcp.meigu.io/health"), env, ctx)).status).toBe(200);
+    expect((await worker.fetch(new Request("https://mcp.meigu.io/mcp", { method: "OPTIONS" }), env, ctx)).status).toBe(204);
   });
 });

@@ -1,19 +1,19 @@
-# KO Financial Data — MCP Server
+# meigu.io Financial Data — MCP Server
 
 **Real SEC, 13F, insider, congress & macro data your AI agent can cite.**
 One command to plug clean, citable US financial data into Claude, Cursor, or ChatGPT.
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.ko.io/mcp
+claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
-No install, no API key to get started — it's a hosted remote MCP server (Streamable HTTP). **Free tier: 200 calls/day.**
+No install, no API key to get started — it's a hosted remote MCP server (Streamable HTTP). Existing `ko_live_...` API keys keep working.
 
 ---
 
-## Why KO
+## Why meigu.io
 
-Most "financial data" tools hand an LLM a blob of numbers with no provenance. KO is built for agents: every answer traces back to the original SEC filing, so your agent can **cite its source**. Model-agnostic — works with any MCP client.
+Most "financial data" tools hand an LLM a blob of numbers with no provenance. meigu.io is built for agents: every answer traces back to the original SEC filing, so your agent can **cite its source**. Model-agnostic — works with any MCP client.
 
 - **88M+ institutional holdings rows**, 13F data 2013 → today
 - **Insider trades** (Form 4), **congressional trades**, **spot Bitcoin-ETF ownership**
@@ -68,21 +68,23 @@ Once connected, just ask your assistant:
 
 | Client | How |
 |--------|-----|
-| **Claude Code** | `claude mcp add ko-sec-data --transport http https://mcp.ko.io/mcp` |
-| **Claude Desktop / others** | Add a remote MCP server pointing at `https://mcp.ko.io/mcp` (Streamable HTTP) |
-| **Cursor** | Add an MCP server with URL `https://mcp.ko.io/mcp` |
+| **Claude Code** | `claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp` |
+| **Claude Desktop / others** | Add a remote MCP server pointing at `https://mcp.meigu.io/mcp` (Streamable HTTP) |
+| **Cursor** | Add an MCP server with URL `https://mcp.meigu.io/mcp` |
 
-## Plans
+## API limits
 
-- **Free** — 200 calls/day, no card required
+Limits follow the plan of the API key you send; without a key you are in demo mode.
+
+- **Demo (no key)** — rate-limited per IP, latest window only
+- **Free** — 200 calls/day
 - **Pro** — 20K calls/day, full history, all macro tools
-- Current prices and higher tiers: <https://ko.io/pricing/>
 
 ## Links
 
-- Website: https://ko.io
-- API docs: https://ko.io/docs
-- MCP endpoint: https://mcp.ko.io/mcp
+- Website: https://meigu.io
+- Tool and REST reference: [llms.txt](../llms.txt)
+- MCP endpoint: https://mcp.meigu.io/mcp
 
 Data sourced from SEC EDGAR, US Treasury, Federal Reserve, BLS, and OFR.
 
@@ -96,4 +98,3 @@ Free access covers the trailing 92 days. History requires Pro.
 Choose one window: `period`, `fiscal_year`, or `from`/`to`.
 Automatic exact matches cover companies listed today, plus reviewed links with recorded evidence.
 No linked actions does not prove no contracts. Recent months are provisional; Defense reports about 90 days late.
-See the [methodology](https://ko.io/datasets/gov-contracts/).

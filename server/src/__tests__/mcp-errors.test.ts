@@ -10,7 +10,7 @@ import { makeFakeServer } from "./helpers.js";
 // quirk and exercises the true tool -> koFetch -> error path.
 function reg(fn: (s: any, c: any) => void) {
   const { server, tools } = makeFakeServer();
-  fn(server, { baseUrl: "https://api.ko.io", apiKey: "" });
+  fn(server, { baseUrl: "https://api.meigu.io", apiKey: "" });
   return tools;
 }
 const errResponse = (status: number, body: unknown) => ({ ok: false, status, json: async () => body });
@@ -42,7 +42,7 @@ describe("koFetch is bounded (internal#127)", () => {
   it("a fetch that never answers is cut off by our own budget, not left to hang", async () => {
     fetchMock.mockImplementation(neverSettles);
     const { koFetch, KoTimeoutError } = await import("../ko-fetch.js");
-    const err = await koFetch({ baseUrl: "https://api.ko.io", apiKey: "" }, "/x", {}, { timeoutMs: 50 })
+    const err = await koFetch({ baseUrl: "https://api.meigu.io", apiKey: "" }, "/x", {}, { timeoutMs: 50 })
       .then(() => null, (e: unknown) => e);
     expect(err).toBeInstanceOf(KoTimeoutError);
   }, 2000); // a hang fails here in 2s instead of running to the suite default
@@ -50,10 +50,10 @@ describe("koFetch is bounded (internal#127)", () => {
   it("the timeout reads as OUR limit, never as an upstream 5xx", async () => {
     fetchMock.mockImplementation(neverSettles);
     const { koFetch } = await import("../ko-fetch.js");
-    const err = await koFetch({ baseUrl: "https://api.ko.io", apiKey: "" }, "/x", {}, { timeoutMs: 50 })
+    const err = await koFetch({ baseUrl: "https://api.meigu.io", apiKey: "" }, "/x", {}, { timeoutMs: 50 })
       .then(() => null, (e: unknown) => e) as Error;
-    expect(err.message).toMatch(/ko\.io MCP timeout/);
-    expect(err.message).not.toMatch(/ko\.io API error/);   // that prefix means upstream ANSWERED
+    expect(err.message).toMatch(/meigu\.io MCP timeout/);
+    expect(err.message).not.toMatch(/meigu\.io API error/);   // that prefix means upstream ANSWERED
     expect(err.message).toMatch(/not an upstream failure/);
   }, 2000);
 
@@ -67,7 +67,7 @@ describe("koFetch is bounded (internal#127)", () => {
   it("still propagates a plain network rejection unchanged", async () => {
     fetchMock.mockRejectedValue(new Error("connection reset"));
     const { koFetch } = await import("../ko-fetch.js");
-    await expect(koFetch({ baseUrl: "https://api.ko.io", apiKey: "" }, "/x")).rejects.toThrow(/connection reset/);
+    await expect(koFetch({ baseUrl: "https://api.meigu.io", apiKey: "" }, "/x")).rejects.toThrow(/connection reset/);
   });
 });
 

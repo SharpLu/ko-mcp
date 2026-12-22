@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_CONNECT_TIMEOUT_MS, DEFAULT_MCP_URL, loadConfig, requestHeaders } from "../src/config.js";
 
 describe("loadConfig", () => {
-  it("defaults to the hosted ko.io MCP URL with no API key", () => {
+  it("defaults to the hosted meigu.io MCP URL with no API key", () => {
     const config = loadConfig({});
     expect(config.url).toBe(DEFAULT_MCP_URL);
     expect(config.apiKey).toBeUndefined();
@@ -28,7 +28,7 @@ describe("loadConfig", () => {
   });
 
   it("rejects a non-http(s) URL", () => {
-    expect(() => loadConfig({ KO_MCP_URL: "ftp://mcp.ko.io/mcp" })).toThrow(/http\(s\)/);
+    expect(() => loadConfig({ KO_MCP_URL: "ftp://mcp.meigu.io/mcp" })).toThrow(/http\(s\)/);
   });
 
   it("defaults connectTimeoutMs to 10000", () => {

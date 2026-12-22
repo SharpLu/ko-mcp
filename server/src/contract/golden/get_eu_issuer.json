@@ -2,9 +2,9 @@
   "tool": "get_eu_issuer",
   "planGated": false,
   "activationGated": false,
-  "capturedAt": "2026-11-07",
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:45333",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -92,7 +92,7 @@
                     "instrument_type_label": "string",
                     "nature_label": "string",
                     "price": "string",
-                    "price_kind": "null",
+                    "price_kind": "string",
                     "price_unit": "string",
                     "quantity": "string",
                     "quantity_unit": "string",
@@ -222,8 +222,7 @@
               "H2 <VAL> AB — Sweden issuer",
               "TEXT **Id:** <VAL> (matched by lei) · **LEI:** <VAL>",
               "TEXT *Newest rows per dataset (up to <VAL> each), matched through the id's LEI/ISIN/name closure in this market.*",
-              "TEXT *ko.io Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
-              "TEXT *Keyless access caps each list at <VAL> rows; more rows may exist. Send a free ko.io API key (Authorization: Bearer ko_...) for the full list.*",
+              "TEXT *Free-plan window: source_date <DATE> to <DATE>. Earlier data exists and requires Pro -- it is not absent.*",
               "BLANK",
               "H3 Insider dealings (PDMR)",
               "THEAD Published | Issuer | Person | Role | Nature | Instrument | Quantity | Price | Trade date | Source",
@@ -258,7 +257,7 @@
                   "Trade date",
                   "Source"
                 ],
-                "dataRows": 25
+                "dataRows": 10
               },
               {
                 "columns": [
@@ -271,7 +270,7 @@
                   "Reason",
                   "Source"
                 ],
-                "dataRows": 7
+                "dataRows": 3
               },
               {
                 "columns": [
@@ -282,7 +281,7 @@
                   "Net short",
                   "Source"
                 ],
-                "dataRows": 8
+                "dataRows": 7
               },
               {
                 "columns": [
@@ -345,7 +344,7 @@
             "lines": [
               "H2 FR — issuer <VAL>",
               "BLANK",
-              "TEXT **Status: not covered** -- ko.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
+              "TEXT **Status: not covered** -- meigu.io covers no European market `fr`. Covered markets: se, nl, dk, uk."
             ],
             "tables": []
           }
@@ -380,7 +379,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io API error (400): Bad request: issuer must be an issuer id (lei:, isin:, co: or name:)"
+              "TEXT meigu.io API error (400): Bad request: issuer must be an issuer id (lei:, isin:, co: or name:)"
             ],
             "tables": []
           }

@@ -7,7 +7,7 @@
  * `scripts/deploy-guard.mjs verify` as a child process against:
  *
  *   - a FAKE wrangler CLI (a temp .mjs that records its argv), and
- *   - a loopback HTTP server standing in for mcp.ko.io.
+ *   - a loopback HTTP server standing in for mcp.meigu.io.
  *
  * No external network: only 127.0.0.1 and a child process. What is proven here
  * is the wiring -- a failed check triggers exactly one rollback, with the exact
@@ -35,7 +35,7 @@ let stateFile;
 let baseUrl;
 let http;
 
-/** Tool count the fake mcp.ko.io reports; the fake wrangler rewrites it on rollback. */
+/** Tool count the fake mcp.meigu.io reports; the fake wrangler rewrites it on rollback. */
 function setToolCount(n) {
   writeFileSync(stateFile, String(n));
 }

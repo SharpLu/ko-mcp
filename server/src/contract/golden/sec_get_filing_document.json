@@ -1,9 +1,10 @@
 {
   "tool": "sec_get_filing_document",
   "planGated": true,
-  "capturedAt": "2026-09-26",
+  "activationGated": false,
+  "capturedAt": "2026-12-22",
   "provenance": {
-    "source": "http://127.0.0.1:62061",
+    "source": "http://127.0.0.1:49873",
     "mode": "build",
     "note": "Captured from the Worker built from this working tree, on loopback. Each case was probed twice and written only because the two probes agreed."
   },
@@ -36,7 +37,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid ko.io plan (Pro). This caller is on the Free plan or keyless, so neither the signed link nor the excerpt can be served -- this is a plan limit, not a missing document. sec_list_filings and sec_get_filing_index work on every plan; SEC's own copy is on <URL> Upstream said: ko.io API error (403): Access forbidden (check your plan): Source filing documents require Pro. Upgrade at <URL> [PLAN_REQUIRED] This endpoint is not included in the caller's ko.io plan; it is a plan limit, not missing data."
+              "TEXT API plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid API plan (Pro). This caller is on the Free plan or keyless, so neither the signed link nor the excerpt can be served -- this is a plan limit, not a missing document. sec_list_filings and sec_get_filing_index work on every plan; SEC's own copy is on <URL> Upstream said: meigu.io API error (403): Access forbidden (check your plan): Source filing documents require Pro. [PLAN_REQUIRED] This endpoint is not included in the caller's API plan; it is a plan limit, not missing data."
             ],
             "tables": []
           }
@@ -72,7 +73,7 @@
         "blocks": [
           {
             "lines": [
-              "TEXT ko.io plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid ko.io plan (Pro). This caller is on the Free plan or keyless, so neither the signed link nor the excerpt can be served -- this is a plan limit, not a missing document. sec_list_filings and sec_get_filing_index work on every plan; SEC's own copy is on <URL> Upstream said: ko.io API error (403): Access forbidden (check your plan): Source filing documents require Pro. Upgrade at <URL> [PLAN_REQUIRED] This endpoint is not included in the caller's ko.io plan; it is a plan limit, not missing data."
+              "TEXT API plan limit (PLAN_REQUIRED): sec_get_filing_document requires a paid API plan (Pro). This caller is on the Free plan or keyless, so neither the signed link nor the excerpt can be served -- this is a plan limit, not a missing document. sec_list_filings and sec_get_filing_index work on every plan; SEC's own copy is on <URL> Upstream said: meigu.io API error (403): Access forbidden (check your plan): Source filing documents require Pro. [PLAN_REQUIRED] This endpoint is not included in the caller's API plan; it is a plan limit, not missing data."
             ],
             "tables": []
           }

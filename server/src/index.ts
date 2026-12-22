@@ -18,11 +18,11 @@ import type { KoConfig } from "./ko-fetch.js";
 function createServer(env: Env, userApiKey?: string): McpServer {
   const server = new McpServer({
     name: "ko-sec-data",
-    version: "1.4.0",
+    version: "1.5.0",
   });
 
   const config: KoConfig = {
-    baseUrl: env.KO_API_URL || "https://api.ko.io",
+    baseUrl: env.KO_API_URL || "https://api.meigu.io",
     // No env.KO_API_KEY fallback by design: a missing user key -> "" -> koFetch
     // uses ?demo=true (free tier, rate-limited at ko-api). Falling back to a
     // deployment key would let anonymous callers spend a shared paid quota.

@@ -38,7 +38,7 @@
 import contractJson from './upstream/contract.json?raw';
 import pin from './upstream/pin.json';
 
-/** A pin this old is treated as unverified. One quarter -- ko.io's data cadence. */
+/** A pin this old is treated as unverified. One quarter -- meigu.io's data cadence. */
 export const MAX_PIN_AGE_DAYS = 90;
 
 export const UPSTREAM_PIN = pin as {

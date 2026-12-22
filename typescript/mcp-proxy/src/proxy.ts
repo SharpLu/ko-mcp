@@ -31,7 +31,7 @@ export interface RemoteClient {
 
 export type RemoteClientFactory = (config: ProxyConfig) => Promise<RemoteClient>;
 
-/** Connect a real Streamable HTTP client to the hosted ko.io MCP server. */
+/** Connect a real Streamable HTTP client to the hosted meigu.io MCP server. */
 export const connectRemote: RemoteClientFactory = async (config) => {
   const client = new Client(
     { name: "ko-mcp-sec-data-proxy", version: VERSION },

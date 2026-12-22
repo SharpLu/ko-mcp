@@ -1,4 +1,4 @@
-# ko.io
+# meigu.io
 
 > Source-traced SEC & market data for AI agents and quants. 100M+ records:
 > 13F institutional holdings (2013→today, family-consolidated), insider
@@ -6,20 +6,20 @@
 > fails-to-deliver, Reg SHO, stock prices & financials, US macro, and a
 > white-labeled SEC EDGAR filings gateway. Served over MCP and REST.
 
-Base REST URL: https://api.ko.io (paths start with /api/v1/)
-MCP endpoint (Streamable HTTP, stateless): https://mcp.ko.io/mcp
+Base REST URL: https://api.meigu.io (paths start with /api/v1/)
+MCP endpoint (Streamable HTTP, stateless): https://mcp.meigu.io/mcp
 Auth (REST): Authorization: Bearer ko_live_...  |  keyless demo: append ?demo=true
 Auth (MCP): Authorization: Bearer header, or ?api_key= on the URL; keyless = demo mode
-Free key: 200 calls/day, no credit card — https://ko.io/console
+No account needed (demo mode). Existing ko_live_... API keys keep working
 Response envelope (most endpoints): {"data": ..., "meta": {total_count, page, per_page, truncated?, upgrade_hint?}}; a few nest pagination inside data (e.g. stock-holders)
 Errors: {"error": {"code": "PLAN_REQUIRED" | "RATE_LIMIT_EXCEEDED" | ..., "message": "..."}}
 
 ## Connect an MCP client
 
-- Claude Code: claude mcp add ko-sec-data --transport http https://mcp.ko.io/mcp
-- Claude Desktop: {"mcpServers": {"ko-sec-data": {"type": "http", "url": "https://mcp.ko.io/mcp"}}}
-- Cursor (~/.cursor/mcp.json): {"mcpServers": {"ko-sec-data": {"url": "https://mcp.ko.io/mcp"}}}
-- Codex CLI: codex mcp add ko-sec-data --url https://mcp.ko.io/mcp
+- Claude Code: claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
+- Claude Desktop: {"mcpServers": {"ko-sec-data": {"type": "http", "url": "https://mcp.meigu.io/mcp"}}}
+- Cursor (~/.cursor/mcp.json): {"mcpServers": {"ko-sec-data": {"url": "https://mcp.meigu.io/mcp"}}}
+- Codex CLI: codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp
 - stdio-only clients: npx -y @ko-io/mcp-sec-data (env KO_API_KEY)
 
 ## MCP tools (32)
@@ -89,13 +89,12 @@ an isError result that names the plan, never an empty "no data" answer.
 
 - Python: pip install ko-edgar — from ko_edgar import KoClient; KoClient().stocks.holders("NVDA")
 - TypeScript: npm install @ko-io/sdk — new KoClient().congress.trades({sort: "recent"})
-- OpenAPI spec: https://ko.io/openapi.yaml
+- The SDKs default to the older api.ko.io host; for current data pass base_url="https://api.meigu.io" (Python) or baseUrl: "https://api.meigu.io" (TypeScript)
 
 ## Docs
 
-- REST reference: https://ko.io/docs
-- MCP setup for every client: https://ko.io/mcp
-- Pricing: https://ko.io/pricing
+- MCP setup for every client: https://github.com/SharpLu/ko-mcp/tree/main/docs/clients
+- Data notes (Chinese): https://meigu.io/methodology/
 
 ## Government contracts (USAspending)
 - get_gov_contracts: issuer summary, optional actions; award_id returns only attributed award actions and award metadata.
@@ -108,4 +107,3 @@ an isError result that names the plan, never an empty "no data" answer.
 Exact two-decimal amount strings. Free: trailing 92 days. History: Pro.
 Choose one window: period, fiscal_year, or from/to. page and limit are MCP inputs; REST uses per_page.
 Links cover companies listed today plus reviewed links. No link does not mean no contracts.
-Methodology: https://ko.io/datasets/gov-contracts/
