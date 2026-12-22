@@ -5,7 +5,7 @@
 **One command connects Claude, Cursor, Windsurf, Zed, Codex, and any MCP client
 to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 
-[![CI](https://github.com/SharpLu/ko-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/SharpLu/ko-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/SharpLu/meigu-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/SharpLu/meigu-mcp/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ko-edgar)](https://pypi.org/project/ko-edgar/)
 [![npm](https://img.shields.io/npm/v/%40ko-io%2Fsdk)](https://www.npmjs.com/package/@ko-io/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

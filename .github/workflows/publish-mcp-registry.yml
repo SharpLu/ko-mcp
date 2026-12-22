@@ -2,7 +2,7 @@ name: Publish to MCP Registry
 
 # Publishes server/server.json to the official MCP Registry
 # (registry.modelcontextprotocol.io). Uses GitHub OIDC — the workflow runs in
-# SharpLu/ko-mcp, which proves ownership of the io.github.SharpLu/* namespace,
+# SharpLu/meigu-mcp, which proves ownership of the io.github.SharpLu/* namespace,
 # so there are no secrets or tokens to manage. This is a remote server
 # (server.json has `remotes`, not `packages`), so no package registry step.
 

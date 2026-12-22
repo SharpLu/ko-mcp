@@ -1,4 +1,4 @@
-# ko-mcp documentation
+# meigu-mcp documentation
 
 Start with the [project README](../README.md) for the hosted connector and
 [AGENTS.md](../AGENTS.md) for repository rules and verification requirements.

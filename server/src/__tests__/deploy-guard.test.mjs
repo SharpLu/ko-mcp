@@ -297,9 +297,9 @@ describe("Discord message is bounded at 2000 chars and says so", () => {
       failedCheck: "tools_list",
       checkDetail: "FAIL tools_list: 12 tools (need >= 32)",
       logExcerpt: "L".repeat(100_000),
-      runUrl: "https://github.com/SharpLu/ko-mcp/actions/runs/1",
+      runUrl: "https://github.com/SharpLu/meigu-mcp/actions/runs/1",
       sha: "abcdef1234567890",
-      repo: "SharpLu/ko-mcp",
+      repo: "SharpLu/meigu-mcp",
       failedVersionId: V2,
     });
     expect(msg.content.length).toBeLessThanOrEqual(DISCORD_CONTENT_LIMIT);

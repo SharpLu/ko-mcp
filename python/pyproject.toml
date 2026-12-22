@@ -32,8 +32,8 @@ dependencies = ["httpx>=0.24,<1"]
 [project.urls]
 Homepage = "https://ko.io"
 Documentation = "https://ko.io/docs"
-Repository = "https://github.com/SharpLu/ko-mcp"
-Issues = "https://github.com/SharpLu/ko-mcp/issues"
+Repository = "https://github.com/SharpLu/meigu-mcp"
+Issues = "https://github.com/SharpLu/meigu-mcp/issues"
 
 [project.optional-dependencies]
 dev = [
