@@ -5,7 +5,7 @@ Connect [meigu.io](https://meigu.io) to Claude Code in one command.
 ## Demo mode (no key)
 
 ```bash
-claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-data --transport http https://mcp.meigu.io/mcp
 ```
 
 No account is needed. Demo mode is rate-limited per IP and covers core SEC tools.
@@ -15,21 +15,21 @@ No account is needed. Demo mode is rate-limited per IP and covers core SEC tools
 Existing `ko_live_...` keys keep working:
 
 ```bash
-claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp \
+claude mcp add meigu-data --transport http https://mcp.meigu.io/mcp \
   --header "Authorization: Bearer YOUR_KEY"
 ```
 
 Or via query parameter (equivalent):
 
 ```bash
-claude mcp add meigu-sec-data --transport http "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+claude mcp add meigu-data --transport http "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
 ## Verify
 
 ```
 > claude
-> /mcp                      # meigu-sec-data should show "connected"
+> /mcp                      # meigu-data should show "connected"
 > who are the biggest institutional holders of NVDA?
 ```
 

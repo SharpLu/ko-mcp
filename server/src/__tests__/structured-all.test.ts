@@ -38,7 +38,7 @@ const mock = vi.mocked(koFetch);
 
 async function connect(apiKey = "") {
   const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey };
-  const server = new McpServer({ name: "meigu-sec-data", version: "test" });
+  const server = new McpServer({ name: "meigu-data", version: "test" });
   for (const reg of [
     registerInstitutionTools, registerStockTools, registerInsiderTools, registerCongressTools, registerSearchTool,
     registerForm144Tools, registerFilingTools, registerFinancialTools, registerMacroTools, registerCryptoTools,

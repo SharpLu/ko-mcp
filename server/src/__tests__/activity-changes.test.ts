@@ -43,7 +43,7 @@ const OLD_EXPECTED: J = oldExpected;
 async function callReal(env: unknown, args: Record<string, unknown> = { ticker: "NVDA" }) {
   mock.mockResolvedValue(env as never);
   const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
-  const server = new McpServer({ name: "meigu-sec-data", version: "test" });
+  const server = new McpServer({ name: "meigu-data", version: "test" });
   registerStockTools(server, config);
   const [a, b] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "t", version: "0" });

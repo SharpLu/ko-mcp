@@ -5,7 +5,7 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` in your project:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "url": "https://mcp.meigu.io/mcp"
     }
   }
@@ -17,7 +17,7 @@ If you already have an API key:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }
   }
@@ -26,7 +26,7 @@ If you already have an API key:
 
 ## Verify
 
-Settings → MCP → `meigu-sec-data` should show a green dot and the tool list.
+Settings → MCP → `meigu-data` should show a green dot and the tool list.
 In chat (Agent mode), ask: *"Pull Berkshire Hathaway's latest 13F holdings."*
 
 ## Government contracts

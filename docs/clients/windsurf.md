@@ -5,7 +5,7 @@ Cascade → MCP → add server, or edit `~/.codeium/windsurf/mcp_config.json`:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "serverUrl": "https://mcp.meigu.io/mcp"
     }
   }
@@ -17,7 +17,7 @@ If you already have an API key:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "serverUrl": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }
   }
@@ -26,7 +26,7 @@ If you already have an API key:
 
 ## Verify
 
-Refresh the MCP panel; `meigu-sec-data` should list its tools. Ask Cascade:
+Refresh the MCP panel; `meigu-data` should list its tools. Ask Cascade:
 *"Show insider buys at NVDA in the last 90 days."*
 
 ## Government contracts

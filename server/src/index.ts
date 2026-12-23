@@ -17,7 +17,7 @@ import type { KoConfig } from "./ko-fetch.js";
 
 function createServer(env: Env, userApiKey?: string): McpServer {
   const server = new McpServer({
-    name: "meigu-sec-data",
+    name: "meigu-data",
     version: "1.6.0",
   });
 

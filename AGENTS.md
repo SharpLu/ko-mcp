@@ -19,7 +19,7 @@
 
 公开名只有 `mcp.meigu.io`（路由在 `server/wrangler.toml`）；旧名 `mcp.ko.io` 已于 2026-12-22 删除。
 
-改名（2026-12）：server 名是 `meigu-sec-data`，变量 `MEIGU_*`，key header `x-meigu-api-key`。旧的 `KO_API_URL` / `KO_API_REPO` / `KO_API_REV` / `x-ko-api-key` 仍然可用，删之前先确认没人用；客户端配置里的 `ko-sec-data` 只是用户自己的标签。**三个已发布的包不改名、不出新名**：`ko-edgar`、`@ko-io/sdk`、`@ko-io/mcp-sec-data`，它们只认 `KO_API_KEY` / `KO_API_URL` / `KO_MCP_URL`，文档里不要写不存在的包名或变量。`/health` 的 `service` 和 User-Agent 里的 `ko-mcp-worker` 故意还是旧名：API 侧逐字匹配，要它先认新名再改。key 前缀 `ko_` 由 API 签发，不在本仓。
+改名（2026-12）：server 名是 `meigu-data`，变量 `MEIGU_*`，key header `x-meigu-api-key`。旧的 `KO_API_URL` / `KO_API_REPO` / `KO_API_REV` / `x-ko-api-key` 仍然可用，删之前先确认没人用；客户端配置里的 `ko-sec-data` 只是用户自己的标签。**三个已发布的包不改名、不出新名**：`ko-edgar`、`@ko-io/sdk`、`@ko-io/mcp-sec-data`，它们只认 `KO_API_KEY` / `KO_API_URL` / `KO_MCP_URL`，文档里不要写不存在的包名或变量。`/health` 的 `service` 和 User-Agent 里的 `ko-mcp-worker` 故意还是旧名：API 侧逐字匹配，要它先认新名再改。key 前缀 `ko_` 由 API 签发，不在本仓。
 
 已发布的 0.1.0：两个 SDK 指定 `https://api.meigu.io` 后可用（默认 host 的数据不再更新）；`mcp-sec-data` 默认连已删除的 host，启动即退出，设 `KO_MCP_URL=https://mcp.meigu.io/mcp` 才能连。所以文档一律推荐直连 HTTP。
 
@@ -110,7 +110,7 @@ curl -s -X POST https://mcp.meigu.io/mcp -H 'content-type: application/json' \
 | `server/README.md` | worker / tool 说明 | 新 tool 同步 |
 | `README.md`（根） | 面向用户的门面：32 tool 清单 / 数据表 / 套餐表 | 数字改动要同步 |
 | `llms.txt` | 机器可读的 tool + REST 端点地图 | 新 tool 同步 |
-| `docs/clients/*.md`（7 份） | 各 MCP 客户端接入配置 | server 名一律 `meigu-sec-data` |
+| `docs/clients/*.md`（7 份） | 各 MCP 客户端接入配置 | server 名一律 `meigu-data` |
 | `cookbook/*.py`（10 个） | 可直接跑的 SDK 示例（01–09 免 key，10 需 Pro） | 改 SDK 要真跑一遍 |
 | `server/src/registry/tools.ts` | 32 个 tool → ko-api route/参数/plan 的唯一声明 | 新/改 tool 必改；异常表只许缩小 |
 | `server/src/registry/upstream/` | 按 blob SHA 钉住的 ko-api 快照（`pin.json` 是钉子） | 只能由 `registry:refresh-pin` 生成，不手改 |
