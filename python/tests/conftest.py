@@ -40,11 +40,11 @@ class RecordingHandler:
 
 @pytest.fixture
 def make_client() -> Callable[..., Any]:
-    from ko_edgar import KoClient
+    from meigu_edgar import MeiguClient
 
     def factory(responses: list[httpx.Response], api_key: str | None = None, **kwargs: Any):
         handler = RecordingHandler(responses)
-        client = KoClient(
+        client = MeiguClient(
             api_key=api_key, transport=httpx.MockTransport(handler), **kwargs
         )
         return client, handler
@@ -54,11 +54,11 @@ def make_client() -> Callable[..., Any]:
 
 @pytest.fixture
 def make_async_client() -> Callable[..., Any]:
-    from ko_edgar import AsyncKoClient
+    from meigu_edgar import AsyncMeiguClient
 
     def factory(responses: list[httpx.Response], api_key: str | None = None, **kwargs: Any):
         handler = RecordingHandler(responses)
-        client = AsyncKoClient(
+        client = AsyncMeiguClient(
             api_key=api_key, transport=httpx.MockTransport(handler), **kwargs
         )
         return client, handler
@@ -68,5 +68,5 @@ def make_async_client() -> Callable[..., Any]:
 
 @pytest.fixture(autouse=True)
 def _no_env_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("KO_API_KEY", raising=False)
-    monkeypatch.delenv("KO_API_URL", raising=False)
+    for name in ("MEIGU_API_KEY", "MEIGU_API_URL", "KO_API_KEY", "KO_API_URL"):
+        monkeypatch.delenv(name, raising=False)

@@ -11,11 +11,11 @@ Defaults: Berkshire Hathaway (1067983) vs Bridgewater (1350694).
 
 import sys
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
-def top_holdings(ko: KoClient, cik: str, n: int = 50) -> dict:
-    result = ko.institutions.holdings(cik, per_page=n)
+def top_holdings(meigu: MeiguClient, cik: str, n: int = 50) -> dict:
+    result = meigu.institutions.holdings(cik, per_page=n)
     return {
         h["ticker"]: float(h.get("holding_value") or 0) for h in result if h.get("ticker")
     }
@@ -24,20 +24,20 @@ def top_holdings(ko: KoClient, cik: str, n: int = 50) -> dict:
 def main() -> None:
     cik_a = sys.argv[1] if len(sys.argv) > 1 else "1067983"
     cik_b = sys.argv[2] if len(sys.argv) > 2 else "1350694"
-    ko = KoClient()
+    meigu = MeiguClient()
 
     def name_of(cik: str) -> str:
         # /institutions/{cik} returns ONE object, not a list. ApiResult.rows
         # would unwrap its single array property (`people`) and hand back the
         # key-people list -- read the envelope's `data` directly instead.
-        data = ko.institutions.get(cik).data
+        data = meigu.institutions.get(cik).data
         return data.get("name", cik) if isinstance(data, dict) else cik
 
     name_a = name_of(cik_a)
     name_b = name_of(cik_b)
 
-    a = top_holdings(ko, cik_a)
-    b = top_holdings(ko, cik_b)
+    a = top_holdings(meigu, cik_a)
+    b = top_holdings(meigu, cik_b)
     shared = sorted(set(a) & set(b), key=lambda t: -(a[t] + b[t]))
 
     print(f"=== {name_a} vs {name_b} (top-50 positions) ===\n")

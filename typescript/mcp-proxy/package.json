@@ -1,11 +1,11 @@
 {
-  "name": "@ko-io/mcp-sec-data",
-  "version": "0.2.0",
+  "name": "meigu-mcp",
+  "version": "0.3.0",
   "description": "Local stdio MCP server that proxies to the hosted meigu.io MCP server (SEC 13F, insider trades, congress trading, crypto ETF exposure, macro data).",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ko-mcp-sec-data": "dist/cli.js"
+    "meigu-mcp": "dist/cli.js"
   },
   "files": [
     "dist",

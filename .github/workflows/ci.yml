@@ -91,9 +91,9 @@ jobs:
         continue-on-error: true
         uses: actions/checkout@v4
         with:
-          repository: SharpLu/ko-api
+          repository: SharpLu/meigu-api
           path: ko-api-upstream
-          token: ${{ secrets.KO_API_READ_TOKEN }}
+          token: ${{ secrets.MEIGU_API_READ_TOKEN }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -115,8 +115,8 @@ jobs:
         working-directory: server
         run: |
           if [ -d "$GITHUB_WORKSPACE/ko-api-upstream/.git" ]; then
-            KO_API_REPO="$GITHUB_WORKSPACE/ko-api-upstream" npm run registry:check-upstream
+            MEIGU_API_REPO="$GITHUB_WORKSPACE/ko-api-upstream" npm run registry:check-upstream
           else
-            echo "::warning title=ko-api pin not verified::No ko-api checkout (set the KO_API_READ_TOKEN secret). Drift against ko-api origin/main was NOT checked in this run; the offline pin-age gate above is the only staleness signal."
+            echo "::warning title=ko-api pin not verified::No ko-api checkout (set the MEIGU_API_READ_TOKEN secret). Drift against ko-api origin/main was NOT checked in this run; the offline pin-age gate above is the only staleness signal."
             npm run registry:check-upstream -- --allow-missing-repo
           fi

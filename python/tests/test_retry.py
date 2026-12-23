@@ -3,13 +3,13 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from ko_edgar import NotFoundError, ServerError
+from meigu_edgar import NotFoundError, ServerError
 
 from .conftest import envelope, json_response
 
 
 def test_retries_503_then_succeeds(make_client, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("ko_edgar._transport.time.sleep", lambda s: None)
+    monkeypatch.setattr("meigu_edgar._transport.time.sleep", lambda s: None)
     client, handler = make_client(
         [
             json_response({"error": {"code": "SERVICE_UNAVAILABLE", "message": "x"}}, status=503),
@@ -22,7 +22,7 @@ def test_retries_503_then_succeeds(make_client, monkeypatch: pytest.MonkeyPatch)
 
 
 def test_gives_up_after_max_retries(make_client, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("ko_edgar._transport.time.sleep", lambda s: None)
+    monkeypatch.setattr("meigu_edgar._transport.time.sleep", lambda s: None)
     error = json_response({"error": {"code": "SERVICE_UNAVAILABLE", "message": "x"}}, status=503)
     client, handler = make_client([error, error, error], max_retries=2)
     with pytest.raises(ServerError):
@@ -40,9 +40,9 @@ def test_404_is_not_retried(make_client) -> None:
 
 
 def test_connection_error_retried(monkeypatch: pytest.MonkeyPatch) -> None:
-    from ko_edgar import KoClient
+    from meigu_edgar import MeiguClient
 
-    monkeypatch.setattr("ko_edgar._transport.time.sleep", lambda s: None)
+    monkeypatch.setattr("meigu_edgar._transport.time.sleep", lambda s: None)
     calls = {"n": 0}
 
     def flaky(request: httpx.Request) -> httpx.Response:
@@ -51,19 +51,19 @@ def test_connection_error_retried(monkeypatch: pytest.MonkeyPatch) -> None:
             raise httpx.ConnectError("boom", request=request)
         return json_response(envelope([]))
 
-    client = KoClient(transport=httpx.MockTransport(flaky))
+    client = MeiguClient(transport=httpx.MockTransport(flaky))
     client.search("x")
     assert calls["n"] == 2
 
 
 def test_connection_error_exhausts_retries(monkeypatch: pytest.MonkeyPatch) -> None:
-    from ko_edgar import KoClient
+    from meigu_edgar import MeiguClient
 
-    monkeypatch.setattr("ko_edgar._transport.time.sleep", lambda s: None)
+    monkeypatch.setattr("meigu_edgar._transport.time.sleep", lambda s: None)
 
     def always_fail(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("boom", request=request)
 
-    client = KoClient(transport=httpx.MockTransport(always_fail), max_retries=1)
+    client = MeiguClient(transport=httpx.MockTransport(always_fail), max_retries=1)
     with pytest.raises(httpx.ConnectError):
         client.search("x")

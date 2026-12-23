@@ -16,11 +16,11 @@ Errors: {"error": {"code": "PLAN_REQUIRED" | "RATE_LIMIT_EXCEEDED" | ..., "messa
 
 ## Connect an MCP client
 
-- Claude Code: claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
-- Claude Desktop: {"mcpServers": {"ko-sec-data": {"type": "http", "url": "https://mcp.meigu.io/mcp"}}}
-- Cursor (~/.cursor/mcp.json): {"mcpServers": {"ko-sec-data": {"url": "https://mcp.meigu.io/mcp"}}}
-- Codex CLI: codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp
-- stdio-only clients: npx -y @ko-io/mcp-sec-data (env KO_API_KEY)
+- Claude Code: claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
+- Claude Desktop: {"mcpServers": {"meigu-sec-data": {"type": "http", "url": "https://mcp.meigu.io/mcp"}}}
+- Cursor (~/.cursor/mcp.json): {"mcpServers": {"meigu-sec-data": {"url": "https://mcp.meigu.io/mcp"}}}
+- Codex CLI: codex mcp add meigu-sec-data --url https://mcp.meigu.io/mcp
+- stdio-only clients: npx -y meigu-mcp (env MEIGU_API_KEY)
 
 ## MCP tools (32)
 
@@ -87,9 +87,9 @@ an isError result that names the plan, never an empty "no data" answer.
 
 ## SDKs
 
-- Python: pip install ko-edgar — from ko_edgar import KoClient; KoClient().stocks.holders("NVDA")
-- TypeScript: npm install @ko-io/sdk — new KoClient().congress.trades({sort: "recent"})
-- The SDKs default to the older api.ko.io host; for current data pass base_url="https://api.meigu.io" (Python) or baseUrl: "https://api.meigu.io" (TypeScript)
+- Python: pip install meigu-edgar — from meigu_edgar import MeiguClient; MeiguClient().stocks.holders("NVDA")
+- TypeScript: npm install meigu-sdk — new MeiguClient().congress.trades({sort: "recent"})
+- Former package names: ko-edgar (now meigu-edgar), @ko-io/sdk (now meigu-sdk), @ko-io/mcp-sec-data (now meigu-mcp)
 
 ## Docs
 

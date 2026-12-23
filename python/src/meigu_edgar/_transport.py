@@ -10,14 +10,19 @@ from typing import Any
 import httpx
 
 from ._version import __version__
-from .errors import KoError, error_for_status
+from .errors import MeiguError, error_for_status
 from .result import ApiResult
 
-DEFAULT_BASE_URL = "https://api.ko.io"
+DEFAULT_BASE_URL = "https://api.meigu.io"
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_MAX_RETRIES = 2
 _RETRYABLE_STATUSES = frozenset({502, 503, 504})
-_USER_AGENT = f"ko-edgar-python/{__version__}"
+_USER_AGENT = f"meigu-edgar-python/{__version__}"
+
+
+def env_value(name: str) -> str | None:
+    """``MEIGU_<name>``, else the former ``KO_<name>``. Empty counts as unset."""
+    return os.environ.get(f"MEIGU_{name}") or os.environ.get(f"KO_{name}") or None
 
 
 def resolve_config(
@@ -25,8 +30,8 @@ def resolve_config(
     base_url: str | None,
 ) -> tuple[str | None, str]:
     """Resolve key and base URL from arguments, falling back to env vars."""
-    key = api_key if api_key is not None else os.environ.get("KO_API_KEY")
-    url = (base_url or os.environ.get("KO_API_URL") or DEFAULT_BASE_URL).rstrip("/")
+    key = api_key if api_key is not None else env_value("API_KEY")
+    url = (base_url or env_value("API_URL") or DEFAULT_BASE_URL).rstrip("/")
     return key or None, url
 
 
@@ -50,13 +55,13 @@ def prepare_params(api_key: str | None, params: Mapping[str, Any]) -> dict[str, 
         else:
             prepared[name] = str(value)
     if not api_key:
-        # Keyless demo mode (rate-limited). Free keys: https://ko.io/console
+        # Keyless demo mode (rate-limited).
         prepared["demo"] = "true"
     return prepared
 
 
 def parse_response(response: httpx.Response) -> ApiResult:
-    """Parse a `{data, meta}` envelope or raise the mapped KoError."""
+    """Parse a `{data, meta}` envelope or raise the mapped MeiguError."""
     if response.status_code >= 400:
         code, message = "", f"HTTP {response.status_code}"
         details: dict[str, Any] | None = None
@@ -84,11 +89,11 @@ def parse_response(response: httpx.Response) -> ApiResult:
     try:
         body = response.json()
     except ValueError as exc:
-        raise KoError(
+        raise MeiguError(
             "Invalid JSON in API response", status=response.status_code, code="INVALID_RESPONSE"
         ) from exc
     if not isinstance(body, dict) or "data" not in body:
-        raise KoError(
+        raise MeiguError(
             "Unexpected response shape (missing 'data')",
             status=response.status_code,
             code="INVALID_RESPONSE",

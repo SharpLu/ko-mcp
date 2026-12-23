@@ -3,6 +3,12 @@ export interface KoConfig {
   apiKey: string;
 }
 
+/**
+ * How the API recognises this Worker: it books a request as MCP traffic when the User-Agent
+ * contains `ko-mcp-worker`. Drop the part in brackets once the API matches the new name.
+ */
+export const USER_AGENT = "meigu-mcp-worker/1.0 (ko-mcp-worker)";
+
 export interface KoFetchOptions {
   /** Override the default budget; keep it strictly below the upstream route timeout. */
   timeoutMs?: number;
@@ -206,7 +212,7 @@ export async function koFetch<T = unknown>(
 
   const headers: Record<string, string> = {
     Accept: "application/json",
-    "User-Agent": "ko-mcp-worker/1.0",
+    "User-Agent": USER_AGENT,
   };
 
   if (config.apiKey) {

@@ -10,13 +10,13 @@ distinct open-market buyers.
 
 from collections import defaultdict
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
-    rows = ko.insiders.trades(per_page=200)
+    rows = meigu.insiders.trades(per_page=200)
 
     buyers_by_ticker: defaultdict = defaultdict(set)
     for t in rows:
@@ -43,7 +43,7 @@ def main() -> None:
         print(f"  {ticker:<8} {len(names)} buyers: {', '.join(sorted(names)[:4])}")
 
     print("\nVerify any name against the primary filing:")
-    print('  ko.insiders.transactions("<insider CIK>", side="BUY")')
+    print('  meigu.insiders.transactions("<insider CIK>", side="BUY")')
 
 
 if __name__ == "__main__":

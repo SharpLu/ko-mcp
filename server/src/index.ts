@@ -17,13 +17,13 @@ import type { KoConfig } from "./ko-fetch.js";
 
 function createServer(env: Env, userApiKey?: string): McpServer {
   const server = new McpServer({
-    name: "ko-sec-data",
-    version: "1.5.0",
+    name: "meigu-sec-data",
+    version: "1.6.0",
   });
 
   const config: KoConfig = {
-    baseUrl: env.KO_API_URL || "https://api.meigu.io",
-    // No env.KO_API_KEY fallback by design: a missing user key -> "" -> koFetch
+    baseUrl: env.MEIGU_API_URL || env.KO_API_URL || "https://api.meigu.io",
+    // No deployment API key fallback by design: a missing user key -> "" -> koFetch
     // uses ?demo=true (free tier, rate-limited at ko-api). Falling back to a
     // deployment key would let anonymous callers spend a shared paid quota.
     apiKey: resolveApiKey(userApiKey),
@@ -48,7 +48,7 @@ function createServer(env: Env, userApiKey?: string): McpServer {
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, x-ko-api-key, mcp-session-id, mcp-protocol-version",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, x-meigu-api-key, x-ko-api-key, mcp-session-id, mcp-protocol-version",
   "Access-Control-Expose-Headers": "mcp-session-id",
 };
 
@@ -63,6 +63,8 @@ export default {
 
     // Health check
     if (url.pathname === "/health") {
+      // `service` is the Worker's name. The SLO evaluator compares it literally: it has to
+      // accept a new value before this one changes.
       return Response.json({ status: "ok", service: "ko-mcp-server" });
     }
 
@@ -109,8 +111,8 @@ export default {
       // into history / Referer / proxy + edge logs. Clients should use a header.
       if (keyTransport(req) === "query") {
         headers.set(
-          "X-Ko-Key-Transport-Warning",
-          "API key passed via URL query param is discouraged (URLs leak into logs, history and Referer). Send it as 'Authorization: Bearer ko_...' or the 'x-ko-api-key' header instead.",
+          "X-Meigu-Key-Transport-Warning",
+          "API key passed via URL query param is discouraged (URLs leak into logs, history and Referer). Send it as 'Authorization: Bearer ko_...' or the 'x-meigu-api-key' header instead.",
         );
       }
       return new Response(response.body, {

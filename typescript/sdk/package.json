@@ -1,7 +1,7 @@
 {
-  "name": "@ko-io/sdk",
-  "version": "0.2.0",
-  "description": "Typed TypeScript client for the ko.io financial data API — SEC 13F institutional holdings, insider trades, congress trading, crypto ETF exposure and macro data.",
+  "name": "meigu-sdk",
+  "version": "0.3.0",
+  "description": "Typed TypeScript client for the meigu.io financial data API — SEC 13F institutional holdings, insider trades, congress trading, crypto ETF exposure and macro data.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -35,7 +35,7 @@
     "url": "git+https://github.com/SharpLu/meigu-mcp.git",
     "directory": "typescript/sdk"
   },
-  "homepage": "https://ko.io",
+  "homepage": "https://meigu.io",
   "keywords": [
     "sec",
     "13f",
@@ -50,7 +50,7 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

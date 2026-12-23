@@ -1,9 +1,9 @@
-"""ko.io API clients.
+"""meigu.io API clients.
 
->>> from ko_edgar import KoClient
->>> ko = KoClient()                       # demo mode, no key needed
->>> ko = KoClient(api_key="ko_live_...")  # your plan and quota
->>> for holding in ko.institutions.holdings("1067983"):
+>>> from meigu_edgar import MeiguClient
+>>> meigu = MeiguClient()                       # demo mode, no key needed
+>>> meigu = MeiguClient(api_key="ko_live_...")  # your plan and quota
+>>> for holding in meigu.institutions.holdings("1067983"):
 ...     print(holding["ticker"], holding["value"])
 """
 
@@ -52,15 +52,15 @@ from .resources import (
 from .result import ApiResult
 
 
-class KoClient:
-    """Synchronous client for the ko.io API.
+class MeiguClient:
+    """Synchronous client for the meigu.io API.
 
     Args:
-        api_key: ``ko_live_...`` key. Defaults to the ``KO_API_KEY``
+        api_key: ``ko_live_...`` key. Defaults to the ``MEIGU_API_KEY``
             environment variable. Without a key the client runs in keyless
-            demo mode (rate-limited; free keys at https://ko.io/console).
-        base_url: API origin, defaults to ``https://api.ko.io``
-            (override with ``KO_API_URL``).
+            demo mode (rate-limited).
+        base_url: API origin, defaults to ``https://api.meigu.io``
+            (override with ``MEIGU_API_URL``).
         timeout: per-request timeout in seconds (default 30).
         max_retries: retries for connection errors and 502/503/504
             (default 2). 4xx responses are never retried.
@@ -110,7 +110,7 @@ class KoClient:
     def get(self, path: str, params: Mapping[str, Any] | None = None, **kwargs: Any) -> ApiResult:
         """Escape hatch: GET any ``/api/v1/...`` path with raw query params.
 
-        >>> ko.get("/api/v1/exec-compensation", {"ticker": "AAPL"})
+        >>> meigu.get("/api/v1/exec-compensation", {"ticker": "AAPL"})
         """
         merged = {**(params or {}), **kwargs}
         return request_sync(self._http, self._api_key, path, merged, self._max_retries)
@@ -118,7 +118,7 @@ class KoClient:
     def close(self) -> None:
         self._http.close()
 
-    def __enter__(self) -> KoClient:
+    def __enter__(self) -> MeiguClient:
         return self
 
     def __exit__(
@@ -130,11 +130,11 @@ class KoClient:
         self.close()
 
 
-class AsyncKoClient:
-    """Async twin of :class:`KoClient` — identical surface, awaitable methods.
+class AsyncMeiguClient:
+    """Async twin of :class:`MeiguClient` — identical surface, awaitable methods.
 
-    >>> async with AsyncKoClient() as ko:
-    ...     result = await ko.stocks.holders("NVDA")
+    >>> async with AsyncMeiguClient() as meigu:
+    ...     result = await meigu.stocks.holders("NVDA")
     """
 
     def __init__(
@@ -184,7 +184,7 @@ class AsyncKoClient:
     async def close(self) -> None:
         await self._http.aclose()
 
-    async def __aenter__(self) -> AsyncKoClient:
+    async def __aenter__(self) -> AsyncMeiguClient:
         return self
 
     async def __aexit__(

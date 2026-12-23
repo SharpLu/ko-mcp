@@ -1,6 +1,7 @@
-export { KoClient } from "./client.js";
+export { MeiguClient, MeiguClient as KoClient } from "./client.js";
 export {
-  KoError,
+  MeiguError,
+  MeiguError as KoError,
   AuthenticationError,
   PlanRequiredError,
   NotFoundError,
@@ -8,13 +9,14 @@ export {
   BadRequestError,
   ServerError,
 } from "./errors.js";
-export type { KoErrorOptions } from "./errors.js";
+export type { MeiguErrorOptions, MeiguErrorOptions as KoErrorOptions } from "./errors.js";
 export type {
   ApiResult,
   Meta,
   QueryParams,
   QueryValue,
-  KoClientOptions,
+  MeiguClientOptions,
+  MeiguClientOptions as KoClientOptions,
   PageOptions,
   SearchOptions,
   InstitutionsListOptions,

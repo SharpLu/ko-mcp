@@ -7,13 +7,13 @@ data most BTC dashboards don't have because it requires parsing 13F.
     python cookbook/05_btc_etf_institutional_exposure.py
 """
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
-    summary = ko.crypto.exposure_summary()
+    summary = meigu.crypto.exposure_summary()
     data = summary.data if isinstance(summary.data, dict) else {}
     complex_stats = data.get("complex") or {}
     products = data.get("products") or []
@@ -33,7 +33,7 @@ def main() -> None:
         )
 
     print("\nTop IBIT holders:\n")
-    for h in ko.crypto.holders(product="IBIT", per_page=10):
+    for h in meigu.crypto.holders(product="IBIT", per_page=10):
         value = float(h.get("total_usd") or 0)
         print(f"  {h.get('name', '?'):<50} ${value / 1e6:>9.1f}M")
 

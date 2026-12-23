@@ -1,10 +1,19 @@
 // Per-user key extraction + resolution for MCP requests. Kept separate from
 // index.ts so it can be unit-tested without importing the Worker/MCP runtime.
 
+/** The first key header that carries a meigu.io key (they all start with `ko_`). */
+function headerKey(req: Request): string | undefined {
+  for (const name of ["x-meigu-api-key", "x-ko-api-key"]) {
+    const value = req.headers.get(name);
+    if (value?.startsWith("ko_")) return value.trim();
+  }
+  return undefined;
+}
+
 /**
  * Pull a caller-supplied meigu.io API key from the request, in priority order:
  *   1. Authorization: Bearer ko_...
- *   2. x-ko-api-key: ko_...
+ *   2. x-meigu-api-key: ko_... (formerly x-ko-api-key, still accepted)
  *   3. ?api_key= / ?key= query param (DISCOURAGED -- see keyTransport(); kept for
  *      clients that genuinely cannot set headers)
  * Returns undefined when none is present.
@@ -12,8 +21,8 @@
 export function extractUserKey(req: Request): string | undefined {
   const auth = req.headers.get("Authorization");
   if (auth && /^Bearer\s+ko_/i.test(auth)) return auth.replace(/^Bearer\s+/i, "").trim();
-  const xkey = req.headers.get("x-ko-api-key");
-  if (xkey && xkey.startsWith("ko_")) return xkey.trim();
+  const xkey = headerKey(req);
+  if (xkey) return xkey;
   const sp = new URL(req.url).searchParams;
   const qp = sp.get("api_key") || sp.get("key");
   if (qp && qp.startsWith("ko_")) return qp.trim();
@@ -29,8 +38,7 @@ export function extractUserKey(req: Request): string | undefined {
 export function keyTransport(req: Request): "header" | "query" | "none" {
   const auth = req.headers.get("Authorization");
   if (auth && /^Bearer\s+ko_/i.test(auth)) return "header";
-  const xkey = req.headers.get("x-ko-api-key");
-  if (xkey && xkey.startsWith("ko_")) return "header";
+  if (headerKey(req)) return "header";
   const sp = new URL(req.url).searchParams;
   const qp = sp.get("api_key") || sp.get("key");
   if (qp && qp.startsWith("ko_")) return "query";

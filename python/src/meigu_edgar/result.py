@@ -1,6 +1,6 @@
 """Response envelope wrapper.
 
-Every ko.io v1 response is ``{"data": ..., "meta": {...}}``. ``data`` is
+Every meigu.io v1 response is ``{"data": ..., "meta": {...}}``. ``data`` is
 usually a list of rows, but a few endpoints return objects (documented on
 the corresponding SDK methods). :class:`ApiResult` keeps the envelope
 intact while making the common case — iterating rows — ergonomic.

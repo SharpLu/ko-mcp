@@ -7,8 +7,8 @@ Thanks for your interest in improving the meigu.io connector kit!
 This repository contains everything that faces an MCP client or SDK user:
 `server/` — the Cloudflare Worker behind the hosted MCP endpoint
 `https://mcp.meigu.io/mcp` (32 tools, deployed from this repo) — plus the Python
-SDK (`ko-edgar`), the TypeScript SDK (`@ko-io/sdk`), the stdio MCP proxy
-(`@ko-io/mcp-sec-data`), per-client setup guides, and the cookbook. Only the
+SDK (`meigu-edgar`), the TypeScript SDK (`meigu-sdk`), the stdio MCP proxy
+(`meigu-mcp`), per-client setup guides, and the cookbook. Only the
 data pipelines behind `api.meigu.io` live elsewhere.
 
 ## Development setup
@@ -52,7 +52,7 @@ npm test
 - Every new SDK method needs a test and a docstring with a runnable example.
 - Cookbook examples must run end-to-end in keyless demo mode
   (`python cookbook/<example>.py`).
-- No secrets in code or fixtures. Use `KO_API_KEY` from the environment.
+- No secrets in code or fixtures. Use `MEIGU_API_KEY` from the environment.
 
 ## Reporting issues
 

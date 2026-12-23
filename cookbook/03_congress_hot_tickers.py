@@ -9,13 +9,13 @@ shows who is behind the volume.
 
 from collections import Counter, defaultdict
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
-    trades = ko.congress.trades(sort="recent", per_page=100)
+    trades = meigu.congress.trades(sort="recent", per_page=100)
 
     by_ticker: Counter = Counter()
     members: defaultdict = defaultdict(set)
@@ -36,7 +36,7 @@ def main() -> None:
         print(f"  {ticker:<8} {count:>3} trades  ({names}{suffix})")
 
     print("\nDrill into one member, e.g.:")
-    print('  ko.congress.member("nancy-pelosi")')
+    print('  meigu.congress.member("nancy-pelosi")')
 
 
 if __name__ == "__main__":

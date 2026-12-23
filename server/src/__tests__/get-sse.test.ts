@@ -49,7 +49,7 @@ describe("GET /mcp (standalone SSE stream)", () => {
     );
     expect(res.status).toBe(200);
     const body = await res.json() as { result: { serverInfo: { name: string } } };
-    expect(body.result.serverInfo.name).toBe("ko-sec-data");
+    expect(body.result.serverInfo.name).toBe("meigu-sec-data");
   });
 
   it("negative control: /health and OPTIONS are untouched", async () => {

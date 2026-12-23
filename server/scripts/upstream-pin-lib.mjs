@@ -116,7 +116,10 @@ export const PARAM_HELPERS = {
 /** Locate a ko-api checkout, or return null. Never guesses silently. */
 export function findKoApiRepo() {
   const candidates = [
-    process.env.KO_API_REPO,
+    process.env.MEIGU_API_REPO,
+    process.env.KO_API_REPO, // former name
+    resolve(process.cwd(), '../../meigu-api'),
+    resolve(process.cwd(), '../../../meigu-api'),
     resolve(process.cwd(), '../../ko-api'),
     resolve(process.cwd(), '../../../ko-api'),
     process.env.GITHUB_WORKSPACE ? resolve(process.env.GITHUB_WORKSPACE, '../ko-api') : null,
