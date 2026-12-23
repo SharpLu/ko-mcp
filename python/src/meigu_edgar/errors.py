@@ -1,6 +1,6 @@
-"""Exception hierarchy for the ko.io API.
+"""Exception hierarchy for the meigu.io API.
 
-All API failures raise a subclass of :class:`KoError` carrying the HTTP
+All API failures raise a subclass of :class:`MeiguError` carrying the HTTP
 status, the stable machine-readable ``code`` returned by the API
 (e.g. ``PLAN_REQUIRED``), the human-readable message, and ``details``: the
 structured ``error.details`` object the API sent with it, or ``None``
@@ -12,8 +12,8 @@ from __future__ import annotations
 from typing import Any
 
 
-class KoError(Exception):
-    """Base class for all ko.io API errors."""
+class MeiguError(Exception):
+    """Base class for all meigu.io API errors."""
 
     def __init__(
         self,
@@ -35,30 +35,26 @@ class KoError(Exception):
         return self.message
 
 
-class BadRequestError(KoError):
+class BadRequestError(MeiguError):
     """400 — invalid parameters (e.g. malformed quarter date)."""
 
 
-class AuthenticationError(KoError):
-    """401 — missing, invalid, or revoked API key.
-
-    Get a free key (200 calls/day, no credit card) at https://ko.io/console.
-    """
+class AuthenticationError(MeiguError):
+    """401 — missing, invalid, or revoked API key."""
 
 
-class PlanRequiredError(KoError):
+class PlanRequiredError(MeiguError):
     """403 — endpoint requires a higher plan.
 
     Macro, short-interest and bulk endpoints require Pro or above.
-    See https://ko.io/pricing.
     """
 
 
-class NotFoundError(KoError):
+class NotFoundError(MeiguError):
     """404 — unknown ticker, CIK, slug, or route."""
 
 
-class RateLimitError(KoError):
+class RateLimitError(MeiguError):
     """429 — daily quota exhausted (resets at 00:00 UTC).
 
     ``retry_after`` holds the server-suggested wait in seconds, if provided.
@@ -77,12 +73,12 @@ class RateLimitError(KoError):
         self.retry_after = retry_after
 
 
-class ServerError(KoError):
+class ServerError(MeiguError):
     """5xx — transient upstream or server failure. Safe to retry."""
 
 
 # 429 is handled explicitly in error_for_status (RateLimitError needs retry_after).
-_STATUS_MAP: dict[int, type[KoError]] = {
+_STATUS_MAP: dict[int, type[MeiguError]] = {
     400: BadRequestError,
     401: AuthenticationError,
     403: PlanRequiredError,
@@ -96,8 +92,8 @@ def error_for_status(
     message: str,
     retry_after: int | None = None,
     details: dict[str, Any] | None = None,
-) -> KoError:
-    """Build the appropriate :class:`KoError` subclass for an HTTP status."""
+) -> MeiguError:
+    """Build the appropriate :class:`MeiguError` subclass for an HTTP status."""
     if status == 429:
         return RateLimitError(
             message, code=code or "RATE_LIMIT_EXCEEDED", retry_after=retry_after, details=details
@@ -107,4 +103,4 @@ def error_for_status(
         return cls(message, status=status, code=code, details=details)
     if status >= 500:
         return ServerError(message, status=status, code=code, details=details)
-    return KoError(message, status=status, code=code, details=details)
+    return MeiguError(message, status=status, code=code, details=details)

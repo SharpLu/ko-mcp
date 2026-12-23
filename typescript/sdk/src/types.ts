@@ -1,5 +1,5 @@
 /**
- * Metadata attached to every successful ko.io API response.
+ * Metadata attached to every successful meigu.io API response.
  * Pagination lives here; when a plan row-cap truncates a result the API sets
  * `truncated`, `showing`, `total_available` and `upgrade_hint`.
  */
@@ -37,14 +37,14 @@ export interface ApiResult<T = unknown> {
 /** Values accepted as query parameters; `undefined`/`null` entries are skipped. */
 export type QueryValue = string | number | boolean | undefined | null;
 
-/** Query parameter bag passed to {@link KoClient.get}. */
+/** Query parameter bag passed to {@link MeiguClient.get}. */
 export type QueryParams = Record<string, QueryValue>;
 
-/** Constructor options for {@link KoClient}. */
-export interface KoClientOptions {
-  /** ko.io API key (`ko_live_...`). Defaults to `process.env.KO_API_KEY`; omit for keyless demo mode. */
+/** Constructor options for {@link MeiguClient}. */
+export interface MeiguClientOptions {
+  /** meigu.io API key (`ko_live_...`). Defaults to `process.env.MEIGU_API_KEY`; omit for keyless demo mode. */
   apiKey?: string;
-  /** Base URL override. Defaults to `https://api.ko.io` (or `process.env.KO_API_URL`). */
+  /** Base URL override. Defaults to `https://api.meigu.io` (or `process.env.MEIGU_API_URL`). */
   baseUrl?: string;
   /** Per-request timeout in milliseconds. Default 30000. */
   timeoutMs?: number;

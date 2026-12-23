@@ -13,15 +13,15 @@ is a sign of settlement stress worth reading the filings behind.
 
 import sys
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
 def main() -> None:
     ticker = (sys.argv[1] if len(sys.argv) > 1 else "GME").upper()
-    ko = KoClient()
+    meigu = MeiguClient()
 
     print(f"=== Fails-to-deliver for {ticker} (last 90 days) ===\n")
-    ftds = ko.short.ftd(ticker=ticker, days=90, per_page=10)
+    ftds = meigu.short.ftd(ticker=ticker, days=90, per_page=10)
     if not ftds:
         print("  No FTD records in this window.")
     for row in ftds:
@@ -34,7 +34,7 @@ def main() -> None:
         print("  (balances, not daily new fails -- compare levels, never sum across dates)")
 
     print(f"\n=== Reg SHO threshold list appearances for {ticker} ===\n")
-    threshold = ko.short.reg_sho(symbol=ticker, per_page=10)
+    threshold = meigu.short.reg_sho(symbol=ticker, per_page=10)
     if not threshold:
         print("  Not currently on the threshold list.")
     for row in threshold:

@@ -5,8 +5,8 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from ko_edgar import AuthenticationError, KoClient, RateLimitError, paginate
-from ko_edgar.result import ApiResult
+from meigu_edgar import AuthenticationError, MeiguClient, RateLimitError, paginate
+from meigu_edgar.result import ApiResult
 
 from .conftest import envelope, json_response
 
@@ -97,8 +97,8 @@ def test_empty_api_key_is_demo_mode(make_client) -> None:
 
 
 def test_empty_env_key_is_demo_mode(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("KO_API_KEY", "")
-    client = KoClient(transport=httpx.MockTransport(lambda r: json_response(envelope([]))))
+    monkeypatch.setenv("MEIGU_API_KEY", "")
+    client = MeiguClient(transport=httpx.MockTransport(lambda r: json_response(envelope([]))))
     assert client.demo_mode
 
 

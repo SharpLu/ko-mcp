@@ -6,8 +6,8 @@
 to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 
 [![CI](https://github.com/SharpLu/meigu-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/SharpLu/meigu-mcp/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/ko-edgar)](https://pypi.org/project/ko-edgar/)
-[![npm](https://img.shields.io/npm/v/%40ko-io%2Fsdk)](https://www.npmjs.com/package/@ko-io/sdk)
+[![PyPI](https://img.shields.io/pypi/v/meigu-edgar)](https://pypi.org/project/meigu-edgar/)
+[![npm](https://img.shields.io/npm/v/meigu-sdk)](https://www.npmjs.com/package/meigu-sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [Website](https://meigu.io) · [MCP setup](#connect-your-client) · [Tool and REST reference](llms.txt) · [Data notes (Chinese)](https://meigu.io/methodology/)
@@ -21,7 +21,7 @@ to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 **In an AI agent (MCP)** — works instantly, no key needed:
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
 Then ask: *"who is buying NVDA?"*, *"what did Congress trade last month?"*,
@@ -37,35 +37,33 @@ curl "https://api.meigu.io/api/v1/institutions?search=berkshire&demo=true"
 **In Python**:
 
 ```bash
-pip install ko-edgar
+pip install meigu-edgar
 ```
 
 ```python
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 # demo mode; add api_key="ko_live_..." if you have a key
-ko = KoClient(base_url="https://api.meigu.io")
-for h in ko.stocks.holders("NVDA"):
+meigu = MeiguClient()
+for h in meigu.stocks.holders("NVDA"):
     print(h["name"], h["holding_value"], h["action"])
 ```
 
 **In TypeScript**:
 
 ```bash
-npm install @ko-io/sdk
+npm install meigu-sdk
 ```
 
 ```ts
-import { KoClient } from "@ko-io/sdk";
+import { MeiguClient } from "meigu-sdk";
 
 // demo mode; add apiKey: "ko_live_..." if you have a key
-const ko = new KoClient({ baseUrl: "https://api.meigu.io" });
-const { rows } = await ko.congress.trades({ sort: "recent" });
+const meigu = new MeiguClient();
+const { rows } = await meigu.congress.trades({ sort: "recent" });
 ```
 
-Demo mode needs no account. Existing `ko_live_...` API keys keep working. The SDKs'
-built-in default host is the older `api.ko.io`, so pass `https://api.meigu.io` as above
-for current data.
+Demo mode needs no account. Existing `ko_live_...` API keys keep working.
 
 ## What's in this repo
 
@@ -75,9 +73,9 @@ Browse the [documentation index](docs/README.md) for setup guides, package docs,
 |-----------|------------|
 | [`server/`](server) | **The hosted MCP server** (mcp.meigu.io) — Cloudflare Worker, 32 tools, deployed from this repo |
 | [`docs/clients/`](docs/clients) | Verified setup guides for every MCP client |
-| [`python/`](python) | `ko-edgar` — official Python SDK (sync + async, typed) |
-| [`typescript/sdk/`](typescript/sdk) | `@ko-io/sdk` — official TypeScript SDK (Node 18+, browsers, edge) |
-| [`typescript/mcp-proxy/`](typescript/mcp-proxy) | `@ko-io/mcp-sec-data` — stdio bridge for clients without remote-HTTP MCP support |
+| [`python/`](python) | `meigu-edgar` — official Python SDK (sync + async, typed) |
+| [`typescript/sdk/`](typescript/sdk) | `meigu-sdk` — official TypeScript SDK (Node 18+, browsers, edge) |
+| [`typescript/mcp-proxy/`](typescript/mcp-proxy) | `meigu-mcp` — stdio bridge for clients without remote-HTTP MCP support |
 | [`cookbook/`](cookbook) | 10 runnable answers to real investing questions |
 | [`llms.txt`](llms.txt) | Machine-readable map of every tool and endpoint |
 
@@ -90,20 +88,22 @@ your quota and plan follow you. The data pipelines behind the API run as a
 managed service (dual-region, 3-replica ClickHouse, 27 pipelines refreshing on
 each source's publication schedule).
 
-> **Note**: all three client packages are published — `ko-edgar` on PyPI, and
-> `@ko-io/sdk` and `@ko-io/mcp-sec-data` on npm. The hosted MCP endpoint and
-> REST API work today.
+> **Renamed in December 2026**: `ko-edgar` is now `meigu-edgar`, `@ko-io/sdk` is `meigu-sdk`
+> and `@ko-io/mcp-sec-data` is `meigu-mcp`. The `KO_*` environment variables, the
+> `x-ko-api-key` header and the `KoClient` class names still work. A client that has the
+> server configured as `ko-sec-data` keeps working as it is: that name is a label in your
+> own config.
 
 ## Connect your client
 
 | Client | Guide | One-liner |
 |--------|-------|-----------|
-| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp` |
-| Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config or `npx -y @ko-io/mcp-sec-data` |
+| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp` |
+| Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config or `npx -y meigu-mcp` |
 | Cursor | [guide](docs/clients/cursor.md) | `~/.cursor/mcp.json` |
 | Windsurf | [guide](docs/clients/windsurf.md) | Cascade → MCP |
 | Zed | [guide](docs/clients/zed.md) | `context_servers` in settings |
-| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp` |
+| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add meigu-sec-data --url https://mcp.meigu.io/mcp` |
 | ChatGPT / Gemini / Grok | [guide](docs/clients/chatgpt-gemini-grok.md) | REST API / Custom GPT Actions |
 
 To use your own quota in any client, append `?api_key=YOUR_KEY` to the server

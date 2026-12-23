@@ -1,7 +1,7 @@
 # Cookbook
 
 Ten runnable answers to real investing questions. Every example works in
-keyless demo mode — `pip install ko-edgar` and run. Set `KO_API_KEY` for your
+keyless demo mode — `pip install meigu-edgar` and run. Set `MEIGU_API_KEY` for your
 own quota if you have an API key.
 
 | # | Question | Data used |
@@ -18,7 +18,7 @@ own quota if you have an API key.
 | [10](10_macro_dashboard.py) | One-screen macro dashboard | Treasury/Fed/OFR (Pro) |
 
 ```bash
-pip install ko-edgar
+pip install meigu-edgar
 python cookbook/01_who_is_buying_nvda.py
 ```
 

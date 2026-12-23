@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from ko_edgar import paginate
-from ko_edgar.result import ApiResult
+from meigu_edgar import paginate
+from meigu_edgar.result import ApiResult
 
 
 def make_method(pages: list[list[Any]], total: int):

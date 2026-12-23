@@ -1,4 +1,4 @@
-import { errorFromResponse, KoError } from "./errors.js";
+import { errorFromResponse, MeiguError } from "./errors.js";
 import type {
   ApiResult,
   GovWindowOptions,
@@ -25,7 +25,7 @@ import type {
   InsiderTradesOptions,
   InsiderTransactionsOptions,
   InstitutionsListOptions,
-  KoClientOptions,
+  MeiguClientOptions,
   Meta,
   PageOptions,
   QueryParams,
@@ -41,15 +41,16 @@ import type {
 } from "./types.js";
 import { VERSION } from "./version.js";
 
-const DEFAULT_BASE_URL = "https://api.ko.io";
+const DEFAULT_BASE_URL = "https://api.meigu.io";
 const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_MAX_RETRIES = 2;
 const RETRYABLE_STATUSES = new Set([502, 503, 504]);
 
+/** `MEIGU_<name>`, else the former `KO_<name>`. Empty counts as unset. */
 function envVar(name: string): string | undefined {
   // Guard: process is undefined in browsers / edge workers.
   if (typeof process === "undefined" || !process.env) return undefined;
-  return process.env[name];
+  return process.env[`MEIGU_${name}`] || process.env[`KO_${name}`] || undefined;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -68,14 +69,14 @@ async function parseResult<T>(response: Response): Promise<ApiResult<T>> {
   try {
     raw = await response.json();
   } catch {
-    throw new KoError("ko.io API returned a non-JSON success body", {
+    throw new MeiguError("meigu.io API returned a non-JSON success body", {
       status: response.status,
       code: "INVALID_RESPONSE",
     });
   }
 
   if (raw === null || typeof raw !== "object" || !("data" in raw)) {
-    throw new KoError('ko.io API returned a success body without a "data" property', {
+    throw new MeiguError('meigu.io API returned a success body without a "data" property', {
       status: response.status,
       code: "INVALID_RESPONSE",
     });
@@ -147,28 +148,28 @@ function normalizeRows(data: unknown): unknown[] {
 }
 
 /**
- * Typed client for the ko.io financial data API.
+ * Typed client for the meigu.io financial data API.
  *
  * Zero runtime dependencies; works in Node 18+, browsers and edge workers.
  *
  * @example
  * ```ts
- * import { KoClient } from "@ko-io/sdk";
+ * import { MeiguClient } from "meigu-sdk";
  *
- * const ko = new KoClient(); // uses KO_API_KEY env var, else demo mode
- * const { rows } = await ko.institutions.list({ search: "berkshire" });
+ * const meigu = new MeiguClient(); // uses MEIGU_API_KEY env var, else demo mode
+ * const { rows } = await meigu.institutions.list({ search: "berkshire" });
  * ```
  */
-export class KoClient {
+export class MeiguClient {
   private readonly apiKey?: string;
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   private readonly maxRetries: number;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(options: KoClientOptions = {}) {
-    this.apiKey = options.apiKey ?? envVar("KO_API_KEY");
-    this.baseUrl = (options.baseUrl ?? envVar("KO_API_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+  constructor(options: MeiguClientOptions = {}) {
+    this.apiKey = options.apiKey ?? envVar("API_KEY");
+    this.baseUrl = (options.baseUrl ?? envVar("API_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
     // Bind to globalThis: calling an unbound `fetch` throws "Illegal invocation" in browsers.
@@ -176,12 +177,12 @@ export class KoClient {
   }
 
   /**
-   * Escape hatch: GET any ko.io API path with raw query parameters.
+   * Escape hatch: GET any meigu.io API path with raw query parameters.
    * Handles auth, demo mode, retries, timeout and envelope parsing.
    *
    * @example
    * ```ts
-   * const res = await ko.get("/api/v1/institutions", { search: "bridgewater", per_page: 5 });
+   * const res = await meigu.get("/api/v1/institutions", { search: "bridgewater", per_page: 5 });
    * console.log(res.rows.length, res.meta.total_count);
    * ```
    */
@@ -225,14 +226,14 @@ export class KoClient {
         }
         return await untilAborted(consume(response), controller.signal, response);
       } catch (err) {
-        if (err instanceof KoError) throw err;
+        if (err instanceof MeiguError) throw err;
         // We accept no caller-provided signals, so every abort is our own timeout.
         if (isAbortError(err)) {
           if (canRetry) {
             await sleep(250 * 2 ** attempt);
             continue;
           }
-          throw new KoError(`Request timed out after ${this.timeoutMs}ms`, {
+          throw new MeiguError(`Request timed out after ${this.timeoutMs}ms`, {
             status: 0,
             code: "TIMEOUT",
           });
@@ -242,13 +243,13 @@ export class KoClient {
             await sleep(250 * 2 ** attempt);
             continue;
           }
-          throw new KoError(`Network error calling ko.io API: ${(err as Error).message}`, {
+          throw new MeiguError(`Network error calling meigu.io API: ${(err as Error).message}`, {
             status: 0,
             code: "NETWORK_ERROR",
           });
         }
         const message = err instanceof Error ? err.message : String(err);
-        throw new KoError(`Request failed: ${message}`, {
+        throw new MeiguError(`Request failed: ${message}`, {
           status: 0,
           code: "REQUEST_ERROR",
         });
@@ -261,8 +262,9 @@ export class KoClient {
   private async doFetch(url: string, signal: AbortSignal): Promise<Response> {
     const headers: Record<string, string> = {
       Accept: "application/json",
-      // User-Agent is forbidden in browsers; a custom header is safe everywhere.
-      "X-Ko-Client": `ko-sdk-js/${VERSION}`,
+      // User-Agent is forbidden in browsers; a custom header is safe everywhere. The header
+      // keeps its name: the API's CORS preflight allows exactly this one.
+      "X-Ko-Client": `meigu-sdk-js/${VERSION}`,
     };
     if (this.apiKey) headers.Authorization = `Bearer ${this.apiKey}`;
 
@@ -274,7 +276,7 @@ export class KoClient {
    *
    * @example
    * ```ts
-   * const { rows } = await ko.search("nvidia", { limit: 5 });
+   * const { rows } = await meigu.search("nvidia", { limit: 5 });
    * ```
    */
   search<T = unknown>(query: string, options: SearchOptions = {}): Promise<ApiResult<T>> {
@@ -288,7 +290,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.institutions.list({ search: "bridgewater", perPage: 10 });
+     * const { rows } = await meigu.institutions.list({ search: "bridgewater", perPage: 10 });
      * ```
      */
     list: <T = unknown>(options: InstitutionsListOptions = {}): Promise<ApiResult<T>> =>
@@ -304,7 +306,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.institutions.get("1067983"); // Berkshire Hathaway
+     * const { data } = await meigu.institutions.get("1067983"); // Berkshire Hathaway
      * ```
      */
     get: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -315,7 +317,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.institutions.holdings("1067983", { ticker: "AAPL", scope: "all" });
+     * const { rows } = await meigu.institutions.holdings("1067983", { ticker: "AAPL", scope: "all" });
      * ```
      */
     holdings: <T = unknown>(cik: string, options: HoldingsOptions = {}): Promise<ApiResult<T>> =>
@@ -336,7 +338,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data, rows } = await ko.institutions.quarters("1067983");
+     * const { data, rows } = await meigu.institutions.quarters("1067983");
      * ```
      */
     quarters: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -347,7 +349,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.institutions.activity("1067983");
+     * const { rows } = await meigu.institutions.activity("1067983");
      * ```
      */
     activity: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -358,7 +360,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.institutions.similar("1067983");
+     * const { rows } = await meigu.institutions.similar("1067983");
      * ```
      */
     similar: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -372,7 +374,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.stocks.list({ sector: "Technology", perPage: 25 });
+     * const { rows } = await meigu.stocks.list({ sector: "Technology", perPage: 25 });
      * ```
      */
     list: <T = unknown>(options: StocksListOptions = {}): Promise<ApiResult<T>> =>
@@ -388,7 +390,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.stocks.get("NVDA");
+     * const { data } = await meigu.stocks.get("NVDA");
      * ```
      */
     get: <T = unknown>(ticker: string): Promise<ApiResult<T>> =>
@@ -399,7 +401,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.stocks.price("NVDA", { days: 30 });
+     * const { rows } = await meigu.stocks.price("NVDA", { days: 30 });
      * ```
      */
     price: <T = unknown>(ticker: string, options: StockPriceOptions = {}): Promise<ApiResult<T>> =>
@@ -417,7 +419,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.stocks.holders("NVDA", { action: "ADDED" });
+     * const { rows } = await meigu.stocks.holders("NVDA", { action: "ADDED" });
      * ```
      */
     holders: <T = unknown>(ticker: string, options: StockHoldersOptions = {}): Promise<ApiResult<T>> =>
@@ -435,7 +437,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.stocks.activity("NVDA", { quarters: 8 });
+     * const { rows } = await meigu.stocks.activity("NVDA", { quarters: 8 });
      * ```
      */
     activity: <T = unknown>(ticker: string, options: StockActivityOptions = {}): Promise<ApiResult<T>> =>
@@ -449,7 +451,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.stocks.financials("NVDA");
+     * const { rows } = await meigu.stocks.financials("NVDA");
      * ```
      */
     financials: <T = unknown>(ticker: string): Promise<ApiResult<T>> =>
@@ -461,7 +463,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.stocks.financialsHistory("NVDA");
+     * const { data } = await meigu.stocks.financialsHistory("NVDA");
      * ```
      */
     financialsHistory: <T = unknown>(ticker: string): Promise<ApiResult<T>> =>
@@ -495,7 +497,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.insiders.trades({ ticker: "NVDA", role: "CEO" });
+     * const { rows } = await meigu.insiders.trades({ ticker: "NVDA", role: "CEO" });
      * ```
      */
     trades: <T = unknown>(options: InsiderTradesOptions = {}): Promise<ApiResult<T>> =>
@@ -512,7 +514,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.insiders.byCompany("NVDA");
+     * const { rows } = await meigu.insiders.byCompany("NVDA");
      * ```
      */
     byCompany: <T = unknown>(ticker: string): Promise<ApiResult<T>> =>
@@ -523,7 +525,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.insiders.get("1548760");
+     * const { data } = await meigu.insiders.get("1548760");
      * ```
      */
     get: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -534,7 +536,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.insiders.transactions("1548760", { side: "buy" });
+     * const { rows } = await meigu.insiders.transactions("1548760", { side: "buy" });
      * ```
      */
     transactions: <T = unknown>(cik: string, options: InsiderTransactionsOptions = {}): Promise<ApiResult<T>> =>
@@ -551,7 +553,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.insiders.executiveTrades("NVDA");
+     * const { rows } = await meigu.insiders.executiveTrades("NVDA");
      * ```
      */
     executiveTrades: <T = unknown>(ticker: string): Promise<ApiResult<T>> =>
@@ -567,7 +569,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.congress.trades({ ticker: "NVDA", chamber: "senate" });
+     * const { rows } = await meigu.congress.trades({ ticker: "NVDA", chamber: "senate" });
      * ```
      */
     trades: <T = unknown>(options: CongressTradesOptions = {}): Promise<ApiResult<T>> =>
@@ -585,7 +587,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.congress.member("nancy-pelosi", { perPage: 20 });
+     * const { rows } = await meigu.congress.member("nancy-pelosi", { perPage: 20 });
      * ```
      */
     member: <T = unknown>(slug: string, options: PageOptions = {}): Promise<ApiResult<T>> =>
@@ -599,7 +601,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.congress.stock("NVDA");
+     * const { rows } = await meigu.congress.stock("NVDA");
      * ```
      */
     stock: <T = unknown>(ticker: string, options: PageOptions = {}): Promise<ApiResult<T>> =>
@@ -617,7 +619,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.crypto.exposureSummary();
+     * const { data } = await meigu.crypto.exposureSummary();
      * ```
      */
     exposureSummary: <T = unknown>(): Promise<ApiResult<T>> =>
@@ -628,7 +630,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.crypto.holders({ product: "IBIT" });
+     * const { rows } = await meigu.crypto.holders({ product: "IBIT" });
      * ```
      */
     holders: <T = unknown>(options: CryptoHoldersOptions = {}): Promise<ApiResult<T>> =>
@@ -643,7 +645,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.crypto.holder("1067983");
+     * const { rows } = await meigu.crypto.holder("1067983");
      * ```
      */
     holder: <T = unknown>(cik: string): Promise<ApiResult<T>> =>
@@ -657,7 +659,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.form144.list({ ticker: "NVDA" });
+     * const { rows } = await meigu.form144.list({ ticker: "NVDA" });
      * ```
      */
     list: <T = unknown>(options: Form144ListOptions = {}): Promise<ApiResult<T>> =>
@@ -676,7 +678,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.short.ftd({ ticker: "GME", days: 90 });
+     * const { rows } = await meigu.short.ftd({ ticker: "GME", days: 90 });
      * ```
      */
     ftd: <T = unknown>(options: FtdOptions = {}): Promise<ApiResult<T>> =>
@@ -692,7 +694,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.short.regSho({ symbol: "GME" });
+     * const { rows } = await meigu.short.regSho({ symbol: "GME" });
      * ```
      */
     regSho: <T = unknown>(options: RegShoOptions = {}): Promise<ApiResult<T>> =>
@@ -710,7 +712,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.macro.treasuryYields({ days: 90 });
+     * const { rows } = await meigu.macro.treasuryYields({ days: 90 });
      * ```
      */
     treasuryYields: <T = unknown>(options: TreasuryYieldsOptions = {}): Promise<ApiResult<T>> =>
@@ -725,7 +727,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.macro.fedRates({ series: "EFFR" });
+     * const { rows } = await meigu.macro.fedRates({ series: "EFFR" });
      * ```
      */
     fedRates: <T = unknown>(options: FedRatesOptions = {}): Promise<ApiResult<T>> =>
@@ -739,7 +741,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.macro.economicIndicators({ category: "employment" });
+     * const { rows } = await meigu.macro.economicIndicators({ category: "employment" });
      * ```
      */
     economicIndicators: <T = unknown>(options: EconomicIndicatorsOptions = {}): Promise<ApiResult<T>> =>
@@ -756,7 +758,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.macro.financialStress({ days: 365 });
+     * const { rows } = await meigu.macro.financialStress({ days: 365 });
      * ```
      */
     financialStress: <T = unknown>(options: FinancialStressOptions = {}): Promise<ApiResult<T>> =>
@@ -775,7 +777,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.filings.list("1067983", { form: "13F-HR", limit: 10 });
+     * const { rows } = await meigu.filings.list("1067983", { form: "13F-HR", limit: 10 });
      * ```
      */
     list: <T = unknown>(cik: string, options: FilingsListOptions = {}): Promise<ApiResult<T>> =>
@@ -791,7 +793,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.filings.index("1067983", "0000950123-25-008361");
+     * const { data } = await meigu.filings.index("1067983", "0000950123-25-008361");
      * ```
      */
     index: <T = unknown>(cik: string, accession: string): Promise<ApiResult<T>> =>
@@ -803,7 +805,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.filings.share("1067983", "0000950123-25-008361", { file: "primary" });
+     * const { data } = await meigu.filings.share("1067983", "0000950123-25-008361", { file: "primary" });
      * ```
      */
     share: <T = unknown>(cik: string, accession: string, options: FilingShareOptions = {}): Promise<ApiResult<T>> =>
@@ -814,7 +816,7 @@ export class KoClient {
 
   /**
    * European market disclosures (Sweden, Netherlands, Denmark, UK). A market is
-   * served once ko.io activates it: until then a dataset answers 404
+   * served once meigu.io activates it: until then a dataset answers 404
    * `DATASET_NOT_LIVE` (pending), UK short positions 404 `DATASET_NOT_OFFERED`,
    * and an uncovered market 404 `COUNTRY_NOT_COVERED` -- all as `NotFoundError`
    * with that `code`. Every row carries its source credit (`source.attribution`).
@@ -825,7 +827,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.eu.markets();
+     * const { data } = await meigu.eu.markets();
      * ```
      */
     markets: <T = unknown>(): Promise<ApiResult<T>> => this.get<T>("/api/v1/eu/markets"),
@@ -835,7 +837,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.eu.insiderDealings("se", { perPage: 25 });
+     * const { rows } = await meigu.eu.insiderDealings("se", { perPage: 25 });
      * ```
      */
     insiderDealings: <T = unknown>(country: EuCountry, options: EuListOptions = {}): Promise<ApiResult<T>> =>
@@ -846,7 +848,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.eu.majorHoldings("nl", { issuer: "co:kvk:33216172" });
+     * const { rows } = await meigu.eu.majorHoldings("nl", { issuer: "co:kvk:33216172" });
      * ```
      */
     majorHoldings: <T = unknown>(country: EuCountry, options: EuListOptions = {}): Promise<ApiResult<T>> =>
@@ -857,7 +859,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.eu.shortPositions("se");
+     * const { rows } = await meigu.eu.shortPositions("se");
      * ```
      */
     shortPositions: <T = unknown>(country: EuCountry, options: EuListOptions = {}): Promise<ApiResult<T>> =>
@@ -868,7 +870,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { rows } = await ko.eu.annualReports("dk", { page: 2 });
+     * const { rows } = await meigu.eu.annualReports("dk", { page: 2 });
      * ```
      */
     annualReports: <T = unknown>(country: EuCountry, options: EuListOptions = {}): Promise<ApiResult<T>> =>
@@ -879,7 +881,7 @@ export class KoClient {
      *
      * @example
      * ```ts
-     * const { data } = await ko.eu.issuer("se", "lei:549300UINV5RINHGMG07");
+     * const { data } = await meigu.eu.issuer("se", "lei:549300UINV5RINHGMG07");
      * ```
      */
     issuer: <T = unknown>(country: EuCountry, issuer: string): Promise<ApiResult<T>> =>

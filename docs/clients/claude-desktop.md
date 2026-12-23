@@ -9,7 +9,7 @@ Settings → Developer → Edit Config, then add:
 ```json
 {
   "mcpServers": {
-    "ko-sec-data": {
+    "meigu-sec-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp"
     }
@@ -22,7 +22,7 @@ If you already have an API key, append it to the URL to use its plan and quota:
 ```json
 {
   "mcpServers": {
-    "ko-sec-data": {
+    "meigu-sec-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }
@@ -37,11 +37,11 @@ If your Claude Desktop version doesn't support remote HTTP servers:
 ```json
 {
   "mcpServers": {
-    "ko-sec-data": {
+    "meigu-sec-data": {
       "command": "npx",
-      "args": ["-y", "@ko-io/mcp-sec-data"],
+      "args": ["-y", "meigu-mcp"],
       "env": {
-        "KO_API_KEY": "ko_live_your_key_here"
+        "MEIGU_API_KEY": "ko_live_your_key_here"
       }
     }
   }

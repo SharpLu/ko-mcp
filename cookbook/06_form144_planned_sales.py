@@ -9,15 +9,15 @@ trade). This lists recent notices for a ticker.
 
 import sys
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 
 def main() -> None:
     ticker = (sys.argv[1] if len(sys.argv) > 1 else "TSLA").upper()
-    ko = KoClient()
+    meigu = MeiguClient()
 
     print(f"=== Recent Form 144 notices for {ticker} ===\n")
-    notices = ko.form144.list(ticker=ticker, per_page=15)
+    notices = meigu.form144.list(ticker=ticker, per_page=15)
     if not notices:
         print("  None found — try another ticker (e.g. NVDA, META).")
         return
@@ -32,7 +32,7 @@ def main() -> None:
         )
 
     print("\nCross-check against completed sales:")
-    print(f'  ko.insiders.trades(ticker="{ticker}", per_page=20)')
+    print(f'  meigu.insiders.trades(ticker="{ticker}", per_page=20)')
 
 
 if __name__ == "__main__":

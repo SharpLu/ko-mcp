@@ -19,7 +19,7 @@ async function probe(tool, args) {
     if (p?.period === 'ALL') throw new KoApiError('meigu.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data.', 403, 'PLAN_REQUIRED', null);
     return path.endsWith('/BA') ? summary(p?.agency === '9999') : feed(p?.agency === '9999');
   });
-  const server = new McpServer({ name: 'ko-sec-data', version: '1.5.0' });
+  const server = new McpServer({ name: 'meigu-sec-data', version: '1.5.0' });
   registerGovTools(server, { baseUrl: 'https://api.meigu.io', apiKey: '' });
   const client = new Client({ name: 'golden', version: '1' });
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -41,7 +41,7 @@ describe('government tool golden contracts (offline, synthetic upstream)', () =>
       const path = resolve('src/contract/gov-offline', `${spec.tool}.json`);
       const livePath = resolve('src/contract/golden', `${spec.tool}.json`);
       const source = 'src/__tests__/contract/gov-golden.test.mjs';
-      if (process.env.KO_CAPTURE_GOV_FIXTURES === '1') {
+      if (process.env.MEIGU_CAPTURE_GOV_FIXTURES === '1') {
         mkdirSync(resolve('src/contract/gov-offline'), { recursive: true });
         const captured = JSON.stringify({ tool: spec.tool, planGated: false, capturedAt: new Date().toISOString().slice(0, 10), provenance: { source: 'src/__tests__/contract/gov-golden.test.mjs', mode: 'recordings', note: 'Machine-captured real MCP Server/Client responses with synthetic USAspending API fixtures. Two independent probes agree. Offline contract evidence only; recapture against live API before merge.' }, cases }, null, 2) + '\n';
         writeFileSync(path, captured);

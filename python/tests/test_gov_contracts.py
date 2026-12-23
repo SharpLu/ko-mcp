@@ -5,7 +5,7 @@ import inspect
 import httpx
 import pytest
 
-from ko_edgar import AsyncGovContracts, AsyncKoClient, GovContracts, KoClient
+from meigu_edgar import AsyncGovContracts, AsyncMeiguClient, GovContracts, MeiguClient
 
 CASES = [
     ("company", ("ba",), {"fiscal_year": 2026, "agency": "097", "sub_agency": "2100"}, "/BA"),
@@ -36,10 +36,10 @@ async def test_sync_async_wire_parity(method, args, kwargs, suffix):
         return httpx.Response(200, json=body)
 
     transport = httpx.MockTransport(handle)
-    with KoClient(api_key="ko_test", transport=transport) as ko:
-        sync = getattr(ko.gov_contracts, method)(*args, **kwargs)
-    async with AsyncKoClient(api_key="ko_test", transport=transport) as ko:
-        async_result = await getattr(ko.gov_contracts, method)(*args, **kwargs)
+    with MeiguClient(api_key="ko_test", transport=transport) as meigu:
+        sync = getattr(meigu.gov_contracts, method)(*args, **kwargs)
+    async with AsyncMeiguClient(api_key="ko_test", transport=transport) as meigu:
+        async_result = await getattr(meigu.gov_contracts, method)(*args, **kwargs)
     assert sync.data == async_result.data == body["data"]
     assert sync.meta == async_result.meta == body["meta"]
     assert requests[0].url == requests[1].url
@@ -61,11 +61,11 @@ async def test_empty_award_metadata_survives_both_clients():
         },
     }
     transport = httpx.MockTransport(lambda _: httpx.Response(200, json=body))
-    with KoClient(transport=transport) as ko:
-        result = ko.gov_contracts.transactions("BA", award_id="CONT_AWD_X")
+    with MeiguClient(transport=transport) as meigu:
+        result = meigu.gov_contracts.transactions("BA", award_id="CONT_AWD_X")
         assert result.data == []
         assert result.meta == body["meta"]
-    async with AsyncKoClient(transport=transport) as ko:
-        result = await ko.gov_contracts.transactions("BA", award_id="CONT_AWD_X")
+    async with AsyncMeiguClient(transport=transport) as meigu:
+        result = await meigu.gov_contracts.transactions("BA", award_id="CONT_AWD_X")
         assert result.data == []
         assert result.meta == body["meta"]

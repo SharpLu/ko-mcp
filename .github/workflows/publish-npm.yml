@@ -1,6 +1,6 @@
-name: Publish @ko-io packages (npm)
+name: Publish npm packages
 
-# Publishes @ko-io/sdk and @ko-io/mcp-sec-data to npm when a Release is published,
+# Publishes meigu-sdk and meigu-mcp to npm when a Release is published,
 # or one of them on its own: Run workflow -> package.
 #
 # Authentication is npm trusted publishing (OIDC, no stored token; provenance included).

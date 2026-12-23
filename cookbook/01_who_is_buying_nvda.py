@@ -7,28 +7,28 @@ recent quarters.
 
 Run it (no API key needed — demo mode):
 
-    pip install ko-edgar
+    pip install meigu-edgar
     python cookbook/01_who_is_buying_nvda.py
 
-Set KO_API_KEY for your own quota (free at https://ko.io/console).
+Set MEIGU_API_KEY to use the quota of an API key you already have.
 """
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 TICKER = "NVDA"
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
     print(f"=== Top institutional holders of {TICKER} ===\n")
-    holders = ko.stocks.holders(TICKER, per_page=10)
+    holders = meigu.stocks.holders(TICKER, per_page=10)
     for h in holders:
         value = float(h.get("holding_value") or 0)
         print(f"  {h.get('name', '?'):<50} ${value / 1e9:>8.2f}B  {h.get('action', '')}")
 
     print(f"\n=== Institutional activity in {TICKER}, last 8 quarters ===\n")
-    activity = ko.stocks.activity(TICKER, quarters=8)
+    activity = meigu.stocks.activity(TICKER, quarters=8)
     trend = activity.data.get("trend", []) if isinstance(activity.data, dict) else []
     for q in trend:
         net = float(q.get("netValue") or 0)

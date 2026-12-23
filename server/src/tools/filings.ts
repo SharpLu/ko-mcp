@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { defineTool } from "../tool-def.js";
-import { koFetch, KoApiError, KO_FETCH_TIMEOUT_MS, type KoConfig } from "../ko-fetch.js";
+import { koFetch, KoApiError, KO_FETCH_TIMEOUT_MS, USER_AGENT, type KoConfig } from "../ko-fetch.js";
 import { str, int } from "../paging.js";
 import { FILINGS_LIST_OUTPUT, FILING_INDEX_OUTPUT, FILING_DOCUMENT_OUTPUT } from "../output-schemas.js";
 
@@ -177,8 +177,8 @@ export function registerFilingTools(server: McpServer, config: KoConfig) {
           // able to hold the whole tool call open past the upstream's budget.
           const res = await fetch(mdUrl.toString(), {
             headers: config.apiKey
-              ? { Authorization: `Bearer ${config.apiKey}`, "User-Agent": "ko-mcp-worker/1.0" }
-              : { "User-Agent": "ko-mcp-worker/1.0" },
+              ? { Authorization: `Bearer ${config.apiKey}`, "User-Agent": USER_AGENT }
+              : { "User-Agent": USER_AGENT },
             signal: AbortSignal.timeout(KO_FETCH_TIMEOUT_MS),
           });
           if (res.ok) {

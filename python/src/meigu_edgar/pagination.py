@@ -1,8 +1,8 @@
 """Pagination helper.
 
->>> from ko_edgar import KoClient, paginate
->>> ko = KoClient()
->>> for trade in paginate(ko.congress.trades, ticker="NVDA", per_page=100):
+>>> from meigu_edgar import MeiguClient, paginate
+>>> meigu = MeiguClient()
+>>> for trade in paginate(meigu.congress.trades, ticker="NVDA", per_page=100):
 ...     ...  # iterates across pages until exhausted
 """
 

@@ -3,13 +3,13 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ko-edgar"
-version = "0.2.0"
-description = "Official Python SDK for ko.io — source-traced SEC & market data for AI agents and quants"
+name = "meigu-edgar"
+version = "0.3.0"
+description = "Official Python SDK for meigu.io — source-traced SEC & market data for AI agents and quants"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
-authors = [{ name = "ko.io", email = "admin@ko.io" }]
+authors = [{ name = "meigu.io", email = "hi@meigu.io" }]
 keywords = [
   "sec", "edgar", "13f", "insider-trading", "congress-trading",
   "financial-data", "hedge-funds", "mcp", "ai-agents",
@@ -30,8 +30,8 @@ classifiers = [
 dependencies = ["httpx>=0.24,<1"]
 
 [project.urls]
-Homepage = "https://ko.io"
-Documentation = "https://ko.io/docs"
+Homepage = "https://meigu.io"
+Documentation = "https://github.com/SharpLu/meigu-mcp/blob/main/python/README.md"
 Repository = "https://github.com/SharpLu/meigu-mcp"
 Issues = "https://github.com/SharpLu/meigu-mcp/issues"
 
@@ -44,7 +44,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ko_edgar"]
+packages = ["src/meigu_edgar"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-"""Synchronous resource namespaces for :class:`ko_edgar.KoClient`."""
+"""Synchronous resource namespaces for :class:`meigu_edgar.MeiguClient`."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class Institutions(_Resource):
     ) -> ApiResult:
         """List institutions ranked by portfolio value.
 
-        >>> ko.institutions.list(search="berkshire")[0]["name"]
+        >>> meigu.institutions.list(search="berkshire")[0]["name"]
         'Berkshire Hathaway Inc'
         """
         return self._get(*ep.institutions_list(search, category, page, per_page))
@@ -324,7 +324,7 @@ class Filings(_Resource):
 class Eu(_Resource):
     """European market disclosures: Sweden, Netherlands, Denmark, UK (``country`` = se/nl/dk/uk).
 
-    Until ko.io activates a market its datasets raise ``NotFoundError`` with code
+    Until meigu.io activates a market its datasets raise ``NotFoundError`` with code
     ``DATASET_NOT_LIVE`` (pending -- not an outage); UK short positions raise
     ``DATASET_NOT_OFFERED``. Every row carries its source credit in ``source.attribution``.
     """

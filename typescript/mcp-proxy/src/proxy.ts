@@ -34,7 +34,7 @@ export type RemoteClientFactory = (config: ProxyConfig) => Promise<RemoteClient>
 /** Connect a real Streamable HTTP client to the hosted meigu.io MCP server. */
 export const connectRemote: RemoteClientFactory = async (config) => {
   const client = new Client(
-    { name: "ko-mcp-sec-data-proxy", version: VERSION },
+    { name: "meigu-mcp", version: VERSION },
     { capabilities: {} },
   );
   const transport = new StreamableHTTPClientTransport(new URL(config.url), {
@@ -90,12 +90,12 @@ export async function createProxy(
   const remote = await withTimeout(
     factory(config),
     connectTimeoutMs,
-    `Timed out connecting to ${config.url} after ${connectTimeoutMs}ms — check network access and KO_MCP_URL`,
+    `Timed out connecting to ${config.url} after ${connectTimeoutMs}ms — check network access and MEIGU_MCP_URL`,
   );
 
   // No listChanged: the stateless remote can never push tool-list notifications.
   const server = new Server(
-    { name: "ko-sec-data", version: VERSION },
+    { name: "meigu-sec-data", version: VERSION },
     { capabilities: { tools: {} } },
   );
 

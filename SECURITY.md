@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please email **admin@ko.io** with a description and reproduction steps.
+Please email **hi@meigu.io** with a description and reproduction steps.
 Do not open a public issue for security reports.
 
 ## Scope
@@ -15,6 +15,6 @@ Do not open a public issue for security reports.
 ## Notes for users
 
 - Treat your API key like a password. Prefer the `Authorization: Bearer`
-  header or the `KO_API_KEY` environment variable; avoid committing keys or
+  header or the `MEIGU_API_KEY` environment variable; avoid committing keys or
   embedding them in shared configs.
 - To have a leaked key revoked, email the address above.

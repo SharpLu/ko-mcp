@@ -1,5 +1,5 @@
-/** Options accepted by every {@link KoError} constructor. */
-export interface KoErrorOptions {
+/** Options accepted by every {@link MeiguError} constructor. */
+export interface MeiguErrorOptions {
   status: number;
   code: string;
   requestId?: string;
@@ -8,20 +8,20 @@ export interface KoErrorOptions {
 }
 
 /**
- * Base error for every failure raised by the ko.io SDK.
+ * Base error for every failure raised by the meigu.io SDK.
  *
  * `status` is the HTTP status (0 for timeouts / network failures),
  * `code` is the machine-readable API error code (e.g. `INVALID_API_KEY`),
  * `details` is the structured `error.details` object the API sent with it, if any
  * (e.g. `{ covered: ["se", "nl", "dk", "uk"] }` on an EU `COUNTRY_NOT_COVERED`).
  */
-export class KoError extends Error {
+export class MeiguError extends Error {
   readonly status: number;
   readonly code: string;
   readonly requestId?: string;
   readonly details?: Record<string, unknown>;
 
-  constructor(message: string, options: KoErrorOptions) {
+  constructor(message: string, options: MeiguErrorOptions) {
     super(message);
     this.name = new.target.name;
     this.status = options.status;
@@ -32,29 +32,29 @@ export class KoError extends Error {
 }
 
 /** 401 — missing or invalid API key (`INVALID_API_KEY`). */
-export class AuthenticationError extends KoError {}
+export class AuthenticationError extends MeiguError {}
 
 /** 403 — endpoint requires a higher plan (`PLAN_REQUIRED`). */
-export class PlanRequiredError extends KoError {}
+export class PlanRequiredError extends MeiguError {}
 
 /** 404 — resource not found (`NOT_FOUND`). */
-export class NotFoundError extends KoError {}
+export class NotFoundError extends MeiguError {}
 
 /** 429 — rate limit exceeded. `retryAfter` mirrors the Retry-After header (seconds). */
-export class RateLimitError extends KoError {
+export class RateLimitError extends MeiguError {
   readonly retryAfter?: number;
 
-  constructor(message: string, options: KoErrorOptions & { retryAfter?: number }) {
+  constructor(message: string, options: MeiguErrorOptions & { retryAfter?: number }) {
     super(message, options);
     if (options.retryAfter !== undefined) this.retryAfter = options.retryAfter;
   }
 }
 
 /** 400 — invalid request parameters (`BAD_REQUEST`, `INVALID_QUARTER`). */
-export class BadRequestError extends KoError {}
+export class BadRequestError extends MeiguError {}
 
 /** 5xx — server-side failure (`QUERY_ERROR`, `INTERNAL_ERROR`, `SERVICE_UNAVAILABLE`, `UPSTREAM_ERROR`). */
-export class ServerError extends KoError {}
+export class ServerError extends MeiguError {}
 
 const FALLBACK_CODES: Record<number, string> = {
   400: "BAD_REQUEST",
@@ -69,10 +69,10 @@ const FALLBACK_CODES: Record<number, string> = {
 };
 
 /** Build the most specific error subclass for a non-2xx response. @internal */
-export async function errorFromResponse(response: Response): Promise<KoError> {
+export async function errorFromResponse(response: Response): Promise<MeiguError> {
   const status = response.status;
   let code = FALLBACK_CODES[status] ?? "HTTP_ERROR";
-  let message = `HTTP ${status} from ko.io API`;
+  let message = `HTTP ${status} from meigu.io API`;
   let details: Record<string, unknown> | undefined;
 
   try {
@@ -95,7 +95,7 @@ export async function errorFromResponse(response: Response): Promise<KoError> {
   }
 
   const requestId = response.headers.get("x-request-id") ?? undefined;
-  const options: KoErrorOptions = { status, code };
+  const options: MeiguErrorOptions = { status, code };
   if (requestId !== undefined) options.requestId = requestId;
   if (details !== undefined) options.details = details;
 
@@ -115,6 +115,6 @@ export async function errorFromResponse(response: Response): Promise<KoError> {
       return new RateLimitError(message, { ...options, retryAfter });
     }
     default:
-      return status >= 500 ? new ServerError(message, options) : new KoError(message, options);
+      return status >= 500 ? new ServerError(message, options) : new MeiguError(message, options);
   }
 }

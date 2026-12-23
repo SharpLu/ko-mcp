@@ -4,7 +4,7 @@
 One command to plug clean, citable US financial data into Claude, Cursor, or ChatGPT.
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
 No install, no API key to get started — it's a hosted remote MCP server (Streamable HTTP). Existing `ko_live_...` API keys keep working.
@@ -68,7 +68,7 @@ Once connected, just ask your assistant:
 
 | Client | How |
 |--------|-----|
-| **Claude Code** | `claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp` |
+| **Claude Code** | `claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp` |
 | **Claude Desktop / others** | Add a remote MCP server pointing at `https://mcp.meigu.io/mcp` (Streamable HTTP) |
 | **Cursor** | Add an MCP server with URL `https://mcp.meigu.io/mcp` |
 

@@ -7,7 +7,7 @@ well-followed funds and collects their newest buys.
     python cookbook/09_smart_money_new_positions.py
 """
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 FUNDS = {
     "1067983": "Berkshire Hathaway",
@@ -18,12 +18,12 @@ FUNDS = {
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
     print("=== Fresh capital: NEW positions, latest quarter ===\n")
     for cik, label in FUNDS.items():
         try:
-            new_rows = ko.institutions.holdings(cik, action="NEW_POSITION", per_page=8)
+            new_rows = meigu.institutions.holdings(cik, action="NEW_POSITION", per_page=8)
         except Exception as exc:  # noqa: BLE001 — keep sweeping other funds
             print(f"  {label}: skipped ({exc})")
             continue

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from ko_edgar import (
+from meigu_edgar import (
     AuthenticationError,
     BadRequestError,
-    KoError,
+    MeiguError,
     NotFoundError,
     PlanRequiredError,
     RateLimitError,
@@ -73,7 +73,7 @@ def test_flat_docs_style_error_shape(make_client) -> None:
 
 def test_missing_data_key_raises_ko_error(make_client) -> None:
     client, _ = make_client([json_response({"unexpected": True})])
-    with pytest.raises(KoError) as info:
+    with pytest.raises(MeiguError) as info:
         client.search("x")
     assert info.value.code == "INVALID_RESPONSE"
 

@@ -2,21 +2,21 @@
 
 Reconstruct Warren Buffett's portfolio from the latest 13F filing:
 top positions by value, portfolio weight, and what changed vs the prior
-quarter. ko.io consolidates Berkshire's multiple filing entities into one
+quarter. meigu.io consolidates Berkshire's multiple filing entities into one
 family-level view, so you see the real portfolio — not fragments.
 
     python cookbook/02_berkshire_portfolio.py
 """
 
-from ko_edgar import KoClient
+from meigu_edgar import MeiguClient
 
 BERKSHIRE_CIK = "1067983"
 
 
 def main() -> None:
-    ko = KoClient()
+    meigu = MeiguClient()
 
-    holdings = ko.institutions.holdings(BERKSHIRE_CIK, per_page=15)
+    holdings = meigu.institutions.holdings(BERKSHIRE_CIK, per_page=15)
     if not holdings:
         print("No holdings returned — check the CIK.")
         return
@@ -35,7 +35,7 @@ def main() -> None:
             f"{weight:>5.1f}%  {h.get('action', '')}"
         )
 
-    quarters = ko.institutions.quarters(BERKSHIRE_CIK)
+    quarters = meigu.institutions.quarters(BERKSHIRE_CIK)
     data = quarters.data if isinstance(quarters.data, dict) else {}
     available = data.get("quarters", [])
     print(f"\nHistory available: {len(available)} quarters (back to 2013).")
