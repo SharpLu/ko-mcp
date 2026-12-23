@@ -21,7 +21,7 @@ to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 **In an AI agent (MCP)** — works instantly, no key needed:
 
 ```bash
-claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-data --transport http https://mcp.meigu.io/mcp
 ```
 
 Then ask: *"who is buying NVDA?"*, *"what did Congress trade last month?"*,
@@ -90,7 +90,7 @@ your quota and plan follow you. The data pipelines behind the API run as a
 managed service (dual-region, 3-replica ClickHouse, 27 pipelines refreshing on
 each source's publication schedule).
 
-> **Renamed in December 2026**: the MCP server is now called `meigu-sec-data` (it was
+> **Renamed in December 2026**: the MCP server is now called `meigu-data` (it was
 > `ko-sec-data`). A client that already has it as `ko-sec-data` keeps working as it is:
 > that name is a label in your own config. The `x-ko-api-key` header is still accepted
 > next to `x-meigu-api-key`. The packages keep their names: `ko-edgar` on PyPI,
@@ -105,12 +105,12 @@ each source's publication schedule).
 
 | Client | Guide | One-liner |
 |--------|-------|-----------|
-| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp` |
+| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add meigu-data --transport http https://mcp.meigu.io/mcp` |
 | Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config |
 | Cursor | [guide](docs/clients/cursor.md) | `~/.cursor/mcp.json` |
 | Windsurf | [guide](docs/clients/windsurf.md) | Cascade → MCP |
 | Zed | [guide](docs/clients/zed.md) | `context_servers` in settings |
-| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add meigu-sec-data --url https://mcp.meigu.io/mcp` |
+| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add meigu-data --url https://mcp.meigu.io/mcp` |
 | ChatGPT / Gemini / Grok | [guide](docs/clients/chatgpt-gemini-grok.md) | REST API / Custom GPT Actions |
 
 To use your own quota in any client, append `?api_key=YOUR_KEY` to the server

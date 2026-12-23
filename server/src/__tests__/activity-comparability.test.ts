@@ -42,7 +42,7 @@ const envOf = (f: J) => ({ data: structuredClone(f.data), meta: structuredClone(
 async function call(env: unknown, ticker: string) {
   mock.mockResolvedValue(env as never);
   const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
-  const server = new McpServer({ name: "meigu-sec-data", version: "test" });
+  const server = new McpServer({ name: "meigu-data", version: "test" });
   registerStockTools(server, config);
   const [a, b] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "t", version: "0" });
@@ -210,7 +210,7 @@ describe("get_stock_holders passes the equity_filer_baseline row view through", 
       meta: { entity_grain: "filer" },
     } as never);
     const config: KoConfig = { baseUrl: "https://api.meigu.io", apiKey: "" };
-    const server = new McpServer({ name: "meigu-sec-data", version: "test" });
+    const server = new McpServer({ name: "meigu-data", version: "test" });
     registerStockTools(server, config);
     const [a, b] = InMemoryTransport.createLinkedPair();
     const client = new Client({ name: "t", version: "0" });

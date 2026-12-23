@@ -19,7 +19,7 @@ async function probe(tool, args) {
     if (p?.period === 'ALL') throw new KoApiError('meigu.io API error (403): Access forbidden (check your plan): History requires Pro. This is a plan limit, not missing data.', 403, 'PLAN_REQUIRED', null);
     return path.endsWith('/BA') ? summary(p?.agency === '9999') : feed(p?.agency === '9999');
   });
-  const server = new McpServer({ name: 'meigu-sec-data', version: '1.5.0' });
+  const server = new McpServer({ name: 'meigu-data', version: '1.5.0' });
   registerGovTools(server, { baseUrl: 'https://api.meigu.io', apiKey: '' });
   const client = new Client({ name: 'golden', version: '1' });
   const [a, b] = InMemoryTransport.createLinkedPair();

@@ -7,7 +7,7 @@ Settings → Developer → Edit Config, then add:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp"
     }
@@ -20,7 +20,7 @@ If you already have an API key, append it to the URL to use its plan and quota:
 ```json
 {
   "mcpServers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }

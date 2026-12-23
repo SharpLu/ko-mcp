@@ -5,7 +5,7 @@ Add to `settings.json` (`cmd-,` / `ctrl-,`):
 ```json
 {
   "context_servers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "source": "custom",
       "url": "https://mcp.meigu.io/mcp"
     }
@@ -18,7 +18,7 @@ If you already have an API key:
 ```json
 {
   "context_servers": {
-    "meigu-sec-data": {
+    "meigu-data": {
       "source": "custom",
       "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }
@@ -28,7 +28,7 @@ If you already have an API key:
 
 ## Verify
 
-Open the Agent Panel; `meigu-sec-data` appears under context servers. Ask:
+Open the Agent Panel; `meigu-data` appears under context servers. Ask:
 *"Which institutions added AAPL last quarter?"*
 
 ## Government contracts

@@ -1,19 +1,19 @@
 # OpenAI Codex CLI
 
 ```bash
-codex mcp add meigu-sec-data --url https://mcp.meigu.io/mcp
+codex mcp add meigu-data --url https://mcp.meigu.io/mcp
 ```
 
 If you already have an API key, append it to the URL:
 
 ```bash
-codex mcp add meigu-sec-data --url "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+codex mcp add meigu-data --url "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
 Or configure in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.meigu-sec-data]
+[mcp_servers.meigu-data]
 url = "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
@@ -21,7 +21,7 @@ url = "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 
 ```
 codex
-> /mcp                # meigu-sec-data listed with its tools
+> /mcp                # meigu-data listed with its tools
 > what are the latest Form 144 notices for TSLA?
 ```
 

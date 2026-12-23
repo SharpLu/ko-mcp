@@ -69,7 +69,7 @@ describe("public host", () => {
       protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" },
     });
     const { version } = JSON.parse(read("package.json"));
-    expect(init.result.serverInfo).toMatchObject({ name: "meigu-sec-data", version });
+    expect(init.result.serverInfo).toMatchObject({ name: "meigu-data", version });
     expect(JSON.parse(read("server.json")).version).toBe(version);
   });
 });
