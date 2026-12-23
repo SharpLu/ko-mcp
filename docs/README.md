@@ -20,7 +20,7 @@ Start with the [project README](../README.md) for the hosted connector and
 | [MCP server](../server/README.md) | Hosted tools and connection examples |
 | [Python SDK](../python/README.md) | Sync/async client and pagination; published with the PyPI package |
 | [TypeScript SDK](../typescript/sdk/README.md) | REST client; published with the npm package |
-| [stdio MCP proxy](../typescript/mcp-proxy/README.md) | Local proxy; published with the npm package |
+| [stdio MCP proxy](../typescript/mcp-proxy/README.md) | Local proxy; the published version needs `KO_MCP_URL`, so prefer the direct HTTP connection |
 | [Cookbook](../cookbook/README.md) | Runnable SDK examples |
 
 ## Development and operations

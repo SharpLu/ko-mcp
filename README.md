@@ -21,7 +21,7 @@ to 100M+ source-traced SEC records. Every answer traces to a real filing.**
 **In an AI agent (MCP)** — works instantly, no key needed:
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
 Then ask: *"who is buying NVDA?"*, *"what did Congress trade last month?"*,
@@ -77,7 +77,7 @@ Browse the [documentation index](docs/README.md) for setup guides, package docs,
 | [`docs/clients/`](docs/clients) | Verified setup guides for every MCP client |
 | [`python/`](python) | `ko-edgar` — official Python SDK (sync + async, typed) |
 | [`typescript/sdk/`](typescript/sdk) | `@ko-io/sdk` — official TypeScript SDK (Node 18+, browsers, edge) |
-| [`typescript/mcp-proxy/`](typescript/mcp-proxy) | `@ko-io/mcp-sec-data` — stdio bridge for clients without remote-HTTP MCP support |
+| [`typescript/mcp-proxy/`](typescript/mcp-proxy) | `@ko-io/mcp-sec-data` — stdio bridge; prefer the HTTP endpoint (see the note below) |
 | [`cookbook/`](cookbook) | 10 runnable answers to real investing questions |
 | [`llms.txt`](llms.txt) | Machine-readable map of every tool and endpoint |
 
@@ -90,20 +90,27 @@ your quota and plan follow you. The data pipelines behind the API run as a
 managed service (dual-region, 3-replica ClickHouse, 27 pipelines refreshing on
 each source's publication schedule).
 
-> **Note**: all three client packages are published — `ko-edgar` on PyPI, and
-> `@ko-io/sdk` and `@ko-io/mcp-sec-data` on npm. The hosted MCP endpoint and
-> REST API work today.
+> **Renamed in December 2026**: the MCP server is now called `meigu-sec-data` (it was
+> `ko-sec-data`). A client that already has it as `ko-sec-data` keeps working as it is:
+> that name is a label in your own config. The `x-ko-api-key` header is still accepted
+> next to `x-meigu-api-key`. The packages keep their names: `ko-edgar` on PyPI,
+> `@ko-io/sdk` and `@ko-io/mcp-sec-data` on npm.
+>
+> **stdio bridge**: the published `@ko-io/mcp-sec-data` 0.1.0 points at a host that no
+> longer exists and exits at startup. Connect to `https://mcp.meigu.io/mcp` directly. If
+> your client can only start a local process, set `KO_MCP_URL=https://mcp.meigu.io/mcp`
+> in its environment.
 
 ## Connect your client
 
 | Client | Guide | One-liner |
 |--------|-------|-----------|
-| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp` |
-| Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config or `npx -y @ko-io/mcp-sec-data` |
+| Claude Code | [guide](docs/clients/claude-code.md) | `claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp` |
+| Claude Desktop | [guide](docs/clients/claude-desktop.md) | remote HTTP config |
 | Cursor | [guide](docs/clients/cursor.md) | `~/.cursor/mcp.json` |
 | Windsurf | [guide](docs/clients/windsurf.md) | Cascade → MCP |
 | Zed | [guide](docs/clients/zed.md) | `context_servers` in settings |
-| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add ko-sec-data --url https://mcp.meigu.io/mcp` |
+| OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add meigu-sec-data --url https://mcp.meigu.io/mcp` |
 | ChatGPT / Gemini / Grok | [guide](docs/clients/chatgpt-gemini-grok.md) | REST API / Custom GPT Actions |
 
 To use your own quota in any client, append `?api_key=YOUR_KEY` to the server

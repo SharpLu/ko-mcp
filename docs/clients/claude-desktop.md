@@ -1,15 +1,13 @@
 # Claude Desktop
 
-Two ways to connect: remote HTTP (zero install) or local stdio via `npx`.
-
-## Option A — Remote HTTP (recommended)
+Connects over remote HTTP; there is nothing to install.
 
 Settings → Developer → Edit Config, then add:
 
 ```json
 {
   "mcpServers": {
-    "ko-sec-data": {
+    "meigu-sec-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp"
     }
@@ -22,7 +20,7 @@ If you already have an API key, append it to the URL to use its plan and quota:
 ```json
 {
   "mcpServers": {
-    "ko-sec-data": {
+    "meigu-sec-data": {
       "type": "http",
       "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
     }
@@ -30,25 +28,8 @@ If you already have an API key, append it to the URL to use its plan and quota:
 }
 ```
 
-## Option B — Local stdio proxy
-
-If your Claude Desktop version doesn't support remote HTTP servers:
-
-```json
-{
-  "mcpServers": {
-    "ko-sec-data": {
-      "command": "npx",
-      "args": ["-y", "@ko-io/mcp-sec-data"],
-      "env": {
-        "KO_API_KEY": "ko_live_your_key_here"
-      }
-    }
-  }
-}
-```
-
-Requires Node.js 18+. Omit `env` to run in demo mode (rate-limited per IP).
+If the entry is ignored, update Claude Desktop: older versions do not support remote
+HTTP servers.
 
 ## Verify
 

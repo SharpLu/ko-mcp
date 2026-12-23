@@ -5,7 +5,7 @@ Connect [meigu.io](https://meigu.io) to Claude Code in one command.
 ## Demo mode (no key)
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp
+claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp
 ```
 
 No account is needed. Demo mode is rate-limited per IP and covers core SEC tools.
@@ -15,35 +15,25 @@ No account is needed. Demo mode is rate-limited per IP and covers core SEC tools
 Existing `ko_live_...` keys keep working:
 
 ```bash
-claude mcp add ko-sec-data --transport http https://mcp.meigu.io/mcp \
+claude mcp add meigu-sec-data --transport http https://mcp.meigu.io/mcp \
   --header "Authorization: Bearer YOUR_KEY"
 ```
 
 Or via query parameter (equivalent):
 
 ```bash
-claude mcp add ko-sec-data --transport http "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+claude mcp add meigu-sec-data --transport http "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
 ```
 
 ## Verify
 
 ```
 > claude
-> /mcp                      # ko-sec-data should show "connected"
+> /mcp                      # meigu-sec-data should show "connected"
 > who are the biggest institutional holders of NVDA?
 ```
 
 Claude will call `get_stock_holders` and cite the underlying 13F filings.
-
-## Local stdio alternative
-
-If your environment blocks outbound streaming HTTP, use the stdio proxy:
-
-```bash
-claude mcp add ko-sec-data -- npx -y @ko-io/mcp-sec-data
-```
-
-Set `KO_API_KEY=ko_live_...` in the environment to use your quota.
 
 ## Troubleshooting
 

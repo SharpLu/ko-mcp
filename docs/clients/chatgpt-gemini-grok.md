@@ -18,7 +18,7 @@ Point your tool implementation at the REST API:
 ```python
 import requests
 
-def ko(path: str, **params) -> dict:
+def meigu(path: str, **params) -> dict:
     return requests.get(
         f"https://api.meigu.io/api/v1/{path}",
         params=params,
@@ -26,11 +26,12 @@ def ko(path: str, **params) -> dict:
         timeout=30,
     ).json()
 
-ko("institutions", search="berkshire")
+meigu("institutions", search="berkshire")
 ```
 
 Or use the official SDKs: [`ko-edgar` (Python)](../../python) ·
-[`@ko-io/sdk` (TypeScript)](../../typescript/sdk).
+[`@ko-io/sdk` (TypeScript)](../../typescript/sdk). Set `KO_API_URL=https://api.meigu.io` for
+current data; their built-in default host is older.
 
 ## Demo mode
 

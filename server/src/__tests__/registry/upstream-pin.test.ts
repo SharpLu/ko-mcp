@@ -51,7 +51,7 @@ describe('ko-api pin integrity', () => {
       actual,
       `contract.json hashes to ${actual}, pin.json says ${UPSTREAM_PIN.contractSha256}. ` +
       'The contract was hand-edited, or the pin was updated without it. Regenerate both: ' +
-      'KO_API_REPO=/path/to/ko-api npm run registry:refresh-pin',
+      'MEIGU_API_REPO=/path/to/meigu-api npm run registry:refresh-pin',
     ).toBe(UPSTREAM_PIN.contractSha256);
   });
 
@@ -76,8 +76,8 @@ describe('ko-api pin integrity', () => {
       `${UPSTREAM_PIN.commit.slice(0, 12)}) and is now treated as unverified: every cross-repo ` +
       'gate is checking a contract that may no longer be what ko-api serves.\n' +
       'Refresh and read the diff:\n' +
-      '  KO_API_REPO=/path/to/ko-api npm run registry:check-upstream\n' +
-      '  KO_API_REPO=/path/to/ko-api npm run registry:refresh-pin',
+      '  MEIGU_API_REPO=/path/to/meigu-api npm run registry:check-upstream\n' +
+      '  MEIGU_API_REPO=/path/to/meigu-api npm run registry:refresh-pin',
     ).toBeLessThan(MAX_PIN_AGE_DAYS);
   });
 });

@@ -1,8 +1,9 @@
 # Cookbook
 
-Ten runnable answers to real investing questions. Every example works in
-keyless demo mode — `pip install ko-edgar` and run. Set `KO_API_KEY` for your
-own quota if you have an API key.
+Ten runnable answers to real investing questions, in keyless demo mode:
+`pip install ko-edgar`, set `KO_API_URL` and run. Without `KO_API_URL` the package
+reads an older host whose data is no longer updated. Set `KO_API_KEY` for your own
+quota if you have an API key.
 
 | # | Question | Data used |
 |---|----------|-----------|
@@ -19,8 +20,11 @@ own quota if you have an API key.
 
 ```bash
 pip install ko-edgar
+export KO_API_URL=https://api.meigu.io
 python cookbook/01_who_is_buying_nvda.py
 ```
 
-Examples print real, source-traced SEC data. 01–09 run on the free tier;
+Examples print real, source-traced SEC data. 02–06, 08 and 09 run on the free tier.
+01 prints the holders, then needs Pro for the eight-quarter flow. 07 prints the
+fails-to-deliver, then stops: the current API has no Reg SHO threshold list.
 10 requires Pro (it degrades gracefully without one).

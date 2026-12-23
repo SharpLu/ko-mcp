@@ -22,7 +22,7 @@ description: 新建或修改 ko-mcp 的 MCP tool（server/src/tools/）或触碰
    （`https://api.meigu.io/api/v1/...?demo=true`），别写一个打不通的 tool（铁律 #3/#7）。
 
 4. **动态代理，别硬编码**：`mcp-proxy` 动态转发 mcp.meigu.io 的 `tools/list`；
-   `KO_API_URL = api.meigu.io` 是地理路由（正确，别改）。不在代理里写死 tool 列表（铁律 #4）。
+   `MEIGU_API_URL = api.meigu.io` 是地理路由（正确，别改）。不在代理里写死 tool 列表（铁律 #4）。
 
 5. **跑 server 测试**：`cd server && npm run type-check && npm test` 全绿再提。
    单测禁触网（`vi.mock("../ko-fetch.js")`）。眼看 ≠ verified——没 curl 过的路径别声称好使（铁律 #6/#7）。
