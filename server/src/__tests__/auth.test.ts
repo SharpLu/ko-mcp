@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { extractUserKey, resolveApiKey, keyTransport } from "../auth.js";
 
-const req = (opts: { auth?: string; xkey?: string; qs?: string }) =>
+const req = (opts: { auth?: string; xkey?: string; oldXkey?: string; qs?: string }) =>
   new Request(`https://mcp.meigu.io/mcp${opts.qs ? `?${opts.qs}` : ""}`, {
     headers: {
       ...(opts.auth ? { Authorization: opts.auth } : {}),
-      ...(opts.xkey ? { "x-ko-api-key": opts.xkey } : {}),
+      ...(opts.xkey ? { "x-meigu-api-key": opts.xkey } : {}),
+      ...(opts.oldXkey ? { "x-ko-api-key": opts.oldXkey } : {}),
     },
   });
 
@@ -13,8 +14,14 @@ describe("extractUserKey", () => {
   it("reads Authorization: Bearer ko_...", () => {
     expect(extractUserKey(req({ auth: "Bearer ko_live_abc123" }))).toBe("ko_live_abc123");
   });
-  it("reads x-ko-api-key header", () => {
+  it("reads x-meigu-api-key header", () => {
     expect(extractUserKey(req({ xkey: "ko_live_xyz" }))).toBe("ko_live_xyz");
+  });
+  it("still reads the former x-ko-api-key header, and prefers the new one", () => {
+    expect(extractUserKey(req({ oldXkey: "ko_live_old" }))).toBe("ko_live_old");
+    expect(keyTransport(req({ oldXkey: "ko_live_old" }))).toBe("header");
+    expect(extractUserKey(req({ xkey: "ko_live_new", oldXkey: "ko_live_old" }))).toBe("ko_live_new");
+    expect(extractUserKey(req({ xkey: "sk_nope", oldXkey: "ko_live_old" }))).toBe("ko_live_old");
   });
   it("reads ?api_key= query param", () => {
     expect(extractUserKey(req({ qs: "api_key=ko_live_q" }))).toBe("ko_live_q");
@@ -25,7 +32,7 @@ describe("extractUserKey", () => {
   it("ignores a non-ko Bearer token (e.g. a JWT)", () => {
     expect(extractUserKey(req({ auth: "Bearer eyJhbGciOi.jwt.token" }))).toBeUndefined();
   });
-  it("ignores a non-ko x-ko-api-key", () => {
+  it("ignores a non-ko x-meigu-api-key", () => {
     expect(extractUserKey(req({ xkey: "sk_test_nope" }))).toBeUndefined();
   });
   it("returns undefined when no key is present", () => {
@@ -50,7 +57,7 @@ describe("keyTransport (warn on key-in-URL)", () => {
   it("header transport for Authorization Bearer", () => {
     expect(keyTransport(req({ auth: "Bearer ko_live_abc" }))).toBe("header");
   });
-  it("header transport for x-ko-api-key", () => {
+  it("header transport for x-meigu-api-key", () => {
     expect(keyTransport(req({ xkey: "ko_live_abc" }))).toBe("header");
   });
   it("query transport for ?api_key= (discouraged)", () => {

@@ -30,15 +30,13 @@ jobs:
       - name: Authenticate to MCP Registry (GitHub OIDC)
         run: ./mcp-publisher login github-oidc
 
-      # The retired ko-mcp-worker entry still claims the mcp.ko.io/mcp remote
-      # URL (registry is separate from GitHub; the repo was deleted but the
-      # registry record persists). Delete it so ko-mcp can claim the URL.
-      # Same io.github.SharpLu namespace, so OIDC authorizes this. One-time —
-      # continue-on-error once it's already gone.
-      - name: Retire the old ko-mcp-worker registry entry
-        continue-on-error: true
-        # `status` prompts "Continue? [y/N]" — pipe a yes for non-interactive CI.
-        run: echo y | ./mcp-publisher status --status deleted --all-versions --message "Merged into io.github.SharpLu/ko-mcp" io.github.SharpLu/ko-mcp-worker
-
       - name: Publish server to MCP Registry
         run: ./mcp-publisher publish
+
+      # The entry's former name. It still points clients at mcp.ko.io, a host that no longer
+      # exists. After the publish, so that a failed publish never leaves the server unlisted;
+      # continue-on-error because it is already gone on every later run.
+      - name: Retire the former registry entry
+        continue-on-error: true
+        # `status` prompts "Continue? [y/N]" — pipe a yes for non-interactive CI.
+        run: echo y | ./mcp-publisher status --status deleted --all-versions --message "Renamed to io.github.SharpLu/meigu-mcp" io.github.SharpLu/ko-mcp

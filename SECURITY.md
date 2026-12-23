@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please email **admin@ko.io** with a description and reproduction steps.
+Please email **hi@meigu.io** with a description and reproduction steps.
 Do not open a public issue for security reports.
 
 ## Scope

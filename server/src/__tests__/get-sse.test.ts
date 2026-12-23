@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import worker from "../index.js";
 
 // GET /mcp is the Streamable HTTP "standalone SSE stream". This server is
@@ -6,7 +6,7 @@ import worker from "../index.js";
 // (spec-sanctioned) instead of opening a stream nobody writes to. The old
 // behaviour made the Workers runtime cancel the request as hung, and every MCP
 // client reconnected immediately: 7.29M wasted, errored invocations / 30 days.
-const env = { KO_API_URL: "https://api.meigu.io" } as unknown as Env;
+const env: Env = { MEIGU_API_URL: "https://api.meigu.io" };
 const ctx = {} as ExecutionContext;
 
 const sseGet = () =>
@@ -49,11 +49,53 @@ describe("GET /mcp (standalone SSE stream)", () => {
     );
     expect(res.status).toBe(200);
     const body = await res.json() as { result: { serverInfo: { name: string } } };
-    expect(body.result.serverInfo.name).toBe("ko-sec-data");
+    expect(body.result.serverInfo.name).toBe("meigu-sec-data");
   });
 
   it("negative control: /health and OPTIONS are untouched", async () => {
     expect((await worker.fetch(new Request("https://mcp.meigu.io/health"), env, ctx)).status).toBe(200);
     expect((await worker.fetch(new Request("https://mcp.meigu.io/mcp", { method: "OPTIONS" }), env, ctx)).status).toBe(204);
+  });
+});
+
+describe("names from before the rename to meigu", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** The host a tool call goes to, and the key it carries. */
+  async function upstreamOf(e: Env, headers: Record<string, string> = {}) {
+    const seen: { host: string; auth: string | null }[] = [];
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      const r = new Request(input, init);
+      seen.push({ host: new URL(r.url).host, auth: r.headers.get("authorization") });
+      return Response.json({ data: [], meta: {} });
+    });
+    await worker.fetch(
+      new Request("https://mcp.meigu.io/mcp", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search", arguments: { query: "nvidia" } } }),
+      }),
+      e, ctx,
+    ).then((r) => r.text());
+    expect(seen.length).toBeGreaterThan(0);
+    return seen[0];
+  }
+
+  it("KO_API_URL still selects the API host; MEIGU_API_URL wins; neither means the default", async () => {
+    expect((await upstreamOf({ KO_API_URL: "https://old.example" })).host).toBe("old.example");
+    expect((await upstreamOf({ KO_API_URL: "https://old.example", MEIGU_API_URL: "https://new.example" })).host).toBe("new.example");
+    expect((await upstreamOf({})).host).toBe("api.meigu.io");
+  });
+
+  it("a key in either header reaches the API", async () => {
+    for (const name of ["x-meigu-api-key", "x-ko-api-key"]) {
+      expect((await upstreamOf(env, { [name]: "ko_test_key" })).auth).toBe("Bearer ko_test_key");
+    }
+  });
+
+  it("the CORS preflight allows both key headers", async () => {
+    const res = await worker.fetch(new Request("https://mcp.meigu.io/mcp", { method: "OPTIONS" }), env, ctx);
+    const allowed = res.headers.get("access-control-allow-headers")!.split(", ");
+    expect(allowed).toEqual(expect.arrayContaining(["x-meigu-api-key", "x-ko-api-key"]));
   });
 });

@@ -35,7 +35,7 @@ describe("public host", () => {
   });
 
   it("calls the live API, through its Worker route", () => {
-    expect(toml).toMatch(/KO_API_URL = "https:\/\/api\.meigu\.io"/);
+    expect(toml).toMatch(/MEIGU_API_URL = "https:\/\/api\.meigu\.io"/);
     // Without the flag a same-zone fetch skips the route api.meigu.io lives on.
     expect(toml).toMatch(/compatibility_flags = \[[^\]]*"global_fetch_strictly_public"/);
   });
@@ -69,7 +69,7 @@ describe("public host", () => {
       protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" },
     });
     const { version } = JSON.parse(read("package.json"));
-    expect(init.result.serverInfo).toMatchObject({ name: "ko-sec-data", version });
+    expect(init.result.serverInfo).toMatchObject({ name: "meigu-sec-data", version });
     expect(JSON.parse(read("server.json")).version).toBe(version);
   });
 });

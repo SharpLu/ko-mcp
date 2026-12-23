@@ -33,7 +33,7 @@
  *      each file's NEW SHA. It refuses to exit 0 when it cannot find ko-api --
  *      "checked nothing" must never read like "found nothing".
  *
- * Refresh with: KO_API_REPO=/path/to/ko-api npm run registry:refresh-pin
+ * Refresh with: MEIGU_API_REPO=/path/to/meigu-api npm run registry:refresh-pin
  */
 import contractJson from './upstream/contract.json?raw';
 import pin from './upstream/pin.json';

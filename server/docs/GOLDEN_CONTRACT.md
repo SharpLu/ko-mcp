@@ -439,7 +439,7 @@ They are explicitly **offline contract evidence**, not production captures or li
 Existing fixtures are unchanged. No fixture is edited by hand.
 
 ```bash
-KO_CAPTURE_GOV_FIXTURES=1 npm test -- src/__tests__/contract/gov-golden.test.mjs --maxWorkers=1 --minWorkers=1
+MEIGU_CAPTURE_GOV_FIXTURES=1 npm test -- src/__tests__/contract/gov-golden.test.mjs --maxWorkers=1 --minWorkers=1
 npm test -- src/__tests__/contract --maxWorkers=1 --minWorkers=1
 ```
 

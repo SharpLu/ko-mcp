@@ -2,7 +2,7 @@
 /**
  * Refresh the ko-api upstream pin.
  *
- *   KO_API_REPO=/path/to/ko-api npm run registry:refresh-pin
+ *   MEIGU_API_REPO=/path/to/meigu-api npm run registry:refresh-pin
  *
  * Writes, under src/registry/upstream/:
  *   contract.json  the DERIVED contract for the routes ko-mcp calls: auth mode,
@@ -41,13 +41,13 @@ import {
 } from './upstream-pin-lib.mjs';
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/registry/upstream');
-const REV = process.env.KO_API_REV || 'origin/main';
+const REV = process.env.MEIGU_API_REV || process.env.KO_API_REV || 'origin/main';
 
 const repo = findKoApiRepo();
 if (!repo) {
   console.error(
     'FATAL: no ko-api checkout found.\n' +
-    'Set KO_API_REPO=/path/to/ko-api (a real git clone -- the pin records blob SHAs\n' +
+    'Set MEIGU_API_REPO=/path/to/meigu-api (a real git clone -- the pin records blob SHAs\n' +
     'and cannot be produced from a tarball or from the ko-api HTTP API).',
   );
   process.exit(1);

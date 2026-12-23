@@ -2,7 +2,7 @@
 /**
  * Drift check: is the pinned ko-api snapshot still what ko-api origin/main has?
  *
- *   KO_API_REPO=/path/to/ko-api npm run registry:check-upstream
+ *   MEIGU_API_REPO=/path/to/meigu-api npm run registry:check-upstream
  *
  * Exit codes
  *   0  every pinned blob SHA matches ko-api origin/main
@@ -21,7 +21,7 @@ import { findKoApiRepo, blobSha, commitSha } from './upstream-pin-lib.mjs';
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/registry/upstream');
 const pin = JSON.parse(readFileSync(resolve(OUT, 'pin.json'), 'utf8'));
-const REV = process.env.KO_API_REV || pin.rev || 'origin/main';
+const REV = process.env.MEIGU_API_REV || process.env.KO_API_REV || pin.rev || 'origin/main';
 const allowMissing = process.argv.includes('--allow-missing-repo');
 
 const repo = findKoApiRepo();
@@ -31,7 +31,7 @@ if (!repo) {
     `${pin.koApiRepo} ${REV} was NOT checked.\n` +
     `  pinned commit : ${pin.commit}\n` +
     `  pinned on     : ${pin.pinnedAt}\n` +
-    '  set KO_API_REPO=/path/to/ko-api to check for real.';
+    '  set MEIGU_API_REPO=/path/to/meigu-api to check for real.';
   if (allowMissing) { console.warn(`WARNING: ${msg}`); process.exit(0); }
   console.error(`FATAL: ${msg}`);
   process.exit(2);
@@ -58,7 +58,7 @@ if (drifted.length) {
     `${drifted.join('\n')}\n\n` +
     'The cross-repo gates are asserting against bytes ko-api no longer serves. Refresh and read\n' +
     'the diff -- a changed route file can mean a param the tools send is now read, or no longer:\n' +
-    `  KO_API_REPO=${repo} npm run registry:refresh-pin`,
+    `  MEIGU_API_REPO=${repo} npm run registry:refresh-pin`,
   );
   process.exit(1);
 }
