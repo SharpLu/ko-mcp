@@ -1,6 +1,6 @@
 # ko-edgar
 
-Official Python SDK for [ko.io](https://ko.io) — source-traced SEC & market
+Official Python SDK for [meigu.io](https://meigu.io) — source-traced SEC & market
 data for AI agents and quants. 13F institutional holdings (88M+ rows,
 2013→today), insider trades, Congress trading, crypto ETF exposure, macro
 indicators, and a white-labeled EDGAR filings gateway.
@@ -11,7 +11,12 @@ pip install ko-edgar
 
 ## Quickstart
 
-Works out of the box in keyless demo mode — no signup required:
+Works in keyless demo mode, no signup required. Set the address first: the one built into
+the package is closed, and a client left on it only gets errors.
+
+```bash
+export KO_API_URL=https://api.meigu.io   # or KoClient(base_url="https://api.meigu.io")
+```
 
 ```python
 from ko_edgar import KoClient
@@ -31,8 +36,7 @@ for trade in ko.congress.trades(sort="recent", per_page=10):
     print(trade["member_name"], trade["ticker"], trade["transaction_type"])
 ```
 
-Get a free API key (200 calls/day, no credit card) at
-[ko.io/console](https://ko.io/console), then:
+If you already have an API key:
 
 ```python
 ko = KoClient(api_key="ko_live_...")   # or set KO_API_KEY env var
@@ -70,7 +74,7 @@ ko = KoClient()
 try:
     yields = ko.macro.treasury_yields(days=90)   # requires Pro
 except PlanRequiredError:
-    print("macro data needs a Pro plan → https://ko.io/pricing")
+    print("macro data needs a Pro plan")
 except RateLimitError as e:
     print(f"quota resets in {e.retry_after}s")
 ```
@@ -111,8 +115,8 @@ PyPI release, 0.1.0, was uploaded manually.
 
 ## Links
 
-- Docs: <https://ko.io/docs>
-- MCP server (same data inside Claude/Cursor/any agent): <https://ko.io/mcp>
+- Every tool and REST endpoint: <https://github.com/SharpLu/meigu-mcp/blob/main/llms.txt>
+- MCP server (same data inside Claude/Cursor/any agent): `https://mcp.meigu.io/mcp`
 - Repository: <https://github.com/SharpLu/meigu-mcp>
 
 MIT licensed.
@@ -143,4 +147,3 @@ For arithmetic, use a decimal library. Do not cast amounts to binary floating po
 Award queries retain `meta.identity`, `meta.scope`, `meta.refreshed_at`, and `meta.caveats` even when `data` is empty.
 Award context is issuer-scoped: metadata from this company's latest attributed action; attributed totals are plan-gated.
 Automatic links cover companies listed today, plus reviewed links. No link is not proof of no contracts.
-[Methodology](https://ko.io/datasets/gov-contracts/).

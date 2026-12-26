@@ -1,6 +1,6 @@
 """A one-screen macro dashboard: yield curve, Fed rates, stress index.
 
-Requires a Pro plan or higher (https://ko.io/pricing) — macro endpoints are
+Requires a Pro plan or higher — macro endpoints are
 not in the free tier. With a free/demo key this prints a friendly notice
 instead of crashing.
 
@@ -16,7 +16,7 @@ def main() -> None:
     try:
         yields = ko.macro.treasury_yields(days=5)
     except PlanRequiredError:
-        print("Macro endpoints require a Pro plan → https://ko.io/pricing/")
+        print("Macro endpoints require a Pro plan.")
         print("Everything else in this cookbook runs on the free tier.")
         return
 

@@ -20,7 +20,8 @@ If you already have an API key:
   "context_servers": {
     "meigu-data": {
       "source": "custom",
-      "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+      "url": "https://mcp.meigu.io/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
     }
   }
 }

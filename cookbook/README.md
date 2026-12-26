@@ -2,7 +2,7 @@
 
 Ten runnable answers to real investing questions, in keyless demo mode:
 `pip install ko-edgar`, set `KO_API_URL` and run. Without `KO_API_URL` the package
-reads an older host whose data is no longer updated. Set `KO_API_KEY` for your own
+asks an address that is closed, and every example fails. Set `KO_API_KEY` for your own
 quota if you have an API key.
 
 | # | Question | Data used |

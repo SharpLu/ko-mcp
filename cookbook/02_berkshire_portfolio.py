@@ -2,7 +2,7 @@
 
 Reconstruct Warren Buffett's portfolio from the latest 13F filing:
 top positions by value, portfolio weight, and what changed vs the prior
-quarter. ko.io consolidates Berkshire's multiple filing entities into one
+quarter. meigu.io consolidates Berkshire's multiple filing entities into one
 family-level view, so you see the real portfolio — not fragments.
 
     python cookbook/02_berkshire_portfolio.py

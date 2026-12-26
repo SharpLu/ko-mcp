@@ -19,12 +19,6 @@ claude mcp add meigu-data --transport http https://mcp.meigu.io/mcp \
   --header "Authorization: Bearer YOUR_KEY"
 ```
 
-Or via query parameter (equivalent):
-
-```bash
-claude mcp add meigu-data --transport http "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
-```
-
 ## Verify
 
 ```

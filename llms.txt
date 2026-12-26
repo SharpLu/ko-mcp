@@ -9,7 +9,7 @@
 Base REST URL: https://api.meigu.io (paths start with /api/v1/)
 MCP endpoint (Streamable HTTP, stateless): https://mcp.meigu.io/mcp
 Auth (REST): Authorization: Bearer ko_live_...  |  keyless demo: append ?demo=true
-Auth (MCP): Authorization: Bearer header, or ?api_key= on the URL; keyless = demo mode
+Auth (MCP): Authorization: Bearer ko_live_... header; keyless = demo mode. Never put a key in the URL
 No account needed (demo mode). Existing ko_live_... API keys keep working
 Response envelope (most endpoints): {"data": ..., "meta": {total_count, page, per_page, truncated?, upgrade_hint?}}; a few nest pagination inside data (e.g. stock-holders)
 Errors: {"error": {"code": "PLAN_REQUIRED" | "RATE_LIMIT_EXCEEDED" | ..., "message": "..."}}
@@ -89,7 +89,7 @@ an isError result that names the plan, never an empty "no data" answer.
 
 - Python: pip install ko-edgar — from ko_edgar import KoClient; KoClient(base_url="https://api.meigu.io").stocks.holders("NVDA")
 - TypeScript: npm install @ko-io/sdk — new KoClient({baseUrl: "https://api.meigu.io"}).congress.trades({sort: "recent"})
-- Without that argument the SDKs read the older api.ko.io host, whose data is no longer updated (env KO_API_URL also works)
+- The argument is required (or env KO_API_URL=https://api.meigu.io): the address built into the published packages is closed and only returns errors
 
 ## Docs
 

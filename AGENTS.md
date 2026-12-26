@@ -21,7 +21,7 @@
 
 改名（2026-12）：server 名是 `meigu-data`，变量 `MEIGU_*`，key header `x-meigu-api-key`。旧的 `KO_API_URL` / `KO_API_REPO` / `KO_API_REV` / `x-ko-api-key` 仍然可用，删之前先确认没人用；客户端配置里的 `ko-sec-data` 只是用户自己的标签。**三个已发布的包不改名、不出新名**：`ko-edgar`、`@ko-io/sdk`、`@ko-io/mcp-sec-data`，它们只认 `KO_API_KEY` / `KO_API_URL` / `KO_MCP_URL`，文档里不要写不存在的包名或变量。`/health` 的 `service` 和 User-Agent 里的 `ko-mcp-worker` 故意还是旧名：API 侧逐字匹配，要它先认新名再改。key 前缀 `ko_` 由 API 签发，不在本仓。
 
-已发布的 0.1.0：两个 SDK 指定 `https://api.meigu.io` 后可用（默认 host 的数据不再更新）；`mcp-sec-data` 默认连已删除的 host，启动即退出，设 `KO_MCP_URL=https://mcp.meigu.io/mcp` 才能连。所以文档一律推荐直连 HTTP。
+已发布的 0.1.0：两个 SDK 指定 `https://api.meigu.io` 后可用（默认 host `api.ko.io` 已关，2026-12-26 实测 523）；`mcp-sec-data` 默认连已删除的 host，启动即退出，设 `KO_MCP_URL=https://mcp.meigu.io/mcp` 才能连。所以文档一律推荐直连 HTTP。
 
 数据链：`ko-api (api.meigu.io serving) → server/ tools 代理 → MCP client（Claude / ChatGPT / …）`。
 worker 本身不碰 ClickHouse / D1，只是 ko-api 的薄客户端（`koFetch`）。
@@ -34,7 +34,7 @@ worker 本身不碰 ClickHouse / D1，只是 ko-api 的薄客户端（`koFetch`�
     健康门失败 = **自动 rollback**：部署前先抓当前 serving 版本 id 并把 rollback 命令打进日志，失败后 `wrangler rollback <id>`（**不是** `wrangler versions rollback`，该子命令不存在）→ 重新跑健康门 → Discord `#deploys`。坏版本永不删除。运维细节见 `docs/deploy-rollback.md`。
   - **SDK（python + 2 个 npm 包）** = 发 GitHub Release 触发 publish（`publish-python.yml` / `publish-npm.yml`，各自带 test 门：`pytest` / `npm test`）。**PyPI 自动发布未打通**：`publish-python.yml` 仅有的两次运行（2026-07-11）都以 `invalid-publisher` 失败——pypi.org 上 Trusted Publisher 未配置（需 owner SharpLu / repo meigu-mcp / workflow `publish-python.yml` / environment `pypi`）；PyPI 上的 `ko-edgar` 0.1.0 是手动上传的。查：`gh run list -R SharpLu/meigu-mcp --workflow publish-python.yml`。`publish-mcp-registry.yml` 由 tag `v*` 触发。
   - **CI 跑在 GitHub-hosted `ubuntu-latest`**（`ci.yml` 四个 job + `golden-pr.yml` + `deploy-server.yml` 全部如此；只有 python job 钉在 `ubuntu-24.04`，因为新镜像没有 Python 3.9）。**ko-mcp 是 public repo，Actions 分钟数免费**，私仓那次 Actions 账单中断从未波及它——这正是 PR #12 revert 掉 PR #8（迁 A3 自建 runner）的理由。别再把本仓的 gate 往自建 runner 上搬。
-- **`MEIGU_API_URL = https://api.meigu.io` 是正确的**——`api.meigu.io` 本身就是地理路由 Worker（`api-geo-router`），不是某个 origin。**不要改成 origin IP / origin-api-eu 之类**，也不要改回 `api.ko.io`（那边的数据不再更新）。它和 `mcp.meigu.io` 在同一个 zone，而同 zone 的 `fetch()` 默认绕过 Worker 路由，所以 `wrangler.toml` 必须带 `global_fetch_strictly_public`（本地 `wrangler dev` 不体现，黄金门测不出；由 `public-host.test.mjs` 守）。
+- **`MEIGU_API_URL = https://api.meigu.io` 是正确的**——`api.meigu.io` 本身就是地理路由 Worker（`api-geo-router`），不是某个 origin。**不要改成 origin IP / origin-api-eu 之类**，也不要改回 `api.ko.io`（已关）。它和 `mcp.meigu.io` 在同一个 zone，而同 zone 的 `fetch()` 默认绕过 Worker 路由，所以 `wrangler.toml` 必须带 `global_fetch_strictly_public`（本地 `wrangler dev` 不体现，黄金门测不出；由 `public-host.test.mjs` 守）。
 - **ko-api envelope**：ko-api 把响应包成 `{ data, meta }`；`koFetch` 自动剥掉顶层 `data`。**Int64/UInt64 列以字符串到达**（net_value / shares_held / holding_value…）。
 - 没有 SSH / 无法打 live 的环境：把需要 prod 验证的 curl 写出来交给用户，**不得跳过验证环节**。
 
