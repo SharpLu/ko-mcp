@@ -4,17 +4,20 @@
 codex mcp add meigu-data --url https://mcp.meigu.io/mcp
 ```
 
-If you already have an API key, append it to the URL:
+If you already have an API key, keep it in an environment variable and give Codex the
+variable's name; it is sent as `Authorization: Bearer`:
 
 ```bash
-codex mcp add meigu-data --url "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+export MEIGU_API_KEY=YOUR_KEY
+codex mcp add meigu-data --url https://mcp.meigu.io/mcp --bearer-token-env-var MEIGU_API_KEY
 ```
 
 Or configure in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.meigu-data]
-url = "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+url = "https://mcp.meigu.io/mcp"
+bearer_token_env_var = "MEIGU_API_KEY"
 ```
 
 ## Verify

@@ -63,9 +63,9 @@ const ko = new KoClient({ baseUrl: "https://api.meigu.io" });
 const { rows } = await ko.congress.trades({ sort: "recent" });
 ```
 
-Demo mode needs no account. Existing `ko_live_...` API keys keep working. The SDKs'
-built-in default host is the older `api.ko.io`, so pass `https://api.meigu.io` as above
-for current data.
+Demo mode needs no account. Existing `ko_live_...` API keys keep working. Always pass
+`https://api.meigu.io` to the SDKs as above (or set `KO_API_URL` to it): the address built
+into the published packages is closed, and a client left on it only gets errors.
 
 ## What's in this repo
 
@@ -87,8 +87,8 @@ it. You can also self-host it on your own Cloudflare account (`cd server`,
 drop the `routes` block in `wrangler.toml` — it is pinned to our own zones —
 then `npx wrangler deploy`); it proxies to `api.meigu.io` with your API key, so
 your quota and plan follow you. The data pipelines behind the API run as a
-managed service (dual-region, 3-replica ClickHouse, 27 pipelines refreshing on
-each source's publication schedule).
+managed service (ClickHouse in three regions: Europe, Asia and North America; 29 pipelines
+refreshing on each source's publication schedule).
 
 > **Renamed in December 2026**: the MCP server is now called `meigu-data` (it was
 > `ko-sec-data`). A client that already has it as `ko-sec-data` keeps working as it is:
@@ -113,8 +113,9 @@ each source's publication schedule).
 | OpenAI Codex | [guide](docs/clients/codex.md) | `codex mcp add meigu-data --url https://mcp.meigu.io/mcp` |
 | ChatGPT / Gemini / Grok | [guide](docs/clients/chatgpt-gemini-grok.md) | REST API / Custom GPT Actions |
 
-To use your own quota in any client, append `?api_key=YOUR_KEY` to the server
-URL, or send `Authorization: Bearer YOUR_KEY`.
+To use your own quota, send your key in a header: `Authorization: Bearer YOUR_KEY`. Each
+guide shows where it goes. Do not put the key in the server URL: addresses end up in
+logs, histories and screenshots.
 
 ## The data
 

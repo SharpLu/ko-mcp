@@ -15,18 +15,10 @@ Settings → Developer → Edit Config, then add:
 }
 ```
 
-If you already have an API key, append it to the URL to use its plan and quota:
-
-```json
-{
-  "mcpServers": {
-    "meigu-data": {
-      "type": "http",
-      "url": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
-    }
-  }
-}
-```
+If you already have an API key, add the server as a custom connector instead, so that the
+key travels in a header: Settings → Connectors → Add → Add custom connector, URL
+`https://mcp.meigu.io/mcp`, API key sign-in, sent as `Authorization: Bearer`. Do not put the
+key in the URL.
 
 If the entry is ignored, update Claude Desktop: older versions do not support remote
 HTTP servers.

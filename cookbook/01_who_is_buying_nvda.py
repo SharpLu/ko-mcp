@@ -8,9 +8,10 @@ recent quarters.
 Run it (no API key needed — demo mode):
 
     pip install ko-edgar
+    export KO_API_URL=https://api.meigu.io
     python cookbook/01_who_is_buying_nvda.py
 
-Set KO_API_KEY for your own quota (free at https://ko.io/console).
+Set KO_API_KEY for your own quota if you have an API key.
 """
 
 from ko_edgar import KoClient

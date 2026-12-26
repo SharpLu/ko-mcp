@@ -1,6 +1,6 @@
 # @ko-io/sdk
 
-Typed TypeScript client for the [ko.io](https://ko.io) financial data API — SEC 13F institutional holdings, insider trades (Form 4), congress trading, crypto ETF exposure, short-side data and macro series.
+Typed TypeScript client for the [meigu.io](https://meigu.io) financial data API — SEC 13F institutional holdings, insider trades (Form 4), congress trading, crypto ETF exposure, short-side data and macro series.
 
 - Zero runtime dependencies — works on Node 18+, browsers and edge workers (global `fetch`).
 - Typed errors, automatic retries (502/503/504 + network errors), request timeout (covers the whole request, including reading the response body).
@@ -12,10 +12,14 @@ npm install @ko-io/sdk
 
 ## Quick start (demo mode, no key)
 
+Always give the address: the one built into the package is closed, and a client left on it
+only gets errors.
+
 ```ts
 import { KoClient } from "@ko-io/sdk";
 
-const ko = new KoClient(); // no key -> demo mode (capped rows)
+// no key -> demo mode (capped rows)
+const ko = new KoClient({ baseUrl: "https://api.meigu.io" }); // or env KO_API_URL
 
 const { rows } = await ko.institutions.list({ search: "berkshire" });
 console.log(rows);
@@ -26,10 +30,10 @@ console.log(price.rows.length, "days of prices");
 
 ## With an API key
 
-Set `KO_API_KEY` in the environment (picked up automatically), or pass it explicitly. Get a key at [ko.io](https://ko.io).
+Set `KO_API_KEY` in the environment (picked up automatically), or pass it explicitly.
 
 ```ts
-const ko = new KoClient({ apiKey: "ko_live_..." });
+const ko = new KoClient({ baseUrl: "https://api.meigu.io", apiKey: "ko_live_..." });
 
 const holdings = await ko.institutions.holdings("1067983", { perPage: 100 });
 console.log(holdings.meta.total_count, "positions");
@@ -101,7 +105,7 @@ try {
 | Option | Env var | Default |
 |---|---|---|
 | `apiKey` | `KO_API_KEY` | none (demo mode) |
-| `baseUrl` | `KO_API_URL` | `https://api.ko.io` |
+| `baseUrl` | `KO_API_URL` | closed; set `https://api.meigu.io` |
 | `timeoutMs` | — | `30000` |
 | `maxRetries` | — | `2` |
 | `fetch` | — | global `fetch` |
@@ -132,4 +136,3 @@ For arithmetic, use a decimal library. Do not cast amounts to binary floating po
 Award queries retain `meta.identity`, `meta.scope`, `meta.refreshed_at`, and `meta.caveats` even when `data` is empty.
 Award context is issuer-scoped: metadata from this company's latest attributed action; attributed totals are plan-gated.
 Automatic links cover companies listed today, plus reviewed links. No link is not proof of no contracts.
-[Methodology](https://ko.io/datasets/gov-contracts/).

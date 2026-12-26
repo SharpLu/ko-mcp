@@ -30,8 +30,8 @@ meigu("institutions", search="berkshire")
 ```
 
 Or use the official SDKs: [`ko-edgar` (Python)](../../python) ·
-[`@ko-io/sdk` (TypeScript)](../../typescript/sdk). Set `KO_API_URL=https://api.meigu.io` for
-current data; their built-in default host is older.
+[`@ko-io/sdk` (TypeScript)](../../typescript/sdk). Set `KO_API_URL=https://api.meigu.io`:
+the address built into the published packages is closed.
 
 ## Demo mode
 

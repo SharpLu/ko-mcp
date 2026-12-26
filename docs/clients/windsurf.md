@@ -12,13 +12,14 @@ Cascade → MCP → add server, or edit `~/.codeium/windsurf/mcp_config.json`:
 }
 ```
 
-If you already have an API key:
+If you already have an API key, keep it in the environment variable `MEIGU_API_KEY`:
 
 ```json
 {
   "mcpServers": {
     "meigu-data": {
-      "serverUrl": "https://mcp.meigu.io/mcp?api_key=YOUR_KEY"
+      "serverUrl": "https://mcp.meigu.io/mcp",
+      "headers": { "Authorization": "Bearer ${env:MEIGU_API_KEY}" }
     }
   }
 }
